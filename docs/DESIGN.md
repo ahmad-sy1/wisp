@@ -61,6 +61,10 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [17.2](../design/boards/17.2-vercel-not-connected.png) | Vercel: not connected yet, paste a token |
 | [17.3](../design/boards/17.3-vercel-closed-notch.png) | closed notch: building, failed, production live |
 | [17.4](../design/boards/17.4-vercel-peek-failed.png) | peek: a deploy failed |
+| [16 (tiles)](../design/boards/16-home-tiles.png) | Home: tiles for Stripe, Cal.com, n8n, Resend and Notion |
+| [17 (Stripe)](../design/boards/17-stripe.png) | Stripe: revenue today and the latest payments |
+| [22](../design/boards/22-closed-notch-integrations.png) | closed notch: Stripe, Resend, Cal.com and n8n statuses |
+| [23](../design/boards/23-settings-integrations.png) | Settings: a keyed integration (Stripe) with its key, *Test* and switches |
 | [18](../design/boards/18-settings-focus-history.png) | Settings: Focus → History (the ··· menu per session is planned) |
 | [18.1](../design/boards/18.1-settings-focus-setup.png) | Settings: Focus → Setup: goal, streak days, *Clear history…* |
 
@@ -434,6 +438,18 @@ Like Docker, the tab drops the 28 pt header of board 11.3; it follows the newer 
 A deploy's detail (17.1) takes the tab bar's row like Docker's: *website* and *Production · main*, the state, commit, duration and what is live now, *Redeploy*, *Commit*, *Open in browser*, and the build log's last lines. Not connected (17.2), the tab has a token field with *Connect* and *Get token*; that's why Vercel's tab exists as soon as Vercel is added, not only once connected as board 11.3 says. A token Vercel stops accepting shows 11.3's *signed wisp out* card; *Reconnect* brings back the token field.
 
 The closed notch: a spinner with the build's time (it counts each second while it shows), a red cloud with *fail* until you open the tab, and a green cloud with *live* for ten seconds after a production deploy went live. A preview that gets ready stays quiet.
+
+## Keyed integrations (boards 16, 17 (Stripe), 22, 23)
+
+These boards were numbered 16–23 by the canvas export, next to the older 16–18 boards; the file names tell them apart (`16-home-tiles`, `17-stripe`, …).
+
+**Settings (23)**: the page has its own build, not `SettingsPage`: a 17 pt title, a grey line on what wisp does and doesn't do, and the status as a thin capsule top right (*Connected · test mode* in green). One card holds the key (*Restricted key* in bold, a black field, *Test*, help text in grey); a second card holds checkboxes, as on the board, not the switches of the older pages. A grey note under it says how often wisp checks. Not on the board and added: the result of *Test* under the field, and *Remove key* in red under the help text.
+
+**Tab (17)**: the board's header row (*Stripe* with *Test mode*, *Today · 7 days* on the right) is the tab bar's row, so the tabs stay on the left and *Test mode* with the switch sits on the right as a toolbar. A 180 pt card with *Revenue today*, the amount at 29 pt bold and *2 succeeded · 1 failed* in green and red, and a card with up to three payments: a dot, the amount in bold, *Succeeded · Visa 4242* or *Failed · card declined*, and the time (the weekday for *7 days*).
+
+**Home (16)**: a tile is *Stripe · today* in grey, the amount at 20 pt bold, and *1 failed* in red (or *2 succeeded*) on the right. Home still has 1–4 places (board 11.1), so a tile takes one of them; board 16's 3 × 2 grid with *+ Add tile* isn't built. *Show tile on Home* in Settings adds the tile at the end, or in the last place when Home is full.
+
+**Closed notch (22)**: only words, no icon: red *Stripe* with the amount for a failed payment (urgent, until you look), green *Stripe* with *+$20* for money that came in (calm, off by default).
 
 ## Language
 
