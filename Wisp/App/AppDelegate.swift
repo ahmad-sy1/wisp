@@ -88,6 +88,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
     }
 
+    /// A focus session under way is kept as stopped early.
+    func applicationWillTerminate(_ notification: Notification) {
+        FocusStore.shared.stopForQuit()
+    }
+
     /// Opening wisp again (Spotlight, Finder, Dock) shows Settings: on a full menu bar
     /// macOS hides the status item behind the notch, so this is the fallback way in.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

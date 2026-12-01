@@ -11,10 +11,7 @@ struct FocusTab: View {
                 .frame(width: 315)
             Card { OptionsCard(focus: focus) }
         }
-        .onAppear {
-            focus.loadToday()
-            focus.refreshTask()
-        }
+        .onAppear { focus.refreshTask() }
     }
 }
 
@@ -216,12 +213,13 @@ struct FocusToolbar: View {
     @ObservedObject var focus: FocusStore
 
     var body: some View {
-        let minutes = Int(focus.todaySeconds / 60)
+        let today = focus.today()
+        let minutes = Int(today.seconds / 60)
         let time =
             minutes < 60
             ? String(localized: "\(minutes)m")
             : String(localized: "\(minutes / 60)h \(minutes % 60)m")
-        Text("Today \(focus.todaySessions) sessions · \(time)")
+        Text("Today \(today.sessions) sessions · \(time)")
             .font(.system(size: 13))
             .foregroundStyle(Theme.textSecondary)
             .lineLimit(1)
