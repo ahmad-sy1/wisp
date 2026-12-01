@@ -72,6 +72,8 @@ final class DockerStore: ObservableObject {
 
     private var client: DockerClient?
     private var stream: DockerStream?
+    /// Which stream is the current one: events and the end of an older one are ignored.
+    private var streamID: UUID?
     private var refreshWork: DispatchWorkItem?
     private var startingWork: DispatchWorkItem?
     private var retry: Task<Void, Never>?
@@ -167,36 +169,44 @@ final class DockerStore: ObservableObject {
 
     private func listen(_ client: DockerClient) {
         stream?.cancel()
-        let stream = client.events(
+        let id = UUID()
+        streamID = id
+        stream = client.events(
             onEvent: { event in
-                Task { @MainActor in DockerStore.shared.handle(event) }
+                Task { @MainActor in DockerStore.shared.handle(event, from: id) }
             },
             onEnd: {
-                Task { @MainActor in DockerStore.shared.streamEnded() }
+                Task { @MainActor in DockerStore.shared.streamEnded(id) }
             })
-        self.stream = stream
     }
 
     private func disconnectStream() {
         stream?.cancel()
         stream = nil
+        streamID = nil
         refreshWork?.cancel()
         startingWork?.cancel()
         client = nil
     }
 
     /// The engine quit (or was switched): ask again only when there is a reason to.
-    private func streamEnded() {
-        guard engine == .running else { return }
+    private func streamEnded(_ id: UUID) {
+        // A stream that was cancelled or replaced (another source) ends too: that's no news.
+        guard id == streamID, engine == .running else { return }
         // The engine may still be there and only the stream dropped; one quick look.
         connectAfterDrop()
     }
 
     private func connectAfterDrop() {
+        stream?.cancel()
         stream = nil
+        streamID = nil
         guard let client else { return }
         Task {
-            if let list = try? await client.containers(), self.engine == .running {
+            let list = try? await client.containers()
+            // Switched source or removed meanwhile: the new connection takes care of itself.
+            guard self.client?.socketPath == client.socketPath, self.stream == nil else { return }
+            if let list, self.engine == .running {
                 apply(list)
                 listen(client)
             } else if self.engine == .running {
@@ -216,8 +226,8 @@ final class DockerStore: ObservableObject {
 
     // MARK: - Events
 
-    private func handle(_ event: DockerEvent) {
-        guard engine == .running, !event.action.hasPrefix("exec_") else { return }
+    private func handle(_ event: DockerEvent, from id: UUID) {
+        guard id == streamID, engine == .running, !event.action.hasPrefix("exec_") else { return }
         var tracker = self.tracker
         let crash = tracker.handle(event)
         self.tracker = tracker
