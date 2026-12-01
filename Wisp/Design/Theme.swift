@@ -44,8 +44,9 @@ enum Theme {
     /// 4 pt the notch grows under the camera on hover.
     static let pageDot: CGFloat = 3
     static let pageDotGap: CGFloat = 4
-    /// Room under the dots, so they sit fully below the camera.
-    static let pageDotBottom: CGFloat = 0.5
+    /// Room under the dots: centred in the strip the notch grows on hover, so they sit fully
+    /// below the camera, and move along if that growth changes.
+    static let pageDotBottom: CGFloat = (NotchModel.hoverGrow.height - pageDot) / 2
     /// Dots of the alerts that don't show.
     static let pageDotInactiveOpacity = 0.32
 

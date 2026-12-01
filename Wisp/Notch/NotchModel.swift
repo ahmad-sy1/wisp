@@ -35,8 +35,9 @@ final class NotchModel: ObservableObject {
     var onOpenSettings: () -> Void = {}
     var onCollapse: () -> Void = {}
 
-    /// How much the resting notch swells while the mouse is on it.
-    static let hoverGrow = CGSize(width: 14, height: 4)
+    /// How much the resting notch swells while the mouse is on it. The page dots sit in the
+    /// height it gains (`Theme.pageDotBottom`), so keep it taller than `Theme.pageDot`.
+    nonisolated static let hoverGrow = CGSize(width: 14, height: 4)
 
     var isExpanded: Bool { phase == .expanded }
     var isCollapsed: Bool { phase == .collapsed }

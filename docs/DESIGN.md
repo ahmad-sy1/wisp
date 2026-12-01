@@ -246,7 +246,7 @@ The rest waits behind the first, and a swipe with the mouse on the closed notch 
 | Click | opens the tab of the alert that shows |
 | Reduce Motion | no sliding or following: it switches at the end of the gesture |
 | Page dots | only with the mouse on the closed notch and more than one alert; not with *Niet storen*, under a permission request or during the mail peek. Gone at once with the hover animation when the mouse leaves |
-| Dot size and place | 3 × 3 pt, round, 4 pt apart (`Theme.pageDot`, `pageDotGap`), centred on the camera in the 4 pt the notch grows on hover, 0.5 pt above its bottom edge, so they sit fully below the camera and the notch grows no more than on hover. Smaller than the 4 pt first described: a 4 pt dot 3 pt above the edge would sit mostly in the camera cut-out, where there are no pixels |
+| Dot size and place | 3 × 3 pt, round, 4 pt apart (`Theme.pageDot`, `pageDotGap`), centred on the camera in the 4 pt the notch grows on hover, 0.5 pt above its bottom edge (`pageDotBottom`, derived from the hover growth so the dots follow it), so they sit fully below the camera and the notch grows no more than on hover. Smaller than the 4 pt first described: a 4 pt dot 3 pt above the edge would sit mostly in the camera cut-out, where there are no pixels |
 | Dot colour | the alert that shows: white (`textPrimary`), full opacity; the others white at 32 % (`pageDotInactiveOpacity`). No accent or colour per kind |
 | Dot behaviour | one per alert, in the list's order. During a swipe the opacity follows the fingers (both about 66 % halfway); the stretch at the ends changes nothing. A dot fades in or out where its alert comes or goes and the row stays centred. Not clickable, no hover effect. Under Reduce Motion they switch with the alert |
 
