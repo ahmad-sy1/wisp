@@ -13,6 +13,7 @@ struct TabContent: View {
         case .departure: DepartureTab(store: .shared, openSettings: openSettings)
         case .github: GitHubTab(store: .shared, openSettings: openSettings)
         case .whoop: WhoopTab(store: .shared, openSettings: openSettings)
+        case .docker: DockerTab(store: .shared, openSettings: openSettings)
         case .focus: FocusTab(focus: .shared)
         case .clipboard: ClipboardTab(clipboard: .shared)
         case .notes: NotesTab(notes: .shared)

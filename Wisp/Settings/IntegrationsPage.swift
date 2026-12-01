@@ -9,6 +9,8 @@ struct IntegrationsPage: View {
     @ObservedObject private var github = GitHubStore.shared
     @ObservedObject private var departure = DepartureStore.shared
     @ObservedObject private var whoop = WhoopStore.shared
+    /// Docker's row says whether the engine runs.
+    @ObservedObject private var docker = DockerStore.shared
     @ObservedObject private var navigation = SettingsNavigation.shared
     @State private var removing: IntegrationInfo?
 
@@ -69,7 +71,7 @@ struct IntegrationsPage: View {
         IntegrationRow(
             model: model,
             manage: { navigation.openSetup(of: model.id) },
-            options: { navigation.page = .github },
+            options: { navigation.page = SettingsPageID.page(of: model.id) ?? .integrations },
             retry: model.id == .gmail ? { mail.restart() } : nil,
             remove: {
                 if model.state == .notSetUp {
@@ -87,6 +89,7 @@ struct IntegrationsPage: View {
         case .github: github.disconnect()
         case .ns: departure.setNSKey(nil)
         case .whoop: WhoopStore.shared.disconnect()
+        case .docker: DockerStore.shared.stop()
         }
     }
 

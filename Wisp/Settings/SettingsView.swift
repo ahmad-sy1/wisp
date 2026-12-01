@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The pages of the Settings window (boards 10.1–10.6, 10.10).
 enum SettingsPageID: String, CaseIterable, Identifiable {
-    case general, notch, integrations, agenda, departure, github, music, focus
+    case general, notch, integrations, agenda, departure, github, docker, music, focus
 
     var id: String { rawValue }
 
@@ -14,8 +14,18 @@ enum SettingsPageID: String, CaseIterable, Identifiable {
         case .agenda: String(localized: "Calendar & weather")
         case .departure: String(localized: "Departure")
         case .github: "GitHub"
+        case .docker: "Docker"
         case .music: String(localized: "Music")
         case .focus: String(localized: "Focus")
+        }
+    }
+
+    /// The page of an integration that is set up, or has options, on a page of its own.
+    static func page(of id: IntegrationID) -> SettingsPageID? {
+        switch id {
+        case .github: .github
+        case .docker: .docker
+        case .gmail, .ns, .whoop: nil
         }
     }
 
@@ -31,6 +41,7 @@ enum SettingsPageID: String, CaseIterable, Identifiable {
         case .agenda: "calendar"
         case .departure: "tram"
         case .github: WispGlyph.pullRequest
+        case .docker: WispTab.docker.symbol
         case .music: "music.note"
         case .focus: "timer"
         }
@@ -52,8 +63,8 @@ final class SettingsNavigation: ObservableObject {
         addingIntegration = false
         if IntegrationCatalog.manageSpec(for: id) != nil {
             managingIntegration = id
-        } else {
-            page = .github
+        } else if let own = SettingsPageID.page(of: id) {
+            page = own
         }
     }
 }
@@ -124,10 +135,10 @@ struct SettingsView: View {
             if !connected.isEmpty {
                 sidebarHeader(String(localized: "Connected"))
                 ForEach(connected) { row in
-                    // GitHub is the only one with a page so far.
+                    let own = SettingsPageID.page(of: row.id) ?? .integrations
                     SidebarItem(
-                        title: row.info.name, selected: navigation.page == .github, hasProblem: row.state.needsAttention,
-                        action: { navigation.page = .github },
+                        title: row.info.name, selected: navigation.page == own, hasProblem: row.state.needsAttention,
+                        action: { navigation.page = own },
                         icon: { ServiceIcon(letters: row.info.letters, color: Color(hex: row.info.tint), size: .small) })
                 }
             }
@@ -164,6 +175,7 @@ struct SettingsView: View {
         case .agenda: CalendarPage(agenda: .shared, weather: .shared)
         case .departure: DeparturePage(store: .shared, agenda: .shared)
         case .github: GitHubPage(store: .shared)
+        case .docker: DockerPage(store: .shared)
         case .music: MusicPage(spectrum: .shared)
         case .focus: FocusPage(focus: .shared)
         }

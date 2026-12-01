@@ -86,7 +86,7 @@ private struct ManageWindow: View {
                 whoop.firstName.map { String(localized: "Connected as \($0)") } ?? String(localized: "Connected")
             account = ManageAccount(
                 isConnected: whoop.hasConnection, health: health, summary: summary, address: whoop.storedClientID)
-        case .github:
+        case .github, .docker:
             account = ManageAccount()
         }
     }
@@ -279,7 +279,7 @@ private struct ManageWindow: View {
         case .gmail: mail.disconnect()
         case .ns: departure.setNSKey(nil)
         case .whoop: whoop.disconnect()
-        case .github: break
+        case .github, .docker: break
         }
         values = [:]
         phase = .idle
@@ -315,7 +315,7 @@ private struct ManageWindow: View {
             let secret = (entered[ManageSpec.clientSecretField] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             // Stores by itself once WHOOP hands out tokens, unless the window closed first.
             check = await whoop.signIn(clientID: id, secret: secret)
-        case .github:
+        case .github, .docker:
             check = .unreachable
         }
         return spec.phase(after: check)

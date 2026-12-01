@@ -1,7 +1,7 @@
 import Foundation
 
 enum IntegrationID: String, Sendable {
-    case gmail, github, ns, whoop
+    case gmail, github, ns, whoop, docker
 }
 
 /// What a service said about credentials that were not stored yet.
@@ -94,6 +94,17 @@ enum IntegrationCatalog {
             notchPreview: String(localized: "Recovery 68% · sleep 7h 12m"),
             connectWith: String(localized: "Your developer app"), setupMinutes: 5,
             keywords: ["health", "gezondheid", "sleep", "slaap", "recovery", "herstel", "strain", "fitness"]),
+        IntegrationInfo(
+            id: .docker, name: "Docker", letters: "D", tint: 0x2496ED, category: .developer,
+            summary: String(localized: "Containers and Compose projects"),
+            details: String(
+                localized:
+                    "Your Compose projects at a glance, a peek when a container crashes, and restart, logs and a shell one click away. Works with OrbStack, Docker Desktop, Colima and Rancher Desktop on this Mac."
+            ),
+            vendor: String(localized: "the Docker engine on this Mac"),
+            notchPreview: String(localized: "api crashed · rihlah · exit 1"),
+            connectWith: String(localized: "Nothing: wisp finds the engine"), setupMinutes: 1,
+            keywords: ["container", "compose", "orbstack", "colima", "podman", "devops"], hasOptions: true),
     ]
 
     /// The chips to offer: everything, what's added, and each category that has a service.

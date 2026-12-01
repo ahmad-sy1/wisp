@@ -280,7 +280,7 @@ private struct TabRow<Options: View>: View {
         switch tab {
         case .mail: "Gmail"
         case .departure: "NS"
-        case .github, .whoop: String(localized: "Integration")
+        case .github, .whoop, .docker: String(localized: "Integration")
         default: nil
         }
     }
