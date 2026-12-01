@@ -28,12 +28,12 @@ struct FocusRule: Identifiable {
     var id: String { key }
 }
 
-/// The focus timer (board 4): 25 / 50 / 90 minutes, today's sessions, and a guess of
-/// what you are working on.
+/// The focus timer (board 4): 25 / 50 / 90 minutes, the history of sessions, and a guess
+/// of what you are working on.
 ///
 /// No timer ticks in here: a running session is an end date plus one scheduled work
 /// item for the moment it ends. Views that show the countdown redraw themselves (once a
-/// second, only while visible).
+/// second, only while visible). The history only changes when a session ends.
 @MainActor
 final class FocusStore: ObservableObject {
     static let shared = FocusStore()
@@ -49,8 +49,8 @@ final class FocusStore: ObservableObject {
 
     @Published private(set) var phase: Phase = .idle
     @Published private(set) var task: FocusTask?
-    @Published private(set) var todaySessions = 0
-    @Published private(set) var todaySeconds: TimeInterval = 0
+    /// Every session of five minutes or more (`Core/FocusHistory`), kept on this Mac only.
+    @Published private(set) var history: FocusHistory
     /// Learned corrections: app (and project) → task name.
     @Published private(set) var learned: [String: String]
     /// Rules added in Settings: app (and project) → task name.
@@ -65,6 +65,14 @@ final class FocusStore: ObservableObject {
     @Published var startMusic: Bool {
         didSet { defaults.set(startMusic, forKey: Key.music) }
     }
+    /// The daily goal in minutes; 0 is off (the default).
+    @Published var dailyGoalMinutes: Int {
+        didSet { defaults.set(dailyGoalMinutes, forKey: Key.goal) }
+    }
+    /// The weekdays a streak counts on (1 is Sunday … 7 is Saturday); Monday to Friday by default.
+    @Published var streakWeekdays: Set<Int> {
+        didSet { defaults.set(streakWeekdays.sorted(), forKey: Key.streakDays) }
+    }
 
     /// Called when a session runs out (the notch opens on the Focus tab).
     var onFinished: () -> Void = {}
@@ -75,8 +83,20 @@ final class FocusStore: ObservableObject {
 
     private let defaults = UserDefaults.standard
     private var endWork: DispatchWorkItem?
-    /// When the current stretch of running began, for today's focused time.
+    /// When the current stretch of running began, for the session's focused time.
     private var runStart: Date?
+    /// The session under way, from its first start to its end or reset.
+    private var current: Current?
+    private let historyFile = FocusHistoryFile.standard
+    /// Writes the history off the main thread, one write at a time.
+    private let writer = DispatchQueue(label: "com.ahmadalasmi.wisp.focus-history")
+
+    private struct Current {
+        let start: Date
+        let planned: TimeInterval
+        let doNotDisturb: Bool
+        var focused: TimeInterval = 0
+    }
 
     private enum Key {
         static let minutes = "focusMinutes"
@@ -84,9 +104,10 @@ final class FocusStore: ObservableObject {
         static let music = "focusStartMusic"
         static let learned = "focusLearnedTasks"
         static let ownRules = "focusOwnRules"
-        static let day = "focusDay"
-        static let sessions = "focusDaySessions"
-        static let seconds = "focusDaySeconds"
+        static let goal = "focusDailyGoal"
+        static let streakDays = "focusStreakDays"
+        /// Today's numbers before the history existed; removed on launch.
+        static let retired = ["focusDay", "focusDaySessions", "focusDaySeconds"]
     }
 
     private init() {
@@ -96,7 +117,11 @@ final class FocusStore: ObservableObject {
         startMusic = defaults.bool(forKey: Key.music)
         learned = defaults.dictionary(forKey: Key.learned) as? [String: String] ?? [:]
         ownRules = defaults.dictionary(forKey: Key.ownRules) as? [String: String] ?? [:]
-        loadToday()
+        dailyGoalMinutes = max(0, defaults.integer(forKey: Key.goal))
+        let days = (defaults.array(forKey: Key.streakDays) as? [Int])?.filter { (1...7).contains($0) }
+        streakWeekdays = days.map(Set.init) ?? FocusStreakRule.defaultWeekdays
+        history = FocusHistoryFile.load(from: historyFile, calendar: .current)
+        for key in Key.retired { defaults.removeObject(forKey: key) }
     }
 
     // MARK: - Timer
@@ -136,6 +161,7 @@ final class FocusStore: ObservableObject {
         case .paused(let remaining): left = remaining
         case .idle, .finished:
             left = total
+            current = Current(start: now, planned: total, doNotDisturb: doNotDisturb)
             if task?.source != .manual { refreshTask() }
             if doNotDisturb { Self.runShortcut(Self.shortcutOn) }
             if startMusic, let track = NowPlaying.shared.track, !track.isPlaying { NowPlaying.shared.playPause() }
@@ -156,6 +182,7 @@ final class FocusStore: ObservableObject {
     func reset() {
         if case .running = phase { addFocused(until: Date()) }
         let wasActive = isActive
+        if wasActive { record(finished: false) }
         endWork?.cancel()
         phase = .idle
         if wasActive && doNotDisturb { Self.runShortcut(Self.shortcutOff) }
@@ -172,50 +199,68 @@ final class FocusStore: ObservableObject {
     private func finish() {
         guard case .running(let end) = phase else { return }
         addFocused(until: end)
-        rollDayIfNeeded()
-        todaySessions += 1
-        defaults.set(todaySessions, forKey: Key.sessions)
+        record(finished: true)
         phase = .finished
         if doNotDisturb { Self.runShortcut(Self.shortcutOff) }
         if Preferences.shared.soundsEnabled { NSSound(named: "Glass")?.play() }
         onFinished()
     }
 
-    // MARK: - Today
+    // MARK: - History
 
     private func addFocused(until now: Date) {
         guard let runStart else { return }
         self.runStart = nil
-        rollDayIfNeeded()
-        todaySeconds += max(0, now.timeIntervalSince(runStart))
-        defaults.set(todaySeconds, forKey: Key.seconds)
+        current?.focused += max(0, now.timeIntervalSince(runStart))
     }
 
-    /// Re-reads today's numbers; called when the tab opens, so a new day starts at zero.
-    func loadToday() {
-        if defaults.string(forKey: Key.day) == Self.dayKey(.now) {
-            todaySessions = defaults.integer(forKey: Key.sessions)
-            todaySeconds = defaults.double(forKey: Key.seconds)
-        } else {
-            todaySessions = 0
-            todaySeconds = 0
+    /// Keeps the session that just ended or was stopped (if it lasted five minutes).
+    private func record(finished: Bool) {
+        guard let current else { return }
+        self.current = nil
+        let source: FocusSession.Source
+        var app: String?
+        var project: String?
+        switch task?.source {
+        case .calendar: source = .calendar
+        case .automatic(let name, let proj):
+            source = proj == nil ? .app : .project
+            app = name
+            project = proj
+        case .manual, nil: source = .manual
         }
+        let session = FocusSession(
+            start: current.start, plannedSeconds: current.planned, focusedSeconds: current.focused,
+            task: task?.name ?? String(localized: "Focus"), source: source, app: app, project: project,
+            ruleKey: task?.learnKey, finished: finished, doNotDisturb: current.doNotDisturb)
+        guard history.add(session) else { return }
+        save()
     }
 
-    private func rollDayIfNeeded() {
-        let today = Self.dayKey(.now)
-        guard defaults.string(forKey: Key.day) != today else { return }
-        defaults.set(today, forKey: Key.day)
-        todaySessions = 0
-        todaySeconds = 0
-        defaults.set(0, forKey: Key.sessions)
-        defaults.set(0.0, forKey: Key.seconds)
+    private func save() {
+        guard let data = try? FocusHistoryFile.data(history) else { return }
+        let file = historyFile
+        writer.async { try? FocusHistoryFile.write(data, to: file) }
     }
 
-    private static func dayKey(_ date: Date) -> String {
-        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
-        return "\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
+    /// wisp is quitting: a session under way counts as stopped early, and is on disk
+    /// before the app is gone.
+    func stopForQuit() {
+        if case .running = phase { addFocused(until: Date()) }
+        if isActive { record(finished: false) }
+        writer.sync {}
     }
+
+    /// Focused time and sessions on the day `now` is in. Worked out when asked, so a new
+    /// day starts by itself without anything running at midnight.
+    func today(_ now: Date = .now) -> FocusDayTotal {
+        history.total(on: FocusDay(now, calendar: history.calendar))
+    }
+
+    /// The goal in seconds, or nil when it is off.
+    var dailyGoal: TimeInterval? { dailyGoalMinutes > 0 ? TimeInterval(dailyGoalMinutes * 60) : nil }
+
+    var streakRule: FocusStreakRule { FocusStreakRule(goal: dailyGoal, weekdays: streakWeekdays) }
 
     // MARK: - What am I working on?
 

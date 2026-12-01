@@ -90,6 +90,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Opening wisp again (Spotlight, Finder, Dock) shows Settings: on a full menu bar
     /// macOS hides the status item behind the notch, so this is the fallback way in.
+    func applicationWillTerminate(_ notification: Notification) {
+        FocusStore.shared.stopForQuit()
+    }
+
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         openSettings()
         return false
