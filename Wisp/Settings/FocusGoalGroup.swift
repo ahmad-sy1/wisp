@@ -103,6 +103,10 @@ struct FocusGoalGroup: View {
             .padding(15)
         }
         .onAppear { custom = Choice.of(focus.dailyGoalMinutes) == .custom }
+        // A goal between whole hours, such as one taken from the suggestion, shows the stepper.
+        .onChange(of: focus.dailyGoalMinutes) { _, minutes in
+            if Choice.of(minutes) == .custom { custom = true }
+        }
     }
 
     private func explanation(_ text: String) -> some View {
