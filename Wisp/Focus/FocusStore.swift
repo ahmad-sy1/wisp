@@ -51,6 +51,9 @@ final class FocusStore: ObservableObject {
     @Published private(set) var task: FocusTask?
     /// Every session of five minutes or more (`Core/FocusHistory`), kept on this Mac only.
     @Published private(set) var history: FocusHistory
+    /// The Focus tab shows the Week page instead of the timer. Back to the timer whenever
+    /// the tab goes away, so opening it always starts on the timer.
+    @Published var showsWeek = false
     /// Learned corrections: app (and project) → task name.
     @Published private(set) var learned: [String: String]
     /// Rules added in Settings: app (and project) → task name.

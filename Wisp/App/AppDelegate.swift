@@ -44,6 +44,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // `open wisp.app --args -openOnLaunch mail` opens the panel on that tab (for screenshots).
             if let name = UserDefaults.standard.string(forKey: "openOnLaunch") {
                 notch.expand(to: WispTab(rawValue: name) ?? .home)
+                // `-focusWeek YES` shows the Focus tab's Week page.
+                if UserDefaults.standard.bool(forKey: "focusWeek") { FocusStore.shared.showsWeek = true }
                 // `-openMore YES` opens the *More* menu of a full tab bar, once the panel is open.
                 if UserDefaults.standard.bool(forKey: "openMore") {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1) { notch.model.moreOpen = true }
