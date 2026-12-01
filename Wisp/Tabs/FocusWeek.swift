@@ -23,7 +23,7 @@ struct FocusWeekPage: View {
             .frame(width: 340)
             Card {
                 DayCard(history: history, day: day, today: today, accent: prefs.accent.color) {
-                    SettingsNavigation.shared.page = .focus
+                    SettingsNavigation.shared.openFocusHistory(on: day)
                     openSettings()
                 }
             }

@@ -61,8 +61,8 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [17.2](../design/boards/17.2-vercel-not-connected.png) | Vercel: not connected yet, paste a token |
 | [17.3](../design/boards/17.3-vercel-closed-notch.png) | closed notch: building, failed, production live |
 | [17.4](../design/boards/17.4-vercel-peek-failed.png) | peek: a deploy failed |
-| [18](../design/boards/18-settings-focus-history.png) | Settings: Focus → History (planned) |
-| [18.1](../design/boards/18.1-settings-focus-setup.png) | Settings: Focus → Setup: goal, streak days, *Clear history…* (planned) |
+| [18](../design/boards/18-settings-focus-history.png) | Settings: Focus → History (the ··· menu per session is planned) |
+| [18.1](../design/boards/18.1-settings-focus-setup.png) | Settings: Focus → Setup: goal, streak days, *Clear history…* |
 
 ## App icon
 
@@ -184,7 +184,25 @@ The Week page (board 4.1). Opening the tab always shows the timer, also during a
 |---|---|
 | Tab bar | the summary as plain grey text and a *‹ Timer* key (secondary) that goes back |
 | Left card (340 pt) | *This week* and the total (15 pt semibold); on the right *+1h 05m vs last week* (12 pt grey, never green or red: this week so far against last week up to the same weekday; just *+1h 05m* when the words don't fit, the sentence as a tooltip; hidden while there is no earlier week). Seven 26 pt bars Mon–Sun, radius 6, scaled to the highest day or the goal, whichever is higher; the chosen day (today at first) in the accent colour, the others `trackOff`; a day without focus is a 3 pt sliver, a coming day a 4 pt `textFaint` dot. Weekday letters below (12 pt; the chosen one white and semibold). With a goal, a dashed `textFaint` line at its height with *2h* (11 pt) at the end. A click on a bar chooses that day; its time is the tooltip |
-| Right card | the chosen day (*Today*, *Yesterday*, or the weekday) and its total; its tasks, most time first, each with the source's symbol (calendar, terminal for a project, app, pencil for typed), the time, and a 3 pt bar for its share against the day's biggest task (accent on `control`). Scrolls inside the card. *No focus this day* when empty. *See history ›* (12.5 pt grey) at the bottom opens Settings → Focus; until the History page exists (board 18) it doesn't choose the day there yet |
+| Right card | the chosen day (*Today*, *Yesterday*, or the weekday) and its total; its tasks, most time first, each with the source's symbol (calendar, terminal for a project, app, pencil for typed), the time, and a 3 pt bar for its share against the day's biggest task (accent on `control`). Scrolls inside the card. *No focus this day* when empty. *See history ›* (12.5 pt grey) at the bottom opens Settings → Focus → History on that day |
+
+Settings → Focus has *History · Setup* at the top right (a segmented control in the page's action place); *See history ›* in the notch opens History on its day; otherwise History opens on today (the day is forgotten when the window closes or Focus is chosen in the sidebar), and the sidebar keeps the last History/Setup choice.
+
+History (board 18), worked out when the page draws:
+
+| Part | Spec |
+|---|---|
+| Numbers | four cards: *This week* (and the difference with last week so far, or *So far* in the first week), *Daily average* (*last 30 days*, or fewer days for a younger history), *Current streak* (*goal 2h · Mon–Fri*, or *25m a day · …* without a goal) and *Longest streak* (*95 active days*). Label 12 pt grey, value 20 pt bold, line 11.5 pt grey |
+| Heatmap | 52 weeks, Monday at the top, a column per week, square cells sized to the card (about 7 pt, 2 pt apart, radius 1.5); month names above the column where a month starts (not over a half month at the left edge), *M W F* on the left. Five levels: `control` for none, then the accent at 30, 50, 75 and 100 % (100 % at or above the goal, or 25 minutes without one). Coming days are left out. The chosen day has a white outline; a click chooses another. Below: *Tue 1 Dec · 48m · 2 sessions* and *Less ▪▪▪▪ Goal* (*25m* without a goal) |
+| Tasks | *Week · Month · Year* (the calendar week, month or year so far); each task with *6 sessions*, the time, and a 3 pt bar against the biggest task. *No focus in this period* when empty |
+| Day | the chosen day and its total; a row per session: *09:10–09:35*, the task, the time. Stopped early reads *23 of 25m* in grey. Sessions kept before the end time was stored show their start plus the focused time. *No focus this day* when empty. The ··· menu (change the task, delete) is the next step |
+
+Setup (board 18.1) keeps the timer settings and the task rules, and adds:
+
+| Part | Spec |
+|---|---|
+| Goal and streak | *Daily goal*: *Off · 1h · 2h · 3h · 4h · Custom*, Off by default, with the board's explanation below. *Custom* adds a *Custom goal* row with a stepper (15 minutes to 12 hours, in quarters). After seven active days, while no goal is set, one row asks *You average 1h 15m. Set a goal?* with *Not now* and *Set 1h 15m*; either answer (or setting a goal) makes it go for good. *Count streak on*: seven 26 pt round keys, Monday first, chosen ones in the accent colour (Monday to Friday by default), with the board's explanation |
+| History | *Focus history*, *Focus history is stored only on this Mac.*, and *Clear history…* (danger), which asks first and is off while there is nothing to clear |
 
 Settings → Focus (board 10.6): each rule shows *Geleerd* or *Zelf ingesteld*. *+ Koppeling toevoegen* opens a form inside the card, which the board doesn't show: an app menu (the running apps and *Andere…*), an optional project, the task, *Annuleren* and *Toevoegen*. Not built yet: the board's *Standaard* rules and sites (*Safari · trello.com*).
 

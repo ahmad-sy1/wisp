@@ -57,6 +57,17 @@ final class SettingsNavigation: ObservableObject {
     @Published var addingIntegration = false
     /// The Manage window is open for this service.
     @Published var managingIntegration: IntegrationID?
+    /// Settings → Focus shows its History or its Setup (board 18, 18.1).
+    @Published var focusSection: FocusSettingsSection = .history
+    /// The day chosen in Settings → Focus → History; today when nil.
+    @Published var focusDay: FocusDay?
+
+    /// *See history ›* in the notch: Settings → Focus → History on that day.
+    func openFocusHistory(on day: FocusDay) {
+        page = .focus
+        focusSection = .history
+        focusDay = day
+    }
 
     /// Closes *Add integration* and goes to where this service is set up.
     func openSetup(of id: IntegrationID) {
@@ -153,7 +164,11 @@ struct SettingsView: View {
     private func pageItem(_ id: SettingsPageID, badge: Int = 0) -> some View {
         SidebarItem(
             title: id.title, selected: navigation.page == id, badge: badge,
-            action: { navigation.page = id },
+            action: {
+                // From the sidebar, Focus → History starts on today.
+                if id == .focus { navigation.focusDay = nil }
+                navigation.page = id
+            },
             icon: { Image.wisp(id.symbol).font(.system(size: 13)).frame(width: 18) })
     }
 

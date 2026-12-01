@@ -28,6 +28,24 @@ enum FocusTime {
         return (seconds > 0 ? "+" : "−") + text(abs(seconds))
     }
 
+    /// The streak days: "Mon–Fri", "Every day", or a list ("Mon, Wed, Fri"), Monday first.
+    static func weekdays(_ days: Set<Int>, calendar: Calendar, locale: Locale = .current) -> String {
+        if days.count == 7 { return String(localized: "Every day") }
+        if days.isEmpty { return String(localized: "No days") }
+        var named = calendar
+        named.locale = locale
+        let names = named.shortStandaloneWeekdaySymbols
+        if days == FocusStreakRule.defaultWeekdays { return "\(names[1])–\(names[5])" }
+        return [2, 3, 4, 5, 6, 7, 1].filter(days.contains).map { names[$0 - 1] }.joined(separator: ", ")
+    }
+
+    /// "Tue 1 Dec": a day in the history.
+    static func shortDate(_ day: FocusDay, calendar: Calendar, locale: Locale = .current) -> String {
+        let style = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone)
+            .weekday(.abbreviated).day().month(.abbreviated)
+        return day.noon(in: calendar).formatted(style)
+    }
+
     /// "Today", "Yesterday", or the weekday ("Monday").
     static func dayName(_ day: FocusDay, today: FocusDay, calendar: Calendar, locale: Locale = .current) -> String {
         if day == today { return String(localized: "Today") }

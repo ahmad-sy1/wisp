@@ -70,11 +70,19 @@ final class FocusStore: ObservableObject {
     }
     /// The daily goal in minutes; 0 is off (the default).
     @Published var dailyGoalMinutes: Int {
-        didSet { defaults.set(dailyGoalMinutes, forKey: Key.goal) }
+        didSet {
+            defaults.set(dailyGoalMinutes, forKey: Key.goal)
+            // Someone who sets a goal doesn't need it suggested any more.
+            if dailyGoalMinutes > 0 { goalOffered = true }
+        }
     }
     /// The weekdays a streak counts on (1 is Sunday … 7 is Saturday); Monday to Friday by default.
     @Published var streakWeekdays: Set<Int> {
         didSet { defaults.set(streakWeekdays.sorted(), forKey: Key.streakDays) }
+    }
+    /// "You average X. Set a goal?" has been answered (or a goal was set); it shows once.
+    @Published var goalOffered: Bool {
+        didSet { defaults.set(goalOffered, forKey: Key.goalOffered) }
     }
 
     /// Called when a session runs out (the notch opens on the Focus tab).
@@ -109,6 +117,7 @@ final class FocusStore: ObservableObject {
         static let ownRules = "focusOwnRules"
         static let goal = "focusDailyGoal"
         static let streakDays = "focusStreakDays"
+        static let goalOffered = "focusGoalOffered"
         /// Today's numbers before the history existed; removed on launch.
         static let retired = ["focusDay", "focusDaySessions", "focusDaySeconds"]
     }
@@ -123,6 +132,7 @@ final class FocusStore: ObservableObject {
         dailyGoalMinutes = max(0, defaults.integer(forKey: Key.goal))
         let days = (defaults.array(forKey: Key.streakDays) as? [Int])?.filter { (1...7).contains($0) }
         streakWeekdays = days.map(Set.init) ?? FocusStreakRule.defaultWeekdays
+        goalOffered = defaults.bool(forKey: Key.goalOffered)
         history = FocusHistoryFile.load(from: historyFile, calendar: .current)
         for key in Key.retired { defaults.removeObject(forKey: key) }
         // Days are counted in the time zone the Mac is in: on a trip, regroup the sessions
@@ -197,7 +207,7 @@ final class FocusStore: ObservableObject {
     func reset() {
         if case .running = phase { addFocused(until: Date()) }
         let wasActive = isActive
-        if wasActive { record(finished: false) }
+        if wasActive { record(finished: false, end: Date()) }
         endWork?.cancel()
         phase = .idle
         if wasActive && doNotDisturb { Self.runShortcut(Self.shortcutOff) }
@@ -214,7 +224,7 @@ final class FocusStore: ObservableObject {
     private func finish() {
         guard case .running(let end) = phase else { return }
         addFocused(until: end)
-        record(finished: true)
+        record(finished: true, end: end)
         phase = .finished
         if doNotDisturb { Self.runShortcut(Self.shortcutOff) }
         if Preferences.shared.soundsEnabled { NSSound(named: "Glass")?.play() }
@@ -230,7 +240,7 @@ final class FocusStore: ObservableObject {
     }
 
     /// Keeps the session that just ended or was stopped (if it lasted five minutes).
-    private func record(finished: Bool) {
+    private func record(finished: Bool, end: Date) {
         guard let current else { return }
         self.current = nil
         let source: FocusSession.Source
@@ -245,7 +255,7 @@ final class FocusStore: ObservableObject {
         case .manual, nil: source = .manual
         }
         let session = FocusSession(
-            start: current.start, plannedSeconds: current.planned, focusedSeconds: current.focused,
+            start: current.start, end: end, plannedSeconds: current.planned, focusedSeconds: current.focused,
             task: task?.name ?? String(localized: "Focus"), source: source, app: app, project: project,
             ruleKey: task?.learnKey, finished: finished, doNotDisturb: current.doNotDisturb)
         guard history.add(session) else { return }
@@ -262,8 +272,23 @@ final class FocusStore: ObservableObject {
     /// before the app is gone.
     func stopForQuit() {
         if case .running = phase { addFocused(until: Date()) }
-        if isActive { record(finished: false) }
+        if isActive { record(finished: false, end: Date()) }
         writer.sync {}
+    }
+
+    /// *Clear history…* in Settings: every session goes, and so does the file. A session
+    /// under way is kept when it ends.
+    func clearHistory() {
+        history.clear()
+        let file = historyFile
+        writer.async { FocusHistoryFile.remove(at: file) }
+    }
+
+    /// "You average 1h 15m. Set a goal?": after seven active days, while no goal is set and
+    /// the question hasn't been answered.
+    func goalSuggestion(_ now: Date = .now) -> TimeInterval? {
+        guard dailyGoal == nil, !goalOffered else { return nil }
+        return history.suggestedGoal(FocusDay(now, calendar: history.calendar))
     }
 
     /// Focused time and sessions on the day `now` is in. Worked out when asked, so a new

@@ -131,6 +131,46 @@
         }
       }
     },
+    "%lld active days" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld active day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld active days"
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld actieve dag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld actieve dagen"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld comments" : {
       "localizations" : {
         "nl" : {
@@ -157,6 +197,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld d geleden"
+          }
+        }
+      }
+    },
+    "%lld days" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dagen"
+                }
+              }
+            }
           }
         }
       }
@@ -301,6 +381,16 @@
         }
       }
     },
+    "%lld of %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld van %2$@"
+          }
+        }
+      }
+    },
     "%lld of %lld" : {
       "localizations" : {
         "nl" : {
@@ -357,6 +447,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld s"
+          }
+        }
+      }
+    },
+    "%lld sessions" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld session"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sessions"
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sessie"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sessies"
+                }
+              }
+            }
           }
         }
       }
@@ -551,6 +681,16 @@
         }
       }
     },
+    "25m a day · %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "25m per dag · %@"
+          }
+        }
+      }
+    },
     "A backup is made first: %@. Other settings stay as they are, but the file is reformatted (keys in alphabetical order)." : {
       "localizations" : {
         "nl" : {
@@ -607,6 +747,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zacht geluidje bij meldingen"
+          }
+        }
+      }
+    },
+    "A streak day is a selected day where you reach your goal (25 minutes without one). Other days never break your streak, and today can't break it until the day is over." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een streakdag is een gekozen dag waarop je je doel haalt (25 minuten zonder doel). Andere dagen breken je streak nooit, en vandaag kan hem pas breken als de dag voorbij is."
           }
         }
       }
@@ -1431,12 +1581,42 @@
         }
       }
     },
+    "Clear history" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wis geschiedenis"
+          }
+        }
+      }
+    },
+    "Clear history…" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wis geschiedenis…"
+          }
+        }
+      }
+    },
     "Clear search" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoekopdracht wissen"
+          }
+        }
+      }
+    },
+    "Clear your focus history?" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je focusgeschiedenis wissen?"
           }
         }
       }
@@ -1871,6 +2051,26 @@
         }
       }
     },
+    "Count streak on" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Streak telt op"
+          }
+        }
+      }
+    },
+    "Counted in focused minutes, pauses excluded. Sessions under 5 minutes are ignored. Stopped-early sessions count for the time they ran." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geteld in gefocuste minuten, pauzes niet meegerekend. Sessies korter dan 5 minuten tellen niet mee. Eerder gestopte sessies tellen voor de tijd dat ze liepen."
+          }
+        }
+      }
+    },
     "Create a token at vercel.com/account/settings/tokens" : {
       "localizations" : {
         "nl" : {
@@ -1927,6 +2127,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aangemaakt"
+          }
+        }
+      }
+    },
+    "Current streak" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huidige streak"
+          }
+        }
+      }
+    },
+    "Custom" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigen"
+          }
+        }
+      }
+    },
+    "Custom goal" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigen doel"
+          }
+        }
+      }
+    },
+    "Daily average" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daggemiddelde"
+          }
+        }
+      }
+    },
+    "Daily goal" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dagdoel"
           }
         }
       }
@@ -2201,6 +2451,26 @@
         }
       }
     },
+    "Every day" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elke dag"
+          }
+        }
+      }
+    },
+    "Every session and its totals are deleted from this Mac. This can't be undone." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle sessies en hun totalen worden van deze Mac verwijderd. Dit kan niet ongedaan worden gemaakt."
+          }
+        }
+      }
+    },
     "Exited" : {
       "localizations" : {
         "nl" : {
@@ -2287,6 +2557,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Focus"
+          }
+        }
+      }
+    },
+    "Focus history" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focusgeschiedenis"
+          }
+        }
+      }
+    },
+    "Focus history is stored only on this Mac." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je focusgeschiedenis staat alleen op deze Mac."
+          }
+        }
+      }
+    },
+    "Focus per day, the last 52 weeks" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focus per dag, de afgelopen 52 weken"
           }
         }
       }
@@ -2497,6 +2797,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ga nu, wachten helpt niet"
+          }
+        }
+      }
+    },
+    "Goal" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doel"
+          }
+        }
+      }
+    },
+    "Goal and streak" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doel en streak"
           }
         }
       }
@@ -2921,6 +3241,16 @@
         }
       }
     },
+    "Less" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minder"
+          }
+        }
+      }
+    },
     "Less smooth when your Mac isn't on power" : {
       "localizations" : {
         "nl" : {
@@ -3031,6 +3361,16 @@
         }
       }
     },
+    "Longest streak" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langste streak"
+          }
+        }
+      }
+    },
     "Looking for your repositories…" : {
       "localizations" : {
         "nl" : {
@@ -3117,6 +3457,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mist er een? Vraag een integratie aan"
+          }
+        }
+      }
+    },
+    "Month" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maand"
           }
         }
       }
@@ -3331,6 +3681,16 @@
         }
       }
     },
+    "No days" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen dagen"
+          }
+        }
+      }
+    },
     "No deploys yet" : {
       "localizations" : {
         "nl" : {
@@ -3347,6 +3707,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nog geen engine gevonden"
+          }
+        }
+      }
+    },
+    "No focus in this period" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen focus in deze periode"
           }
         }
       }
@@ -4731,6 +5101,16 @@
         }
       }
     },
+    "Set %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet op %@"
+          }
+        }
+      }
+    },
     "Set by you" : {
       "localizations" : {
         "nl" : {
@@ -4967,6 +5347,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Slaap"
+          }
+        }
+      }
+    },
+    "So far" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tot nu toe"
           }
         }
       }
@@ -5297,6 +5687,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taak"
+          }
+        }
+      }
+    },
+    "Tasks" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taken"
           }
         }
       }
@@ -5891,6 +6291,16 @@
         }
       }
     },
+    "Week" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Week"
+          }
+        }
+      }
+    },
     "What are you working on?" : {
       "localizations" : {
         "nl" : {
@@ -6031,12 +6441,32 @@
         }
       }
     },
+    "Year" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaar"
+          }
+        }
+      }
+    },
     "Yesterday" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gisteren"
+          }
+        }
+      }
+    },
+    "You average %@. Set a goal?" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je haalt gemiddeld %@. Een doel instellen?"
           }
         }
       }
@@ -6381,6 +6811,16 @@
         }
       }
     },
+    "goal %@ · %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "doel %1$@ · %2$@"
+          }
+        }
+      }
+    },
     "heavy rain" : {
       "localizations" : {
         "nl" : {
@@ -6417,6 +6857,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "zojuist"
+          }
+        }
+      }
+    },
+    "last 30 days" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "afgelopen 30 dagen"
           }
         }
       }

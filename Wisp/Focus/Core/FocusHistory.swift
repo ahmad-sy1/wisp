@@ -228,6 +228,21 @@ struct FocusHistory: Equatable, Sendable {
         }
     }
 
+    /// Where a month starts in the heatmap: the index of the first column whose Monday is in
+    /// a new month, with that month (1–12). The first column only counts when it starts a month,
+    /// so a label never sits over a half month at the left edge.
+    func monthStarts(_ weeks: [[FocusDay]]) -> [(column: Int, month: Int)] {
+        var result: [(column: Int, month: Int)] = []
+        for (index, week) in weeks.enumerated() {
+            guard let monday = week.first else { continue }
+            let previous = index > 0 ? weeks[index - 1].first?.month : nil
+            if previous.map({ $0 != monday.month }) ?? (monday.day <= 7) {
+                result.append((index, monday.month))
+            }
+        }
+        return result
+    }
+
     /// Columns of Monday-to-Sunday weeks, oldest first, the last one holding today.
     func heatmapWeeks(_ today: FocusDay, count: Int = 52) -> [[FocusDay]] {
         let monday = week(containing: today)[0]

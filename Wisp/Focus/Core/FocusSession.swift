@@ -16,6 +16,8 @@ struct FocusSession: Codable, Equatable, Identifiable, Sendable {
 
     let id: UUID
     let start: Date
+    /// When it finished or was stopped; missing in sessions kept before this was added.
+    let end: Date?
     /// The duration that was chosen (25, 50 or 90 minutes).
     let plannedSeconds: TimeInterval
     /// Time actually focused: pauses don't count.
@@ -33,12 +35,13 @@ struct FocusSession: Codable, Equatable, Identifiable, Sendable {
     let doNotDisturb: Bool
 
     init(
-        id: UUID = UUID(), start: Date, plannedSeconds: TimeInterval, focusedSeconds: TimeInterval, task: String,
+        id: UUID = UUID(), start: Date, end: Date? = nil, plannedSeconds: TimeInterval, focusedSeconds: TimeInterval, task: String,
         source: Source, app: String? = nil, project: String? = nil, ruleKey: String? = nil, finished: Bool,
         doNotDisturb: Bool
     ) {
         self.id = id
         self.start = start
+        self.end = end
         self.plannedSeconds = plannedSeconds
         self.focusedSeconds = focusedSeconds
         self.task = task
@@ -49,6 +52,9 @@ struct FocusSession: Codable, Equatable, Identifiable, Sendable {
         self.finished = finished
         self.doNotDisturb = doNotDisturb
     }
+
+    /// The end, or for an older session its start plus the time focused.
+    var shownEnd: Date { end ?? start.addingTimeInterval(focusedSeconds) }
 }
 
 /// A calendar day, independent of the time zone it is looked at in later. A session

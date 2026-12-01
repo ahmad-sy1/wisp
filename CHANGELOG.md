@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Focus history, step 3 (boards 18, 18.1): Settings → Focus has *History · Setup*. History shows this week, the 30-day average, the current and longest streak, a year of days as a heatmap, your tasks per week, month or year, and the sessions of a day (*See history ›* in the notch opens it on that day). Setup adds a daily goal (Off by default, a suggestion after seven days), the weekdays a streak counts on, and *Clear history…*
 - Focus history, step 2 (boards 4.1, 4.2): today's summary in the Focus tab bar is a button to a Week page with a bar per day, a goal line, this week against last week, and the chosen day's tasks; *‹ Timer* goes back. The Focus history boards are in `design/boards`
 - Focus history, step 1: every focus session of 5 minutes or more is kept on this Mac (start, focused time without pauses, task and source, finished or stopped early), with a total per day; today's numbers in the tab bar now come from it. Weeks, streaks and the views follow in the next steps
 - Docker (boards 16–16.4): your Compose projects in a tab of their own, a container's detail with its last log lines, CPU and memory, and restart, start, stop, a shell and the full logs one click away. A crashed container peeks with the error and leaves a red count on the closed notch; an unhealthy one an orange count; a starting Compose project shows how many containers are ready. Works with OrbStack, Docker Desktop, Colima and Rancher Desktop, without polling: wisp listens to the engine's event stream

@@ -58,6 +58,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let settingsPage = UserDefaults.standard.string(forKey: "settingsPage").flatMap(SettingsPageID.init(rawValue:))
             if let settingsPage {
                 SettingsNavigation.shared.page = settingsPage
+                // `-focusSection setup` shows Settings → Focus → Setup instead of History.
+                if UserDefaults.standard.string(forKey: "focusSection") == "setup" {
+                    SettingsNavigation.shared.focusSection = .setup
+                }
                 // `-addIntegration YES` opens that window on top (Integrations only).
                 SettingsNavigation.shared.addingIntegration = UserDefaults.standard.bool(forKey: "addIntegration")
                 // `-manageIntegration gmail` opens the Manage window, with `-manageState` for a state.
@@ -529,6 +533,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             window.setContentSize(NSSize(width: 760, height: 620))
             window.center()
             settingsWindow = window
+            // A day chosen with *See history ›* is for that visit; next time History opens on today.
+            NotificationCenter.default.addObserver(
+                forName: NSWindow.willCloseNotification, object: window, queue: .main
+            ) { _ in
+                MainActor.assumeIsolated { SettingsNavigation.shared.focusDay = nil }
+            }
         }
         NSApp.activate()
         settingsWindow?.makeKeyAndOrderFront(nil)
