@@ -3,7 +3,8 @@ import SwiftUI
 /// UI state of the notch, shared by the controller and the SwiftUI views.
 @MainActor
 final class NotchModel: ObservableObject {
-    /// `peek`: the short mail notification (board 8), between closed and open.
+    /// `peek`: a short notification (new mail, board 8; a crash or a failed deploy), between
+    /// closed and open.
     enum Phase { case collapsed, peek, expanded }
 
     @Published var phase: Phase = .collapsed
@@ -28,8 +29,14 @@ final class NotchModel: ObservableObject {
     @Published var tickOffset: CGFloat = 0
     /// A short flash of colour over the closed notch (CI passed or failed).
     @Published var flash: Color?
-    /// The message the peek shows.
-    @Published var peekMail: MailMessage?
+    /// What the peek shows.
+    @Published var peek: Peek?
+
+    /// A peek: new mail, or an alert from a service with up to three keys.
+    enum Peek {
+        case mail(MailMessage)
+        case alert(PeekAlert)
+    }
 
     var onTapCollapsed: () -> Void = {}
     var onOpenSettings: () -> Void = {}

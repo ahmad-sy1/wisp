@@ -142,3 +142,32 @@ extension StatusWings {
         }
     }
 }
+
+extension StatusWings {
+    /// Docker on the closed notch (board *Dichte notch · statussen*): a cube and a count, or a
+    /// spinner and how much of a Compose project is ready. Where it goes is `DockerCompact.slot`.
+    init(_ compact: DockerCompact) {
+        switch compact {
+        case .crashed(let count):
+            self.init(
+                icon: .symbol(WispTab.docker.symbol, Theme.badge), left: "", right: "\(count)", rightColor: Theme.redText,
+                tab: .docker)
+        case .unhealthy(let count):
+            self.init(
+                icon: .symbol(WispTab.docker.symbol, Theme.warning), left: "", right: "\(count)", rightColor: Theme.warning,
+                tab: .docker)
+        case .starting(let ready, let total):
+            self.init(icon: .spinner, left: "", right: "\(ready)/\(total)", rightColor: Theme.textPrimary, tab: .docker)
+        }
+    }
+}
+
+extension DockerCompact {
+    var slot: ClosedNotchSlot {
+        switch self {
+        case .crashed: .dockerCrashed
+        case .unhealthy: .dockerUnhealthy
+        case .starting: .dockerStarting
+        }
+    }
+}

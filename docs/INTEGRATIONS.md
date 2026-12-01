@@ -11,6 +11,7 @@ Golden rule: **check the official documentation when you build or change an inte
 | GitHub | planned | sign in with GitHub |
 | Notion | planned | sign in with Notion |
 | WHOOP | ✓ live | your own WHOOP developer app, then sign in with WHOOP |
+| Docker | ✓ live | nothing: the engine's Unix socket on this Mac |
 | Agenda | ✓ live | macOS Calendar access (EventKit) |
 | Weather | ✓ live | nothing (Open-Meteo, no key) |
 | System info | ✓ live | nothing; Location access only to show the Wi-Fi name |
@@ -115,6 +116,13 @@ Docs: <https://developer.whoop.com/docs/developing/oauth>, <https://developer.wh
 - **Tokens**: the access token lasts an hour. `offline` brings a refresh token; every refresh hands out a new pair and the old refresh token stops working, so refreshes never overlap (`WhoopClient` is an actor) and each new pair goes to the Keychain at once. A refused refresh means WHOOP signed wisp out: the tab says since when and offers *Reconnect*, which signs in again with the stored client.
 - **Data** (`/developer/v2/`): `recovery?limit=7` (score, HRV, resting heart rate, the bars), `activity/sleep?limit=5` (the last night that isn't a nap), `cycle?limit=1` (today's strain and kilojoules), `user/profile/basic` (the first name in Settings). Only records with `score_state` `SCORED` count. Every 30 minutes while connected, on waking if the last answer is older, and when you open the tab if it's stale. Nothing is written to disk.
 - **Disconnect** calls `DELETE /developer/v2/user/access` and deletes the client ID, secret and tokens from the Keychain.
+
+## Docker
+
+- **Where**: the engine's Unix socket, nothing over the network. wisp looks for, in this order, OrbStack (`~/.orbstack/run/docker.sock`), Docker Desktop (`~/.docker/run/docker.sock`), Colima (`~/.colima/default/docker.sock`), Rancher Desktop (`~/.rd/docker.sock`) and `/var/run/docker.sock`; Settings → Docker can pin one. The Engine API (`/v1.41`, Docker 20.10 and newer) is spoken by hand: HTTP/1.1 with `Connection: close`, chunked bodies decoded as they arrive (`DockerWire`).
+- **Reading**: `GET /containers/json?all=1` (Compose groups come from the `com.docker.compose.project`, `…service` and `…project.working_dir` labels; health and exit code from the status text), `/containers/{id}/logs?timestamps=1&tail=…` (the 8-byte frames of a container without a TTY are taken apart), `/containers/{id}/json` for when it started or stopped, and `/containers/{id}/stats?stream=false` for CPU and memory, worked out as `docker stats` does. Logs, times and usage are only read while a container's detail is open, every 3 s.
+- **Listening**: `GET /events` filtered to container events (`create`, `start`, `restart`, `kill`, `stop`, `die`, `oom`, `destroy`, `health_status`; not the `exec_*` of health checks). One background thread waits in `read`, so it costs nothing; after an event the list is read once more. A `die` with a non-zero exit code is a crash unless a `kill` or `stop` came within 15 s before it (that's `docker stop` or `compose down`). A container that keeps crashing peeks once every five minutes. When the stream ends because the engine quit, wisp asks again only when the tab opens, after waking, or for a minute after *Start OrbStack*.
+- **Writing**, only after a click: `POST /containers/{id}/restart|start|stop`. Starting a project starts its containers one by one through the API, not through `docker compose`, so `depends_on` isn't waited for. *Shell* (`docker exec -it … sh`, bash when there is one) and *Full logs* (`docker logs -f`) are a `.command` file in the temporary folder that Terminal opens, with `DOCKER_HOST` set to the socket in use and `docker` from your own login shell; that way wisp needs no Automation permission.
 
 ## Planned: Notion
 

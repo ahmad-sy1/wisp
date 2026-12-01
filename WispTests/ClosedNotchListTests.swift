@@ -18,7 +18,12 @@ final class ClosedNotchListTests: XCTestCase {
     /// status, unread mail; a trip goes before GitHub.
     func testOrderIsFixedWhateverTheOrderOfArrival() {
         let all = ClosedNotchSlot.allCases
-        XCTAssertEqual(all, [.focus, .departure, .ciFailed, .review, .comments, .music, .ciRunning, .mail])
+        XCTAssertEqual(
+            all,
+            [
+                .focus, .departure, .ciFailed, .dockerCrashed, .dockerUnhealthy, .review, .comments, .music, .ciRunning,
+                .dockerStarting, .mail,
+            ])
         XCTAssertEqual(list(all.reversed()).entries.map(\.slot), all)
         XCTAssertEqual(list([.mail, .music, .ciFailed, .departure]).entries.map(\.slot), [.departure, .ciFailed, .music, .mail])
     }

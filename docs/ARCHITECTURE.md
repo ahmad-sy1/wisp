@@ -22,6 +22,7 @@ wisp.app
 | `Wisp/Departure` | `Core`: the departure engine, models and provider protocols (no UI, unit tested) |
 | `Wisp/GitHub` | `GitHubStore`; `Core`: the API client, models and radar logic (no UI, unit tested) |
 | `Wisp/WHOOP` | `WhoopStore`; `Core`: the OAuth steps, the API client and the parsers (no UI, unit tested) |
+| `Wisp/Docker` | `DockerStore`; `Core`: HTTP over the engine's Unix socket, the parsers, and the tracker that turns events into crashes (no UI, unit tested) |
 | `Wisp/Integrations` | `Core`: the catalog behind *Add integration*, what the Manage window and the Integrations list show (no UI, unit tested) |
 | `Wisp/Agenda` | `AgendaStore` (EventKit, today's events, shifts) and `WeatherStore` (Open-Meteo) |
 | `Wisp/Clipboard` | `ClipboardStore`: the last 20 copied texts, stored in `clipboard.json` |
@@ -156,6 +157,18 @@ WHOOP v2 API ◄─ WhoopClient (actor: token refresh, one at a time) ◄─ Who
 - **`WhoopStore`** keeps the client ID, secret and tokens in the Keychain and the scores in memory. While connected one task sleeps 30 minutes between rounds; waking from sleep and opening the tab ask again if the last answer is older. `signIn` waits for the browser with a checked continuation that the callback, a five-minute timeout or closing the Manage window resolves.
 - **The tab** is `WhoopTab` on the shared `IntegrationTab` template (board 11.3). It only exists while WHOOP is connected: the store sets `Preferences.unavailableTabs`, which `availableTabs` (Settings → Notch) and `visibleTabs` (the tab bar) leave out. A first connection puts the tab right after GitHub, so it doesn't land in *More*. `-whoopDemo data|empty|signedOut` draws the tab without an account.
 
+## Docker
+
+```
+engine socket ◄─ DockerClient (one request per connection) ◄─ DockerStore ─► DockerTab, notch, peek
+             └── GET /events on its own thread ─► DockerTracker (crash, unhealthy, starting)
+```
+
+- `Wisp/Docker/Core` is free of UI and compiled by the tests: `DockerWire` (requests, headers, chunked bodies, log frames), `DockerParser` (containers → projects, inspect, stats), `DockerTracker` (events in, crashes and `DockerCompact`s out; time comes with the events) and `DockerClient` with the few POSIX socket calls.
+- **`DockerStore`** starts when Docker is added in Settings → Integrations and stops when it is removed; it needs no keys, so *added* is *connected* and the tab exists from then on (right after GitHub). Nothing polls: while the engine runs, the event stream is the only connection, and after an event the container list is read once (0.3 s later, so a burst is one read). A project that is starting without events of its own is looked at once more when `DockerTracker.startingLimit` runs out. Logs, start/stop times and usage are read every 3 s only while a container's detail is on screen.
+- **The closed notch**: crashed, unhealthy and starting each have a place in `ClosedNotchList` (`dockerCrashed` and `dockerUnhealthy` after a failed run, `dockerStarting` after a run going). Looking at the tab acknowledges crashes and unhealthy containers; a new one counts again. A crash also peeks (`PeekAlert`) with the log line that best says why: the last one that sounds like an error.
+- **The peek** is `NotchModel.Peek`: `.mail` (board 8) or `.alert(PeekAlert)`, a tile, a title, one monospaced line and up to two keys plus *Later*. An alert stays 8 s, mail 6 s.
+
 ## Departure assistant
 
 `Wisp/Departure/Core` holds the logic, free of clock, network and UI. `DepartureEngine.plan` turns calendar events and settings into the one trip that matters (or none), `nextWake` says when that can next change, and `resolve` turns the providers' answers into one `DepartureOutput`: what to show, in which colour, how many minutes, which alternatives. `RoutineDetector` fills in the location of repeating events that have none, and `EventLocation` tells a place from a video call. Providers sit behind `TravelProvider`, `RainProvider` and `PlaceLookup`, with mocks.
@@ -201,7 +214,7 @@ WHOOP v2 API ◄─ WhoopClient (actor: token refresh, one at a time) ◄─ Who
 
 ## Performance rules
 
-- Closed: no timers, no animations, nothing redrawn, with these exceptions: the clipboard history checks the pasteboard's change count once a second (see [Clipboard](#clipboard)), and a connected GitHub account has one pending wake-up (see [CI & PR radar](#ci--pr-radar)); so does a home address (see [Departure assistant](#departure-assistant)), and a connected WHOOP account sleeps 30 minutes between rounds (see [WHOOP](#whoop)); all can be switched off. The only other background work is event-driven (the hook socket, the IMAP IDLE connection, the Now Playing bridge).
+- Closed: no timers, no animations, nothing redrawn, with these exceptions: the clipboard history checks the pasteboard's change count once a second (see [Clipboard](#clipboard)), and a connected GitHub account has one pending wake-up (see [CI & PR radar](#ci--pr-radar)); so does a home address (see [Departure assistant](#departure-assistant)), and a connected WHOOP account sleeps 30 minutes between rounds (see [WHOOP](#whoop)); all can be switched off. The only other background work is event-driven (the hook socket, the IMAP IDLE connection, the Now Playing bridge, Docker's event stream).
 - Open: views that tick (the session timer, the music progress) use `TimelineView(.periodic)` at one update per second or once a minute, and only exist while their tab is visible.
 - A running focus session redraws its ring and time once a second, in the tab and on the closed notch. Nothing runs before or after a session.
 - The live spectrum and the music wings are the exception: they move while music plays, because that is what they are for. The audio tap only runs while one of them is on screen and music plays (music behind a focus session or a status in the closed notch's list counts as off screen): about 3–4 % CPU for the Release build (the FFT itself is a fraction of that; the rest is drawing). Bars are drawn in a single `Canvas`, and only the views that draw them observe `SpectrumLevels`, so nothing else redraws 30 times a second. Measure in Release: a Debug build is several times slower.

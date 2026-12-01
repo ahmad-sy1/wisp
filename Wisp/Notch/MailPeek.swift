@@ -49,7 +49,7 @@ struct MailPeek: View {
 }
 
 /// Wide 30 pt keys: white for the main one, grey for the others.
-private struct PeekButtonStyle: ButtonStyle {
+struct PeekButtonStyle: ButtonStyle {
     let primary: Bool
 
     func makeBody(configuration: Configuration) -> some View {

@@ -47,6 +47,11 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [13](../design/boards/13-github.png) | GitHub |
 | [14](../design/boards/14-settings-departure.png) | Settings: Departure |
 | [15](../design/boards/15-settings-github.png) | Settings: GitHub |
+| [16](../design/boards/16-docker-overview.png) | Docker: Compose projects |
+| [16.1](../design/boards/16.1-docker-container-detail.png) | Docker: a container's detail with its logs |
+| [16.2](../design/boards/16.2-docker-not-running.png) | Docker: the engine isn't running |
+| [16.3](../design/boards/16.3-docker-closed-notch.png) | closed notch: crashed, unhealthy, Compose starting, pull or build (not built: see below) |
+| [16.4](../design/boards/16.4-docker-peek-crashed.png) | peek: a container crashed |
 
 ## App icon
 
@@ -376,6 +381,14 @@ Not on Home yet: WHOOP (board 11.2) comes with its Settings page (board 10.9), N
 Every integration's tab is built the same way (`IntegrationTab`): a 28 pt header with the service's tile, name, a dot and a status (*Synced 5 min ago*, grey *Connected · waiting for data*, red *Connection lost · since 09:12*) and *Open <service> ↗* on the right, above a 572 × 114 area. That area holds up to three equal `IntegrationMetric` tiles, a list of up to three rows (with Vercel), or an `IntegrationStateCard`: *No data yet* with *Refresh*, or *signed wisp out* with *Manage* and *Reconnect*. An integration's tab only exists while it is connected.
 
 WHOOP: recovery with the last seven scores as bars (only today's in its zone colour: green from 67, yellow from 34, red below), sleep as a bar of deep, light, REM and awake, strain on its 0–21 scale. The board's strain goal isn't in WHOOP's API, so the line under strain shows the calories instead.
+
+## Docker (boards 16–16.4)
+
+Docker's tab doesn't use the 28 pt header of board 11.3: a *Projects* line with the source and *6 of 7 running* on the right sits above one card per Compose project (a container on its own is a card too). Three cards share the width; a fourth makes them scroll sideways at 184 pt each. A card has the name, `n/total` (red when something in it crashed or is unhealthy, *Stopped* when nothing runs), the folder, one dot per container (green running, red crashed, orange unhealthy, grey starting, a ring when stopped) and two keys: red *Restart api* for the container in trouble, *Open :3000* (a port that serves a web page inside the container, else the lowest) or *Open folder*, white *Start* for a stopped project, and a square stop key. A click on a card or a dot opens that container.
+
+The detail (16.1) takes the tab bar's row for its back key and *project / service*, as on the board: the state in colour, image, port, *Up* or *Stopped … ago*, four keys (*Restart*, *Shell*, *Open :port* or *Open folder*, *Full logs*) and the last lines of the log, coloured by what they say (red for errors and stack frames, orange for warnings and retries), with CPU and memory while it runs. *Shell* and *Full logs* open Terminal.
+
+The tab shows a cube, as on board 16, not the letters of board 0.2; the board's wide active tab with its name isn't built, the tab bar stays as it is. New in these boards and kept: white filled keys for the next step and a red filled key for a restart that fixes something, in the tab and the peek (`FillButtonStyle`), where board 0.2 has the accent colour and red text only. The closed notch shows a cube with a red count (crashed) or an orange one (unhealthy), and a spinner with *3/4* while a Compose project starts. *Pull / build 62%* isn't built: the engine only tells the client that started a pull or build how far it is, so wisp can't know.
 
 ## Language
 

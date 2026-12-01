@@ -115,6 +115,7 @@ targets:
       - path: Wisp/Notch/Core
       - path: Wisp/Integrations/Core
       - path: Wisp/WHOOP/Core
+      - path: Wisp/Docker/Core
       - path: Wisp/Support/HTTPTransport.swift
     settings:
       base:

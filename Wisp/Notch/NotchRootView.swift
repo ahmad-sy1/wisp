@@ -32,10 +32,15 @@ struct NotchRootView: View {
                     .transition(.opacity)
             }
 
-            if model.phase == .peek, let mail = model.peekMail {
-                MailPeek(mail: mail, model: model)
-                    .frame(width: Theme.peekWidth, height: Theme.peekHeight)
-                    .transition(.opacity.animation(.easeOut(duration: 0.18).delay(0.08)))
+            if model.phase == .peek, let peek = model.peek {
+                Group {
+                    switch peek {
+                    case .mail(let mail): MailPeek(mail: mail, model: model)
+                    case .alert(let alert): AlertPeek(alert: alert, model: model)
+                    }
+                }
+                .frame(width: Theme.peekWidth, height: Theme.peekHeight)
+                .transition(.opacity.animation(.easeOut(duration: 0.18).delay(0.08)))
             }
 
             if model.isExpanded {
@@ -251,10 +256,11 @@ struct NotchShape: Shape {
 struct ExpandedPanel: View {
     @ObservedObject var model: NotchModel
     @ObservedObject private var prefs = Preferences.shared
+    @ObservedObject private var docker = DockerStore.shared
 
     var body: some View {
         VStack(spacing: Theme.tabBarGap) {
-            TabBar(model: model)
+            header
                 .frame(height: Theme.tabBarHeight)
 
             TabContent(tab: model.tab, openSettings: model.onOpenSettings)
@@ -267,6 +273,15 @@ struct ExpandedPanel: View {
         .padding(.bottom, Theme.panelInset)
         .foregroundStyle(Theme.textPrimary)
         .overlay(alignment: .topLeading) { moreMenu }
+    }
+
+    /// The tab bar, or the back bar of a detail view that takes its place.
+    @ViewBuilder private var header: some View {
+        if model.tab == .docker, docker.detailID != nil {
+            DockerDetailBar(store: docker)
+        } else {
+            TabBar(model: model)
+        }
     }
 
     /// Under the *More* button, inside the panel, above a layer that closes it on a click.

@@ -36,6 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         startFocus(notch: notch)
         startGitHub(notch: notch)
         startWhoop()
+        startDocker(notch: notch)
         ClipboardStore.shared.start()
         startHotKey(notch: notch)
         #if DEBUG
@@ -232,7 +233,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         notch.ticksOnJump = { slot in
             switch slot {
             case .ciFailed, .review, .comments, .ciRunning: github.tickAnimation
-            case .focus, .departure, .music, .mail: true
+            case .focus, .departure, .music, .mail, .dockerCrashed, .dockerUnhealthy, .dockerStarting: true
             }
         }
         github.onEvent = { event in
@@ -274,6 +275,79 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             .store(in: &subscriptions)
         whoop.start()
+    }
+
+    // MARK: - Docker
+
+    private func startDocker(notch: NotchController) {
+        let docker = DockerStore.shared
+        // Docker needs no keys: once added, the tab exists and wisp listens to the engine.
+        Preferences.shared.$addedIntegrations
+            .map { $0.contains(.docker) }
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { added in
+                if added {
+                    if Preferences.shared.unavailableTabs.contains(.docker) {
+                        Preferences.shared.placeTab(.docker, after: .github)
+                    }
+                    Preferences.shared.unavailableTabs.remove(.docker)
+                    docker.start()
+                } else {
+                    Preferences.shared.unavailableTabs.insert(.docker)
+                    docker.stop()
+                }
+            }
+            .store(in: &subscriptions)
+        // Each Docker alert in its own place on the closed notch, none for a switched-off tab.
+        var dockerSlots: Set<ClosedNotchSlot> = []
+        docker.$alerts
+            .removeDuplicates()
+            .combineLatest(Preferences.shared.$hiddenTabs.map { !$0.contains(.docker) }.removeDuplicates())
+            .receive(on: RunLoop.main)
+            .sink { alerts, tabOn in
+                let bySlot = Dictionary(alerts.map { ($0.slot, $0) }, uniquingKeysWith: { first, _ in first })
+                for slot in dockerSlots.union(bySlot.keys) {
+                    notch.report(slot, bySlot[slot].map { .status(StatusWings($0)) }, tabOn: tabOn)
+                }
+                dockerSlots = Set(bySlot.keys)
+            }
+            .store(in: &subscriptions)
+        docker.onCrash = { crash in
+            let focus = FocusStore.shared
+            // Quiet while focusing with "Do not disturb", and never over a permission request.
+            guard !(focus.isActive && focus.doNotDisturb), ClaudeSessions.shared.approval == nil,
+                !Preferences.shared.hiddenTabs.contains(.docker)
+            else { return }
+            notch.peek(
+                PeekAlert(
+                    symbol: WispTab.docker.symbol, color: Theme.badge,
+                    title: String(localized: "\(crash.name) crashed"),
+                    context: [crash.project, String(localized: "exit \(crash.exitCode)")].compactMap { $0 }.joined(separator: " · "),
+                    detail: crash.reason,
+                    actions: [
+                        .init(title: String(localized: "Restart"), primary: true) {
+                            if let container = docker.containers.first(where: { $0.id == crash.containerID }) {
+                                docker.restart(container)
+                            }
+                        },
+                        .init(title: String(localized: "Logs")) {
+                            docker.detailID = crash.containerID
+                            notch.expand(to: .docker)
+                        },
+                    ]))
+        }
+        #if DEBUG
+            // `-dockerPeekDemo YES`: the crash peek with a sample container.
+            if UserDefaults.standard.bool(forKey: "dockerPeekDemo") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                    docker.onCrash(
+                        DockerCrash(
+                            containerID: "demo", name: "api", project: "rihlah", exitCode: 1,
+                            reason: "Error: ECONNREFUSED 172.18.0.2:5432", time: Date()))
+                }
+            }
+        #endif
     }
 
     /// `wisp://oauth/whoop?…`: a browser sign-in coming back.

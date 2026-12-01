@@ -118,7 +118,7 @@ final class NotchController {
             model.phase = .collapsed
         } completion: { [weak self] in
             guard let self, self.model.isCollapsed else { return }
-            self.model.peekMail = nil
+            self.model.peek = nil
             self.panel.setFrame(self.collapsedFrame, display: true)
             self.giveBackKeyboard()
         }
@@ -127,16 +127,26 @@ final class NotchController {
     /// Peeks out with a new message (board 8) and closes again after a few seconds,
     /// unless the mouse is on it. Only from closed: an open panel isn't interrupted.
     func peek(_ mail: MailMessage) {
+        show(.mail(mail), for: 6)
+    }
+
+    /// Peeks out with an alert (a crashed container, a failed deploy). It stays a little longer
+    /// than mail: there is something to do.
+    func peek(_ alert: PeekAlert) {
+        show(.alert(alert), for: 8)
+    }
+
+    private func show(_ peek: NotchModel.Peek, for seconds: TimeInterval) {
         guard model.isCollapsed else { return }
         collapseWork?.cancel()
         backToFirst()
-        model.peekMail = mail
+        model.peek = peek
         panel.setFrame(geometry.frame(for: CGSize(width: Theme.peekWidth, height: Theme.peekHeight)), display: true)
         withAnimation(openSpring) {
             model.phase = .peek
             model.hovering = false
         }
-        scheduleCollapse(after: 6)
+        scheduleCollapse(after: seconds)
     }
 
     /// The global shortcut: opens (a peek too) ready for the keyboard, or closes.

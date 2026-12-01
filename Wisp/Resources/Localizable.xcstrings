@@ -21,6 +21,16 @@
         }
       }
     },
+    "%@ crashed" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gecrasht"
+          }
+        }
+      }
+    },
     "%@ left" : {
       "localizations" : {
         "nl" : {
@@ -47,6 +57,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ wil %2$@ gebruiken"
+          }
+        }
+      }
+    },
+    "%@ · %lld of %lld running" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld van %3$lld actief"
+          }
+        }
+      }
+    },
+    "%@ · not running" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · draait niet"
           }
         }
       }
@@ -91,12 +121,32 @@
         }
       }
     },
+    "%lld d ago" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld d geleden"
+          }
+        }
+      }
+    },
     "%lld h" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld u"
+          }
+        }
+      }
+    },
+    "%lld h ago" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld u geleden"
           }
         }
       }
@@ -127,6 +177,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld min"
+          }
+        }
+      }
+    },
+    "%lld min ago" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min geleden"
           }
         }
       }
@@ -257,6 +317,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld opties"
+          }
+        }
+      }
+    },
+    "%lld s" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s"
           }
         }
       }
@@ -467,6 +537,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Een agenda"
+          }
+        }
+      }
+    },
+    "A peek with the error, and a red count until you've looked" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een peek met de fout, en een rood aantal tot je hebt gekeken"
           }
         }
       }
@@ -691,6 +771,16 @@
         }
       }
     },
+    "An orange count while its health check fails" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een oranje aantal zolang de health check faalt"
+          }
+        }
+      }
+    },
     "Another app uses these keys. Choose others." : {
       "localizations" : {
         "nl" : {
@@ -731,6 +821,16 @@
         }
       }
     },
+    "Automatic" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
+        }
+      }
+    },
     "Automatic · %@ active" : {
       "localizations" : {
         "nl" : {
@@ -757,6 +857,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beschikbaar · %lld"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terug"
           }
         }
       }
@@ -1171,6 +1281,16 @@
         }
       }
     },
+    "Choose source" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies bron"
+          }
+        }
+      }
+    },
     "Choose what Home shows" : {
       "localizations" : {
         "nl" : {
@@ -1297,6 +1417,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Komt in een volgende stap"
+          }
+        }
+      }
+    },
+    "Compose project starting" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compose-project start op"
           }
         }
       }
@@ -1491,6 +1621,36 @@
         }
       }
     },
+    "Container crashed" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Container gecrasht"
+          }
+        }
+      }
+    },
+    "Container unhealthy" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Container ongezond"
+          }
+        }
+      }
+    },
+    "Containers and Compose projects" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Containers en Compose-projecten"
+          }
+        }
+      }
+    },
     "Copied" : {
       "localizations" : {
         "nl" : {
@@ -1527,6 +1687,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kan niet verbinden"
+          }
+        }
+      }
+    },
+    "Couldn't open Terminal." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kon Terminal niet openen."
           }
         }
       }
@@ -1587,6 +1757,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Maak een app-wachtwoord"
+          }
+        }
+      }
+    },
+    "Created" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aangemaakt"
           }
         }
       }
@@ -1687,6 +1867,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Niet storen tijdens focus"
+          }
+        }
+      }
+    },
+    "Docker didn't answer." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Docker gaf geen antwoord."
+          }
+        }
+      }
+    },
+    "Docker isn't running" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Docker draait niet"
           }
         }
       }
@@ -1821,6 +2021,26 @@
         }
       }
     },
+    "Exited" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestopt"
+          }
+        }
+      }
+    },
+    "Exited · code %lld" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestopt · code %lld"
+          }
+        }
+      }
+    },
     "Failed: %@" : {
       "localizations" : {
         "nl" : {
@@ -1901,6 +2121,16 @@
         }
       }
     },
+    "Found" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gevonden"
+          }
+        }
+      }
+    },
     "From the same app" : {
       "localizations" : {
         "nl" : {
@@ -1937,6 +2167,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vol over %@"
+          }
+        }
+      }
+    },
+    "Full logs" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle logs"
           }
         }
       }
@@ -2181,6 +2421,16 @@
         }
       }
     },
+    "How many of its containers are ready" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoeveel van de containers klaar zijn"
+          }
+        }
+      }
+    },
     "How many things does Home show?" : {
       "localizations" : {
         "nl" : {
@@ -2197,6 +2447,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NU BEZIG"
+          }
+        }
+      }
+    },
+    "Image" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image"
           }
         }
       }
@@ -2511,6 +2771,16 @@
         }
       }
     },
+    "Logs" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logs"
+          }
+        }
+      }
+    },
     "Longer" : {
       "localizations" : {
         "nl" : {
@@ -2801,12 +3071,32 @@
         }
       }
     },
+    "No containers yet" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen containers"
+          }
+        }
+      }
+    },
     "No data yet" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nog geen gegevens"
+          }
+        }
+      }
+    },
+    "No engine found yet" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen engine gevonden"
           }
         }
       }
@@ -3011,6 +3301,16 @@
         }
       }
     },
+    "Nothing logged yet" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog niets gelogd"
+          }
+        }
+      }
+    },
     "Nothing planned" : {
       "localizations" : {
         "nl" : {
@@ -3037,6 +3337,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Niets te reviewen"
+          }
+        }
+      }
+    },
+    "Nothing: wisp finds the engine" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niets: wisp vindt de engine zelf"
           }
         }
       }
@@ -3191,6 +3501,16 @@
         }
       }
     },
+    "Open :%@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open :%@"
+          }
+        }
+      }
+    },
     "Open Settings" : {
       "localizations" : {
         "nl" : {
@@ -3237,6 +3557,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opstarten bij inloggen"
+          }
+        }
+      }
+    },
+    "Open folder" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open map"
           }
         }
       }
@@ -3431,6 +3761,16 @@
         }
       }
     },
+    "Port" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poort"
+          }
+        }
+      }
+    },
     "Preview" : {
       "localizations" : {
         "nl" : {
@@ -3467,6 +3807,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Project (optioneel)"
+          }
+        }
+      }
+    },
+    "Projects" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projecten"
           }
         }
       }
@@ -3741,12 +4091,32 @@
         }
       }
     },
+    "Restart %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstart %@"
+          }
+        }
+      }
+    },
     "Restart wisp to switch language." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Start wisp opnieuw om van taal te wisselen."
+          }
+        }
+      }
+    },
+    "Restarting" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstart"
           }
         }
       }
@@ -3817,6 +4187,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bezig"
+          }
+        }
+      }
+    },
+    "Running · healthy" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actief · gezond"
+          }
+        }
+      }
+    },
+    "Running · starting" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actief · start op"
+          }
+        }
+      }
+    },
+    "Running · unhealthy" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actief · ongezond"
           }
         }
       }
@@ -3941,6 +4341,26 @@
         }
       }
     },
+    "Select" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies"
+          }
+        }
+      }
+    },
+    "Selected" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gekozen"
+          }
+        }
+      }
+    },
     "Set by you" : {
       "localizations" : {
         "nl" : {
@@ -3997,6 +4417,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Instellen"
+          }
+        }
+      }
+    },
+    "Shell" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shell"
           }
         }
       }
@@ -4181,6 +4611,16 @@
         }
       }
     },
+    "Source" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bron"
+          }
+        }
+      }
+    },
     "Space" : {
       "localizations" : {
         "nl" : {
@@ -4221,6 +4661,16 @@
         }
       }
     },
+    "Start %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start %@"
+          }
+        }
+      }
+    },
     "Start Claude Code in IntelliJ or a terminal to see it here." : {
       "localizations" : {
         "nl" : {
@@ -4237,6 +4687,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Start Claude Code om het hier te zien."
+          }
+        }
+      }
+    },
+    "Start a Compose project and it shows up here." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start een Compose-project en het verschijnt hier."
           }
         }
       }
@@ -4271,12 +4731,32 @@
         }
       }
     },
+    "Stop %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop %@"
+          }
+        }
+      }
+    },
     "Stop editing" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stoppen met bewerken"
+          }
+        }
+      }
+    },
+    "Stopped" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestopt"
           }
         }
       }
@@ -4781,6 +5261,16 @@
         }
       }
     },
+    "Up" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actief"
+          }
+        }
+      }
+    },
     "Up to 8 tabs fit in the notch. With more, the last spot becomes More and holds the rest. Drag to choose which ones stay up front." : {
       "localizations" : {
         "nl" : {
@@ -4797,6 +5287,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gebruik GitHub CLI-login"
+          }
+        }
+      }
+    },
+    "Uses %@, the first one found" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruikt %@, de eerste die gevonden is"
           }
         }
       }
@@ -5041,6 +5541,16 @@
         }
       }
     },
+    "Your Compose projects at a glance, a peek when a container crashes, and restart, logs and a shell one click away. Works with OrbStack, Docker Desktop, Colima and Rancher Desktop on this Mac." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je Compose-projecten in één oogopslag, een peek als een container crasht, en herstarten, logs en een shell op één klik. Werkt met OrbStack, Docker Desktop, Colima en Rancher Desktop op deze Mac."
+          }
+        }
+      }
+    },
     "Your calendar is only read, never changed. For the weather only the place name goes to Open-Meteo." : {
       "localizations" : {
         "nl" : {
@@ -5157,6 +5667,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "hele dag"
+          }
+        }
+      }
+    },
+    "api crashed · rihlah · exit 1" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "api gecrasht · rihlah · exit 1"
           }
         }
       }
@@ -5281,6 +5801,16 @@
         }
       }
     },
+    "exit %lld" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "exit %lld"
+          }
+        }
+      }
+    },
     "failed" : {
       "localizations" : {
         "nl" : {
@@ -5357,6 +5887,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "over %@"
+          }
+        }
+      }
+    },
+    "just now" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zojuist"
           }
         }
       }
@@ -5562,6 +6102,16 @@
         }
       }
     },
+    "the Docker engine on this Mac" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Docker-engine op deze Mac"
+          }
+        }
+      }
+    },
     "the source" : {
       "localizations" : {
         "nl" : {
@@ -5612,6 +6162,16 @@
         }
       }
     },
+    "wisp checks again when you open this tab." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wisp kijkt opnieuw als je deze tab opent."
+          }
+        }
+      }
+    },
     "wisp checks more often while a run is going and calmly after that, to save your GitHub limit and battery." : {
       "localizations" : {
         "nl" : {
@@ -5642,6 +6202,16 @@
         }
       }
     },
+    "wisp found no Docker engine on this Mac." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wisp vond geen Docker-engine op deze Mac."
+          }
+        }
+      }
+    },
     "wisp has no access to your calendar." : {
       "localizations" : {
         "nl" : {
@@ -5658,6 +6228,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "wisp heeft geen toegang tot je agenda. Zet wisp aan onder Privacy en beveiliging → Agenda's."
+          }
+        }
+      }
+    },
+    "wisp listens to the engine's own event stream on this Mac and doesn't poll. Nothing is sent anywhere." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wisp luistert naar de eigen gebeurtenissen van de engine op deze Mac en vraagt niet steeds opnieuw. Er gaat niets naar buiten."
           }
         }
       }

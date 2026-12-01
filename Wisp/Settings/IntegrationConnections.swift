@@ -35,6 +35,14 @@ enum IntegrationConnections {
         result[.whoop] = .make(
             isStored: whoop.hasConnection, isReady: whoop.status == .connected, problem: whoopProblem,
             detail: whoop.firstName.map { String(localized: "Connected · \($0)") } ?? String(localized: "Connected"))
+        // Docker needs nothing to connect: added is set up. Whether the engine runs is the tab's business.
+        if Preferences.shared.addedIntegrations.contains(.docker) {
+            let docker = DockerStore.shared
+            let name = docker.source?.name ?? "Docker"
+            result[.docker] =
+                docker.engine == .running
+                ? .connected(String(localized: "Connected · \(name)")) : .connected(String(localized: "\(name) · not running"))
+        }
         #if DEBUG
             // `-pretendNotConnected '("ns")'` for snapshots of a row that still needs setting up.
             for name in UserDefaults.standard.stringArray(forKey: "pretendNotConnected") ?? [] {

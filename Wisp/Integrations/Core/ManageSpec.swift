@@ -35,7 +35,7 @@ struct ManageSpec: Equatable, Sendable {
             return [ManageSpec.clientIDField, ManageSpec.clientSecretField].allSatisfy {
                 !(values[$0] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             }
-        case .github:
+        case .github, .docker:
             return false
         }
     }
@@ -57,7 +57,7 @@ extension IntegrationCatalog {
         all.first { $0.id == id }
     }
 
-    /// `nil` for a service that is set up on its own page (GitHub, for now).
+    /// `nil` for a service that is set up on its own page (GitHub, Docker).
     static func manageSpec(for id: IntegrationID) -> ManageSpec? {
         guard let info = info(id) else { return nil }
         switch id {
@@ -124,7 +124,7 @@ extension IntegrationCatalog {
                         "WHOOP didn't sign wisp in. Check the client ID, the secret and the redirect URL wisp://oauth/whoop."),
                 unreachableMessage: String(localized: "Couldn't reach WHOOP. Check your connection and try again."),
                 failureField: ManageSpec.clientSecretField)
-        case .github:
+        case .github, .docker:
             return nil
         }
     }

@@ -11,13 +11,15 @@ final class IntegrationCatalogTests: XCTestCase {
     func testFilters() {
         XCTAssertEqual(IntegrationCatalog.listing(added: [], filter: .added, query: "").ordered, [])
         XCTAssertEqual(
-            IntegrationCatalog.listing(added: [], filter: .category(.developer), query: "").ordered.map(\.id), [.github])
+            IntegrationCatalog.listing(added: [], filter: .category(.developer), query: "").ordered.map(\.id),
+            [.github, .docker])
     }
 
     func testSearchFindsNamesAndWordsPeopleUse() {
         XCTAssertEqual(IntegrationCatalog.listing(added: [], filter: .all, query: "gmail").ordered.map(\.id), [.gmail])
         XCTAssertEqual(IntegrationCatalog.listing(added: [], filter: .all, query: " TREIN ").ordered.map(\.id), [.ns])
         XCTAssertTrue(IntegrationCatalog.listing(added: [], filter: .all, query: "spotify api").isEmpty)
+        XCTAssertEqual(IntegrationCatalog.listing(added: [], filter: .all, query: "orbstack").ordered.map(\.id), [.docker])
     }
 
     func testChipsOnlyOfferCategoriesThatHaveAService() {
