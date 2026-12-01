@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Docker (boards 16–16.4): your Compose projects in a tab of their own, a container's detail with its last log lines, CPU and memory, and restart, start, stop, a shell and the full logs one click away. A crashed container peeks with the error and leaves a red count on the closed notch; an unhealthy one an orange count; a starting Compose project shows how many containers are ready. Works with OrbStack, Docker Desktop, Colima and Rancher Desktop, without polling: wisp listens to the engine's event stream
+- Vercel (boards 17–17.4): the latest deploy of each project in a *Deploys* tab, a failed deploy's build log with *Redeploy*, and a token pasted right in the tab. On the closed notch a build's timer, a red *fail* until you look and a green *live* for ten seconds; a failed deploy peeks with the error
 - The peek isn't only for mail any more: services can peek with an alert and up to two keys
 - Page dots on the closed notch: with the mouse on it and more than one alert, small dots under the camera show how many there are and which one you see
 - Swipe through the closed notch: with the mouse on it, two fingers sideways (one on a Magic Mouse, a click of a scroll wheel) show the next alert; the content follows the fingers, settles on the nearest and springs to its width, comes back to the most important one 4 s after the mouse leaves, and a click opens the tab of the alert you see
