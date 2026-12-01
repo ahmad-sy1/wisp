@@ -40,6 +40,16 @@ enum Theme {
     static let recoveryYellow = Color(hex: 0xFFD60A)
 
     // Panel geometry (expanded)
+    /// Page dots on the closed notch (one per alert, while hovering): white, small, in the
+    /// 4 pt the notch grows under the camera on hover.
+    static let pageDot: CGFloat = 3
+    static let pageDotGap: CGFloat = 4
+    /// Room under the dots: centred in the strip the notch grows on hover, so they sit fully
+    /// below the camera, and move along if that growth changes.
+    static let pageDotBottom: CGFloat = (NotchModel.hoverGrow.height - pageDot) / 2
+    /// Dots of the alerts that don't show.
+    static let pageDotInactiveOpacity = 0.32
+
     static let panelWidth: CGFloat = 600
     static let panelTopInset: CGFloat = 40
     static let panelInset: CGFloat = 14

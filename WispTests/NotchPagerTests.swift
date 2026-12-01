@@ -87,7 +87,7 @@ final class NotchPagerTests: XCTestCase {
         XCTAssertGreaterThan(pager.offset(of: 0), 0)
         XCTAssertLessThanOrEqual(pager.offset(of: 0), NotchPager.maxStretch)
         XCTAssertEqual(pager.wing, 60, "the stretch doesn't change the width")
-        XCTAssertEqual(pager.dotOpacity(0), 1, "nor the dots")
+        XCTAssertEqual(pager.dotOpacity(0, inactive: faint), 1, "nor the dots")
         pager.dragEnded()
         XCTAssertEqual(pager.visible, .departure)
         XCTAssertEqual(pager.offset(of: 0), 0)
@@ -270,18 +270,40 @@ final class NotchPagerTests: XCTestCase {
 
     // MARK: - Dots
 
-    func testDotsFollowTheFingers() {
+    func testDotsShowOnHoverWithMoreThanOneAlert() {
         var pager = pager()
-        XCTAssertEqual(pager.dotOpacity(0), 1)
-        XCTAssertEqual(pager.dotOpacity(1), NotchPager.inactiveDot)
-        XCTAssertEqual(pager.dotOpacity(2), NotchPager.inactiveDot)
+        XCTAssertTrue(pager.showsDots(hovering: true))
+        XCTAssertFalse(pager.showsDots(hovering: false), "the mouse leaves: gone at once")
+        pager.setQuiet(true)
+        XCTAssertFalse(pager.showsDots(hovering: true), "not with Do not disturb or a permission request")
+        XCTAssertFalse(self.pager([.init(slot: .music, wing: 34)]).showsDots(hovering: true), "one alert: no dots")
+    }
+
+    /// Any opacity for the faint dots; the app takes `Theme.pageDotInactiveOpacity`.
+    private let faint = 0.32
+
+    func testUnderReduceMotionDotsSwitchWithTheAlert() {
+        var pager = pager()
         pager.dragBegan()
         pager.dragChanged(by: 25)
-        XCTAssertEqual(pager.dotOpacity(0), 0.66, accuracy: 0.001)
-        XCTAssertEqual(pager.dotOpacity(1), 0.66, accuracy: 0.001)
+        XCTAssertEqual(pager.dotOpacity(0, inactive: faint, reduceMotion: true), 1)
+        XCTAssertEqual(pager.dotOpacity(1, inactive: faint, reduceMotion: true), faint)
         pager.dragEnded()
-        XCTAssertEqual(pager.dotOpacity(1), 1)
-        XCTAssertEqual(pager.dotOpacity(0), NotchPager.inactiveDot)
+        XCTAssertEqual(pager.dotOpacity(1, inactive: faint, reduceMotion: true), 1)
+    }
+
+    func testDotsFollowTheFingers() {
+        var pager = pager()
+        XCTAssertEqual(pager.dotOpacity(0, inactive: faint), 1)
+        XCTAssertEqual(pager.dotOpacity(1, inactive: faint), faint)
+        XCTAssertEqual(pager.dotOpacity(2, inactive: faint), faint)
+        pager.dragBegan()
+        pager.dragChanged(by: 25)
+        XCTAssertEqual(pager.dotOpacity(0, inactive: faint), 0.66, accuracy: 0.001)
+        XCTAssertEqual(pager.dotOpacity(1, inactive: faint), 0.66, accuracy: 0.001)
+        pager.dragEnded()
+        XCTAssertEqual(pager.dotOpacity(1, inactive: faint), 1)
+        XCTAssertEqual(pager.dotOpacity(0, inactive: faint), faint)
     }
 }
 
