@@ -26,6 +26,8 @@ final class VercelStore: ObservableObject {
     /// Redeploys under way, by the deployment they repeat.
     @Published private(set) var redeploying: Set<String> = []
     @Published private(set) var actionError: String?
+    /// The deployment `actionError` is about.
+    @Published private(set) var actionErrorID: String?
 
     /// The deployment the tab shows in detail.
     @Published var detailID: String?
@@ -257,8 +259,10 @@ final class VercelStore: ObservableObject {
                 try await client.redeploy(deployment)
             } catch VercelError.rejected {
                 actionError = String(localized: "Vercel didn't allow the redeploy. The token may be read-only.")
+                actionErrorID = deployment.id
             } catch {
                 actionError = String(localized: "Couldn't reach Vercel.")
+                actionErrorID = deployment.id
             }
             redeploying.remove(deployment.id)
             // Back to the list only when it worked; a failure stays in view with its message.

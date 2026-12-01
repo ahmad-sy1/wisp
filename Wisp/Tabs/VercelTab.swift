@@ -233,7 +233,8 @@ private struct VercelDetail: View {
             .frame(width: 196)
             .frame(maxHeight: .infinity, alignment: .top)
             LogCard(
-                title: String(localized: "Build log · last lines"), trailing: store.actionError,
+                title: String(localized: "Build log · last lines"),
+                trailing: store.actionErrorID == deployment.id ? store.actionError : nil,
                 lines: store.detailLog.suffix(8).enumerated().map { index, text in
                     LogCard.Line(id: index, text: text, tone: LogText.tone(of: text))
                 },
