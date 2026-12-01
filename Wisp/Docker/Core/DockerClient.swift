@@ -37,6 +37,13 @@ final class DockerStream: @unchecked Sendable {
         return true
     }
 
+    /// The socket is about to close: a late `cancel` must not reach a reused descriptor.
+    fileprivate func detach() {
+        lock.lock()
+        defer { lock.unlock() }
+        fd = -1
+    }
+
     func cancel() {
         lock.lock()
         defer { lock.unlock() }
@@ -117,7 +124,10 @@ struct DockerClient: DockerEngine {
         let thread = Thread {
             defer { onEnd() }
             guard let fd = try? UnixSocket.connect(socketPath, timeout: 0) else { return }
-            defer { close(fd) }
+            defer {
+                stream.detach()
+                close(fd)
+            }
             guard stream.attach(fd), (try? UnixSocket.write(request, to: fd)) != nil else { return }
             var headerBuffer = Data()
             var head: HTTPWire.Head?
