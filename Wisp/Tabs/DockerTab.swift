@@ -289,6 +289,8 @@ private struct DockerDetail: View {
         }
         .onAppear { store.watchDetail(container.id) }
         .onChange(of: container.id) { _, id in store.watchDetail(id) }
+        // Back to the overview: stop reading this container's logs and usage.
+        .onDisappear { store.stopWatchingDetail() }
     }
 
     private var stateText: String {
