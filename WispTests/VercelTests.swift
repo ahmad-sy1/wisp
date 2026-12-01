@@ -138,3 +138,63 @@ final class VercelWatchTests: XCTestCase {
         XCTAssertEqual(watch.update(with: [deployment("x", project: "other", .ready), deployment("d1", .error)], now: now), [])
     }
 }
+
+/// Answers by path and remembers what was asked.
+private final class VercelTransport: HTTPTransport, @unchecked Sendable {
+    private let lock = NSLock()
+    private var answers: [String: (Int, String)]
+    private(set) var requests: [HTTPRequest] = []
+
+    init(_ answers: [String: (Int, String)]) { self.answers = answers }
+
+    func send(_ request: HTTPRequest) async throws -> HTTPResponse {
+        let key = request.url.path + (request.url.query.map { "?" + $0 } ?? "")
+        let answer = lock.withLock {
+            requests.append(request)
+            return answers[key] ?? (404, "{}")
+        }
+        return HTTPResponse(status: answer.0, headers: [:], body: Data(answer.1.utf8))
+    }
+}
+
+final class VercelClientTests: XCTestCase {
+    private func list(_ id: String, _ name: String) -> String {
+        #"{"deployments":[{"uid":"\#(id)","name":"\#(name)","state":"READY","created":1800000000000}]}"#
+    }
+
+    func testDeploymentsComeFromTheAccountAndEachTeamAndSkipATeamWithoutAccess() async throws {
+        let transport = VercelTransport([
+            "/v2/teams": (200, #"{"teams":[{"id":"team_a"},{"id":"team_b"}]}"#),
+            "/v6/deployments?limit=20": (200, list("p1", "mine")),
+            "/v6/deployments?limit=20&teamId=team_a": (200, list("t1", "theirs")),
+            "/v6/deployments?limit=20&teamId=team_b": (403, #"{"error":{"code":"forbidden"}}"#),
+        ])
+        let deployments = try await VercelClient(token: "tok", transport: transport).deployments()
+        XCTAssertEqual(Set(deployments.map(\.id)), ["p1", "t1"])
+        XCTAssertEqual(deployments.first { $0.id == "t1" }?.teamID, "team_a")
+        XCTAssertTrue(transport.requests.allSatisfy { $0.headers["Authorization"] == "Bearer tok" })
+    }
+
+    func testARefusedTokenIsRejected() async {
+        let transport = VercelTransport(["/v2/user": (401, #"{"error":{"code":"forbidden"}}"#)])
+        do {
+            _ = try await VercelClient(token: "old", transport: transport).username()
+            XCTFail("a 401 must throw")
+        } catch {
+            XCTAssertEqual(error as? VercelError, .rejected)
+        }
+    }
+
+    func testRedeploySendsTheSourceAndTargetToTheRightTeam() async throws {
+        let transport = VercelTransport(["/v13/deployments?forceNew=1&teamId=team_a": (200, "{}")])
+        let deployment = VercelDeployment(
+            id: "d2", project: "website", url: "x", state: .error, isProduction: true, created: Date(), buildingAt: nil,
+            readyAt: nil, branch: "main", commitMessage: nil, commitURL: nil, pullRequest: nil, inspectorURL: nil,
+            teamID: "team_a")
+        try await VercelClient(token: "tok", transport: transport).redeploy(deployment)
+        let request = try XCTUnwrap(transport.requests.first)
+        XCTAssertEqual(request.method, "POST")
+        let body = try XCTUnwrap(JSONSerialization.jsonObject(with: request.body ?? Data()) as? [String: String])
+        XCTAssertEqual(body, ["name": "website", "deploymentId": "d2", "target": "production"])
+    }
+}
