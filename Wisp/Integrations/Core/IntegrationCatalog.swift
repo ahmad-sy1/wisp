@@ -1,7 +1,7 @@
 import Foundation
 
 enum IntegrationID: String, Sendable {
-    case gmail, github, ns, whoop, docker
+    case gmail, github, ns, whoop, docker, vercel
 }
 
 /// What a service said about credentials that were not stored yet.
@@ -105,6 +105,17 @@ enum IntegrationCatalog {
             notchPreview: String(localized: "api crashed · rihlah · exit 1"),
             connectWith: String(localized: "Nothing: wisp finds the engine"), setupMinutes: 1,
             keywords: ["container", "compose", "orbstack", "colima", "podman", "devops"], hasOptions: true),
+        IntegrationInfo(
+            id: .vercel, name: "Vercel", letters: "▲", tint: 0xFFFFFF, category: .developer,
+            summary: String(localized: "Deploys, builds and failures"),
+            details: String(
+                localized:
+                    "The latest deploy of each project, a timer while one builds, and a peek with the error when one fails. Redeploy from the notch."
+            ),
+            vendor: "Vercel",
+            notchPreview: String(localized: "website failed · Production"),
+            connectWith: String(localized: "Personal token"), setupMinutes: 1,
+            keywords: ["deploy", "deployment", "hosting", "next.js", "nextjs", "preview", "build"]),
     ]
 
     /// The chips to offer: everything, what's added, and each category that has a service.

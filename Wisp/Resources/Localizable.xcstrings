@@ -31,6 +31,16 @@
         }
       }
     },
+    "%@ failed" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mislukt"
+          }
+        }
+      }
+    },
     "%@ left" : {
       "localizations" : {
         "nl" : {
@@ -67,6 +77,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ · %2$lld van %3$lld actief"
+          }
+        }
+      }
+    },
+    "%@ · %lld projects" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld projecten"
           }
         }
       }
@@ -821,6 +841,16 @@
         }
       }
     },
+    "Asking Vercel who you are…" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vercel vragen wie je bent…"
+          }
+        }
+      }
+    },
     "Automatic" : {
       "localizations" : {
         "nl" : {
@@ -1001,6 +1031,36 @@
         }
       }
     },
+    "Build failed" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build mislukt"
+          }
+        }
+      }
+    },
+    "Build log · last lines" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buildlog · laatste regels"
+          }
+        }
+      }
+    },
+    "Building" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezig met bouwen"
+          }
+        }
+      }
+    },
     "Bus" : {
       "localizations" : {
         "nl" : {
@@ -1137,6 +1197,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Annuleren"
+          }
+        }
+      }
+    },
+    "Canceled" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geannuleerd"
           }
         }
       }
@@ -1421,6 +1491,16 @@
         }
       }
     },
+    "Commit" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commit"
+          }
+        }
+      }
+    },
     "Compose project starting" : {
       "localizations" : {
         "nl" : {
@@ -1481,6 +1561,16 @@
         }
       }
     },
+    "Connect Vercel" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vercel koppelen"
+          }
+        }
+      }
+    },
     "Connect WHOOP" : {
       "localizations" : {
         "nl" : {
@@ -1517,6 +1607,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verbonden als %@"
+          }
+        }
+      }
+    },
+    "Connected as %@ · token ending in %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbonden als %1$@ · token eindigt op %2$@"
           }
         }
       }
@@ -1721,12 +1821,52 @@
         }
       }
     },
+    "Couldn't reach Vercel." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kon Vercel niet bereiken."
+          }
+        }
+      }
+    },
+    "Couldn't reach Vercel. Check your connection and try again." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kon Vercel niet bereiken. Controleer je verbinding en probeer opnieuw."
+          }
+        }
+      }
+    },
     "Couldn't reach WHOOP. Check your connection and try again." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "WHOOP is niet bereikbaar. Controleer je verbinding en probeer het opnieuw."
+          }
+        }
+      }
+    },
+    "Create a token at vercel.com/account/settings/tokens" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak een token op vercel.com/account/settings/tokens"
+          }
+        }
+      }
+    },
+    "Create a token in your Vercel account settings and paste it here. It is stored in your Keychain on this Mac only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak een token in je Vercel-accountinstellingen en plak het hier. Het wordt alleen in je Sleutelhanger op deze Mac bewaard."
           }
         }
       }
@@ -1827,6 +1967,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vertrek"
+          }
+        }
+      }
+    },
+    "Deploys" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deploys"
+          }
+        }
+      }
+    },
+    "Deploys, builds and failures" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deploys, builds en mislukkingen"
           }
         }
       }
@@ -2041,6 +2201,16 @@
         }
       }
     },
+    "Failed" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mislukt"
+          }
+        }
+      }
+    },
     "Failed: %@" : {
       "localizations" : {
         "nl" : {
@@ -2141,6 +2311,16 @@
         }
       }
     },
+    "From your Vercel account settings" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uit je Vercel-accountinstellingen"
+          }
+        }
+      }
+    },
     "From your WHOOP developer app" : {
       "localizations" : {
         "nl" : {
@@ -2207,6 +2387,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Haal een gratis sleutel op apiportal.ns.nl"
+          }
+        }
+      }
+    },
+    "Get token" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token ophalen"
           }
         }
       }
@@ -2751,6 +2941,26 @@
         }
       }
     },
+    "Live" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live"
+          }
+        }
+      }
+    },
+    "Live now" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu live"
+          }
+        }
+      }
+    },
     "Live spectrum" : {
       "localizations" : {
         "nl" : {
@@ -2767,6 +2977,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weer laden…"
+          }
+        }
+      }
+    },
+    "Log" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log"
           }
         }
       }
@@ -3087,6 +3307,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nog geen gegevens"
+          }
+        }
+      }
+    },
+    "No deploys yet" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen deploys"
           }
         }
       }
@@ -3591,6 +3821,16 @@
         }
       }
     },
+    "Open in browser" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open in browser"
+          }
+        }
+      }
+    },
     "Open project" : {
       "localizations" : {
         "nl" : {
@@ -3681,6 +3921,16 @@
         }
       }
     },
+    "Paste token" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plak token"
+          }
+        }
+      }
+    },
     "Pause" : {
       "localizations" : {
         "nl" : {
@@ -3717,6 +3967,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Persoonlijk toegangstoken"
+          }
+        }
+      }
+    },
+    "Personal token" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persoonlijk token"
+          }
+        }
+      }
+    },
+    "Pick the scope that holds your projects; full account if they are spread over teams." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies de scope met je projecten; het hele account als ze over teams verdeeld zijn."
           }
         }
       }
@@ -3791,6 +4061,16 @@
         }
       }
     },
+    "Production" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Productie"
+          }
+        }
+      }
+    },
     "Productivity" : {
       "localizations" : {
         "nl" : {
@@ -3837,6 +4117,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pull requests, checks en reviews"
+          }
+        }
+      }
+    },
+    "Push to a project on Vercel and it shows up here." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push naar een project op Vercel en het verschijnt hier."
+          }
+        }
+      }
+    },
+    "Queued" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In de wachtrij"
           }
         }
       }
@@ -3897,6 +4197,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Regen tot %@"
+          }
+        }
+      }
+    },
+    "Ready" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klaar"
           }
         }
       }
@@ -3977,6 +4287,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Herstel, slaap en belasting in een eigen tab."
+          }
+        }
+      }
+    },
+    "Redeploy" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnieuw deployen"
           }
         }
       }
@@ -4801,6 +5121,16 @@
         }
       }
     },
+    "Stored in your Mac's Keychain. wisp only talks to Vercel." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaard in de Sleutelhanger van je Mac. wisp praat alleen met Vercel."
+          }
+        }
+      }
+    },
     "Stored in your Mac's Keychain. wisp only talks to WHOOP." : {
       "localizations" : {
         "nl" : {
@@ -4937,6 +5267,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De laatste %lld teksten die je kopieerde, alleen op deze Mac bewaard. Wachtwoorden en eenmalige codes die apps als zodanig markeren worden nooit bewaard."
+          }
+        }
+      }
+    },
+    "The latest deploy of each project, a timer while one builds, and a peek with the error when one fails. Redeploy from the notch." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De laatste deploy van elk project, een timer tijdens het bouwen, en een peek met de fout als er een mislukt. Opnieuw deployen vanuit de notch."
+          }
+        }
+      }
+    },
+    "The latest deploys of your projects, and a peek when one fails." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De laatste deploys van je projecten, en een peek als er een mislukt."
           }
         }
       }
@@ -5301,6 +5651,46 @@
         }
       }
     },
+    "Vercel didn't allow the redeploy. The token may be read-only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vercel stond opnieuw deployen niet toe. Misschien mag het token alleen lezen."
+          }
+        }
+      }
+    },
+    "Vercel rejected this token. Check that it hasn't expired and paste it again." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vercel weigerde dit token. Controleer of het niet verlopen is en plak het opnieuw."
+          }
+        }
+      }
+    },
+    "Vercel signed wisp out" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vercel heeft wisp afgemeld"
+          }
+        }
+      }
+    },
+    "Vercel stopped accepting the token. Disconnect and paste a new one." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vercel accepteert het token niet meer. Ontkoppel en plak een nieuw."
+          }
+        }
+      }
+    },
     "Videos and music in Safari or Chrome" : {
       "localizations" : {
         "nl" : {
@@ -5357,6 +5747,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wacht %1$lld min, scheelt %2$lld min"
+          }
+        }
+      }
+    },
+    "Waiting for a build machine" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wachten op een buildmachine"
           }
         }
       }
@@ -5457,6 +5857,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Welke repo's meetellen"
+          }
+        }
+      }
+    },
+    "Why?" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waarom?"
           }
         }
       }
@@ -5651,6 +6061,16 @@
         }
       }
     },
+    "Your token expired or was revoked since %@. Paste a new one to see your deploys again." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je token is verlopen of ingetrokken sinds %@. Plak een nieuw om je deploys weer te zien."
+          }
+        }
+      }
+    },
     "add" : {
       "localizations" : {
         "nl" : {
@@ -5811,6 +6231,16 @@
         }
       }
     },
+    "fail" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fout"
+          }
+        }
+      }
+    },
     "failed" : {
       "localizations" : {
         "nl" : {
@@ -5907,6 +6337,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "lichte regen"
+          }
+        }
+      }
+    },
+    "live" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "live"
           }
         }
       }
@@ -6041,6 +6481,16 @@
         }
       }
     },
+    "previous deploy" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vorige deploy"
+          }
+        }
+      }
+    },
     "rain" : {
       "localizations" : {
         "nl" : {
@@ -6122,6 +6572,16 @@
         }
       }
     },
+    "this deploy" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deze deploy"
+          }
+        }
+      }
+    },
     "thunderstorm" : {
       "localizations" : {
         "nl" : {
@@ -6158,6 +6618,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "loop"
+          }
+        }
+      }
+    },
+    "website failed · Production" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "website mislukt · Productie"
           }
         }
       }

@@ -95,9 +95,11 @@ struct DetailBar: View {
             .buttonStyle(IconButtonStyle())
             .accessibilityLabel(Text("Back"))
             HStack(spacing: 8) {
-                Text(verbatim: parent)
-                    .font(.system(size: 15))
-                    .foregroundStyle(Theme.textSecondary)
+                if !parent.isEmpty {
+                    Text(verbatim: parent)
+                        .font(.system(size: 15))
+                        .foregroundStyle(Theme.textSecondary)
+                }
                 if let trailing {
                     // Vercel: "website  Production · main".
                     Text(verbatim: title).font(.system(size: 15, weight: .semibold))
@@ -152,7 +154,7 @@ struct LogCard: View {
     struct Line: Identifiable {
         let id: Int
         let text: String
-        let tone: DockerLogs.Tone
+        let tone: LogText.Tone
     }
 
     let title: String
@@ -197,7 +199,7 @@ struct LogCard: View {
         }
     }
 
-    private func color(_ tone: DockerLogs.Tone) -> Color {
+    private func color(_ tone: LogText.Tone) -> Color {
         switch tone {
         case .normal: Theme.textSecondary
         case .warning: Theme.warning

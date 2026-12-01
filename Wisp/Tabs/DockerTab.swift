@@ -342,7 +342,7 @@ private struct DockerDetail: View {
         formatter.dateFormat = "HH:mm:ss"
         return store.detailLogs.suffix(8).enumerated().map { index, line in
             let time = line.time.map { formatter.string(from: $0) + " " } ?? ""
-            return LogCard.Line(id: index, text: time + line.text, tone: DockerLogs.tone(of: line.text))
+            return LogCard.Line(id: index, text: time + line.text, tone: LogText.tone(of: line.text))
         }
     }
 }

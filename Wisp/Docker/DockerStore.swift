@@ -240,7 +240,7 @@ final class DockerStore: ObservableObject {
         Task {
             let lines = (try? await client.logs(crash.containerID, tail: 40)) ?? []
             var crash = crash
-            crash.reason = DockerLogs.reason(in: lines)
+            crash.reason = LogText.reason(in: lines.map(\.text))
             tracker.setReason(crash.reason, for: crash.containerID)
             if notifyCrash { onCrash(crash) }
         }

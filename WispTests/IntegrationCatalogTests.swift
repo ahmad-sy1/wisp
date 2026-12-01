@@ -12,7 +12,7 @@ final class IntegrationCatalogTests: XCTestCase {
         XCTAssertEqual(IntegrationCatalog.listing(added: [], filter: .added, query: "").ordered, [])
         XCTAssertEqual(
             IntegrationCatalog.listing(added: [], filter: .category(.developer), query: "").ordered.map(\.id),
-            [.github, .docker])
+            [.github, .docker, .vercel])
     }
 
     func testSearchFindsNamesAndWordsPeopleUse() {

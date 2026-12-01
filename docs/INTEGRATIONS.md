@@ -12,6 +12,7 @@ Golden rule: **check the official documentation when you build or change an inte
 | Notion | planned | sign in with Notion |
 | WHOOP | ✓ live | your own WHOOP developer app, then sign in with WHOOP |
 | Docker | ✓ live | nothing: the engine's Unix socket on this Mac |
+| Vercel | ✓ live | a personal token |
 | Agenda | ✓ live | macOS Calendar access (EventKit) |
 | Weather | ✓ live | nothing (Open-Meteo, no key) |
 | System info | ✓ live | nothing; Location access only to show the Wi-Fi name |
@@ -123,6 +124,14 @@ Docs: <https://developer.whoop.com/docs/developing/oauth>, <https://developer.wh
 - **Reading**: `GET /containers/json?all=1` (Compose groups come from the `com.docker.compose.project`, `…service` and `…project.working_dir` labels; health and exit code from the status text), `/containers/{id}/logs?timestamps=1&tail=…` (the 8-byte frames of a container without a TTY are taken apart), `/containers/{id}/json` for when it started or stopped, and `/containers/{id}/stats?stream=false` for CPU and memory, worked out as `docker stats` does. Logs, times and usage are only read while a container's detail is open, every 3 s.
 - **Listening**: `GET /events` filtered to container events (`create`, `start`, `restart`, `kill`, `stop`, `die`, `oom`, `destroy`, `health_status`; not the `exec_*` of health checks). One background thread waits in `read`, so it costs nothing; after an event the list is read once more. A `die` with a non-zero exit code is a crash unless a `kill` or `stop` came within 15 s before it (that's `docker stop` or `compose down`). A container that keeps crashing peeks once every five minutes. When the stream ends because the engine quit, wisp asks again only when the tab opens, after waking, or for a minute after *Start OrbStack*.
 - **Writing**, only after a click: `POST /containers/{id}/restart|start|stop`. Starting a project starts its containers one by one through the API, not through `docker compose`, so `depends_on` isn't waited for. *Shell* (`docker exec -it … sh`, bash when there is one) and *Full logs* (`docker logs -f`) are a `.command` file in the temporary folder that Terminal opens, with `DOCKER_HOST` set to the socket in use and `docker` from your own login shell; that way wisp needs no Automation permission.
+
+## Vercel
+
+- **Token**: a personal token from <https://vercel.com/account/settings/tokens>, pasted in the Deploys tab or the Manage window. `GET /v2/user` checks it (and gives the name in the tab bar); it is stored only when Vercel accepts it. A 401 or 403 later means Vercel stopped accepting it: wisp stops asking and the tab shows since when.
+- **Reading**: `GET /v6/deployments?limit=20` for the account and for each team from `GET /v2/teams` (`teamId=…`); a team the token can't read is skipped. The newest deployment of each project is shown. Git details come from `meta` (`githubCommitRef`, `githubCommitMessage`, `githubPrId`, and the commit link from `githubOrg`, `githubRepo`, `githubCommitSha`; GitLab and Bitbucket branches too). The build log is `GET /v3/deployments/{id}/events?builds=1&direction=backward&limit=200`, only for the peek and while a deploy's detail is open (every 3 s while it builds).
+- **How often**: every 60 s, every 5 s while something is queued or building; nothing while the Mac sleeps or the screen is off, and once 3 s after waking. Opening the tab asks at once.
+- **What's new**: the first answer only sets the scene. After that, a newest deploy that turns `ERROR` peeks once (the failures you've seen are saved in `vercelSeenFailures`, IDs only), and a production deploy that turns `READY` shows *live* for ten seconds.
+- **Writing**, only after a click: *Redeploy* is `POST /v13/deployments?forceNew=1` with `name`, `deploymentId` and, for production, `target: production`.
 
 ## Planned: Notion
 

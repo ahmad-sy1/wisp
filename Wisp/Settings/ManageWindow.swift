@@ -28,6 +28,7 @@ private struct ManageWindow: View {
     @ObservedObject private var mail = MailStore.shared
     @ObservedObject private var departure = DepartureStore.shared
     @ObservedObject private var whoop = WhoopStore.shared
+    @ObservedObject private var vercel = VercelStore.shared
     @State private var phase = ManagePhase.idle
     /// Read when something changes, not on every keystroke: it comes from the Keychain.
     @State private var account = ManageAccount()
@@ -86,6 +87,15 @@ private struct ManageWindow: View {
                 whoop.firstName.map { String(localized: "Connected as \($0)") } ?? String(localized: "Connected")
             account = ManageAccount(
                 isConnected: whoop.hasConnection, health: health, summary: summary, address: whoop.storedClientID)
+        case .vercel:
+            var health = ManageAccount.Health.healthy
+            if case .signedOut = vercel.status {
+                health = .failed(String(localized: "Vercel stopped accepting the token. Disconnect and paste a new one."))
+            }
+            let summary =
+                vercel.username.map { String(localized: "Connected as \($0) · token ending in \(vercel.tokenSuffix)") }
+                ?? String(localized: "Connected")
+            account = ManageAccount(isConnected: vercel.hasConnection, health: health, summary: summary)
         case .github, .docker:
             account = ManageAccount()
         }
@@ -130,6 +140,8 @@ private struct ManageWindow: View {
         .onChange(of: departure.hasNSKey) { _, _ in reloadAccount() }
         .onChange(of: whoop.status) { _, _ in reloadAccount() }
         .onChange(of: whoop.firstName) { _, _ in reloadAccount() }
+        .onChange(of: vercel.status) { _, _ in reloadAccount() }
+        .onChange(of: vercel.username) { _, _ in reloadAccount() }
         .onDisappear {
             keys.stop()
             task?.cancel()
@@ -279,6 +291,7 @@ private struct ManageWindow: View {
         case .gmail: mail.disconnect()
         case .ns: departure.setNSKey(nil)
         case .whoop: whoop.disconnect()
+        case .vercel: vercel.disconnect()
         case .github, .docker: break
         }
         values = [:]
@@ -315,6 +328,9 @@ private struct ManageWindow: View {
             let secret = (entered[ManageSpec.clientSecretField] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             // Stores by itself once WHOOP hands out tokens, unless the window closed first.
             check = await whoop.signIn(clientID: id, secret: secret)
+        case .vercel:
+            let token = (entered[ManageSpec.keyField] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            check = await vercel.connect(token: token)
         case .github, .docker:
             check = .unreachable
         }

@@ -19,6 +19,8 @@ struct StatusWings: Equatable {
     var rightColor: Color = Theme.textSecondary
     /// An optional symbol before the right text (the rain cloud).
     var rightSymbol: String?
+    /// The right side is a timer from this moment ("0:42"), drawn once a second.
+    var rightTimer: Date?
     /// The tab a click on the notch opens.
     var tab: WispTab
 
@@ -31,7 +33,8 @@ struct StatusWings: Equatable {
     /// longest text sets both.
     var wingWidth: CGFloat {
         let leftText = WingText.width(left)
-        let rightText = WingText.width(right)
+        // A timer gets room for "00:00" from the start, so the notch doesn't grow while it counts.
+        let rightText = WingText.width(rightTimer == nil ? right : "00:00")
         let iconWidth: CGFloat = if case .symbolDot = icon { 30 } else { 20 }
         let rightIcon: CGFloat = rightSymbol == nil ? 0 : 18
         return min(Self.maxWingWidth, max(leftText + iconWidth, rightText + rightIcon) + Self.cameraGap).rounded(.up)
@@ -58,8 +61,15 @@ struct StatusWingsView: View {
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(status.rightColor)
                 }
-                Text(verbatim: status.right)
-                    .foregroundStyle(status.rightColor)
+                if let start = status.rightTimer {
+                    TimelineView(.periodic(from: .now, by: 1)) { context in
+                        Text(verbatim: Elapsed.clock(Int(context.date.timeIntervalSince(start))))
+                            .foregroundStyle(status.rightColor)
+                    }
+                } else {
+                    Text(verbatim: status.right)
+                        .foregroundStyle(status.rightColor)
+                }
             }
             .frame(width: status.wingWidth, alignment: .trailing)
             .padding(.trailing, 12)
@@ -168,6 +178,36 @@ extension DockerCompact {
         case .crashed: .dockerCrashed
         case .unhealthy: .dockerUnhealthy
         case .starting: .dockerStarting
+        }
+    }
+}
+
+extension StatusWings {
+    /// Vercel on the closed notch (board 17.3): a red *fail* until you look, a green *live* for
+    /// ten seconds, and a spinner with the build's time. Where it goes is `VercelCompact.slot`.
+    init(_ compact: VercelCompact) {
+        let cloud = WispTab.vercel.symbol
+        switch compact {
+        case .failed:
+            self.init(
+                icon: .symbol(cloud, Theme.badge), left: "", right: String(localized: "fail"), rightColor: Theme.redText,
+                tab: .vercel)
+        case .live:
+            self.init(
+                icon: .symbol(cloud, Theme.ok), left: "", right: String(localized: "live"), rightColor: Theme.ok, tab: .vercel)
+        case .building(let since):
+            self.init(
+                icon: .spinner, left: "", right: "", rightColor: Theme.textPrimary, rightTimer: since, tab: .vercel)
+        }
+    }
+}
+
+extension VercelCompact {
+    var slot: ClosedNotchSlot {
+        switch self {
+        case .failed: .deployFailed
+        case .live: .deployLive
+        case .building: .deployBuilding
         }
     }
 }

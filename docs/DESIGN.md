@@ -52,6 +52,11 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [16.2](../design/boards/16.2-docker-not-running.png) | Docker: the engine isn't running |
 | [16.3](../design/boards/16.3-docker-closed-notch.png) | closed notch: crashed, unhealthy, Compose starting, pull or build (not built: see below) |
 | [16.4](../design/boards/16.4-docker-peek-crashed.png) | peek: a container crashed |
+| [17](../design/boards/17-vercel-deploys.png) | Vercel: the latest deploy of each project |
+| [17.1](../design/boards/17.1-vercel-failed-deploy.png) | Vercel: a failed deploy with its build log |
+| [17.2](../design/boards/17.2-vercel-not-connected.png) | Vercel: not connected yet, paste a token |
+| [17.3](../design/boards/17.3-vercel-closed-notch.png) | closed notch: building, failed, production live |
+| [17.4](../design/boards/17.4-vercel-peek-failed.png) | peek: a deploy failed |
 
 ## App icon
 
@@ -389,6 +394,14 @@ Docker's tab doesn't use the 28 pt header of board 11.3: a *Projects* line with 
 The detail (16.1) takes the tab bar's row for its back key and *project / service*, as on the board: the state in colour, image, port, *Up* or *Stopped … ago*, four keys (*Restart*, *Shell*, *Open :port* or *Open folder*, *Full logs*) and the last lines of the log, coloured by what they say (red for errors and stack frames, orange for warnings and retries), with CPU and memory while it runs. *Shell* and *Full logs* open Terminal.
 
 The tab shows a cube, as on board 16, not the letters of board 0.2; the board's wide active tab with its name isn't built, the tab bar stays as it is. New in these boards and kept: white filled keys for the next step and a red filled key for a restart that fixes something, in the tab and the peek (`FillButtonStyle`), where board 0.2 has the accent colour and red text only. The closed notch shows a cube with a red count (crashed) or an orange one (unhealthy), and a spinner with *3/4* while a Compose project starts. *Pull / build 62%* isn't built: the engine only tells the client that started a pull or build how far it is, so wisp can't know.
+
+## Vercel (boards 17–17.4)
+
+Like Docker, the tab drops the 28 pt header of board 11.3; it follows the newer boards. The tab is called *Deploys* with a cloud, and *ahmad-sy1 · 3 projects* sits on the right of the tab bar. One 44 pt row per project, its newest deploy: a spinner, red or green dot, *rihlah · Building* (*Failed* in red, *Live* for production, *Ready* for a preview), *Preview · branch · #PR* while it builds and *Production · main · 12 min ago* after, and on the right the build's timer with *Logs*, a red *Why?*, or *Open*. Builds come first, then failures. More than three rows scroll.
+
+A deploy's detail (17.1) takes the tab bar's row like Docker's: *website* and *Production · main*, the state, commit, duration and what is live now, *Redeploy*, *Commit*, *Open in browser*, and the build log's last lines. Not connected (17.2), the tab has a token field with *Connect* and *Get token*; that's why Vercel's tab exists as soon as Vercel is added, not only once connected as board 11.3 says. A token Vercel stops accepting shows 11.3's *signed wisp out* card; *Reconnect* brings back the token field.
+
+The closed notch: a spinner with the build's time (it counts each second while it shows), a red cloud with *fail* until you open the tab, and a green cloud with *live* for ten seconds after a production deploy went live. A preview that gets ready stays quiet.
 
 ## Language
 

@@ -37,6 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         startGitHub(notch: notch)
         startWhoop()
         startDocker(notch: notch)
+        startVercel(notch: notch)
         ClipboardStore.shared.start()
         startHotKey(notch: notch)
         #if DEBUG
@@ -233,7 +234,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         notch.ticksOnJump = { slot in
             switch slot {
             case .ciFailed, .review, .comments, .ciRunning: github.tickAnimation
-            case .focus, .departure, .music, .mail, .dockerCrashed, .dockerUnhealthy, .dockerStarting: true
+            case .focus, .departure, .music, .mail, .dockerCrashed, .dockerUnhealthy, .dockerStarting, .deployFailed,
+                .deployLive, .deployBuilding:
+                true
             }
         }
         github.onEvent = { event in
@@ -348,6 +351,70 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 }
             }
         #endif
+    }
+
+    // MARK: - Vercel
+
+    private func startVercel(notch: NotchController) {
+        let vercel = VercelStore.shared
+        // The tab exists once Vercel is added, so a token can be pasted in it (board 17.2).
+        Preferences.shared.$addedIntegrations
+            .map { $0.contains(.vercel) }
+            .combineLatest(vercel.$status.map { $0 != .notConnected })
+            .map { $0 || $1 }
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { available in
+                if available {
+                    if Preferences.shared.unavailableTabs.contains(.vercel) {
+                        Preferences.shared.placeTab(.vercel, after: .github)
+                    }
+                    Preferences.shared.unavailableTabs.remove(.vercel)
+                } else {
+                    Preferences.shared.unavailableTabs.insert(.vercel)
+                }
+            }
+            .store(in: &subscriptions)
+        var vercelSlots: Set<ClosedNotchSlot> = []
+        vercel.$alerts
+            .removeDuplicates()
+            .combineLatest(Preferences.shared.$hiddenTabs.map { !$0.contains(.vercel) }.removeDuplicates())
+            .receive(on: RunLoop.main)
+            .sink { alerts, tabOn in
+                let bySlot = Dictionary(alerts.map { ($0.slot, $0) }, uniquingKeysWith: { first, _ in first })
+                for slot in vercelSlots.union(bySlot.keys) {
+                    notch.report(slot, bySlot[slot].map { .status(StatusWings($0)) }, tabOn: tabOn)
+                }
+                vercelSlots = Set(bySlot.keys)
+            }
+            .store(in: &subscriptions)
+        vercel.onFailed = { deployment, reason in
+            let focus = FocusStore.shared
+            // Quiet while focusing with "Do not disturb", and never over a permission request.
+            guard !(focus.isActive && focus.doNotDisturb), ClaudeSessions.shared.approval == nil,
+                !Preferences.shared.hiddenTabs.contains(.vercel)
+            else { return }
+            notch.peek(
+                PeekAlert(
+                    symbol: WispTab.vercel.symbol, color: Theme.badge,
+                    title: String(localized: "\(deployment.project) failed"), context: deployment.environment,
+                    detail: reason,
+                    actions: [
+                        .init(title: String(localized: "Log"), primary: true) {
+                            vercel.detailID = deployment.id
+                            notch.expand(to: .vercel)
+                        },
+                        .init(title: String(localized: "Redeploy")) { vercel.redeploy(deployment) },
+                    ]))
+        }
+        #if DEBUG
+            if UserDefaults.standard.bool(forKey: "vercelDemo") {
+                vercel.startDemo()
+                Preferences.shared.unavailableTabs.remove(.vercel)
+                return
+            }
+        #endif
+        vercel.start()
     }
 
     /// `wisp://oauth/whoop?…`: a browser sign-in coming back.

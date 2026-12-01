@@ -29,7 +29,7 @@ struct ManageSpec: Equatable, Sendable {
             let address = (values[ManageSpec.addressField] ?? "").trimmingCharacters(in: .whitespaces)
             let password = (values[ManageSpec.passwordField] ?? "").replacingOccurrences(of: " ", with: "")
             return ManageSpec.looksLikeAddress(address) && password.count >= 16
-        case .ns:
+        case .ns, .vercel:
             return !(values[ManageSpec.keyField] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         case .whoop:
             return [ManageSpec.clientIDField, ManageSpec.clientSecretField].allSatisfy {
@@ -124,6 +124,24 @@ extension IntegrationCatalog {
                         "WHOOP didn't sign wisp in. Check the client ID, the secret and the redirect URL wisp://oauth/whoop."),
                 unreachableMessage: String(localized: "Couldn't reach WHOOP. Check your connection and try again."),
                 failureField: ManageSpec.clientSecretField)
+        case .vercel:
+            return ManageSpec(
+                info: info,
+                blurb: String(localized: "The latest deploys of your projects, and a peek when one fails."),
+                checking: String(localized: "Asking Vercel who you are…"),
+                fields: [
+                    ManageField(
+                        id: ManageSpec.keyField, label: String(localized: "Token"),
+                        placeholder: String(localized: "From your Vercel account settings"), isSecret: true)
+                ],
+                helpTitle: String(localized: "Create a token at vercel.com/account/settings/tokens"),
+                helpURL: VercelLinks.tokens,
+                helpText: String(
+                    localized: "Pick the scope that holds your projects; full account if they are spread over teams."),
+                privacy: String(localized: "Stored in your Mac's Keychain. wisp only talks to Vercel."),
+                rejectedMessage: String(localized: "Vercel rejected this token. Check that it hasn't expired and paste it again."),
+                unreachableMessage: String(localized: "Couldn't reach Vercel. Check your connection and try again."),
+                failureField: ManageSpec.keyField)
         case .github, .docker:
             return nil
         }
