@@ -61,7 +61,7 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [17.2](../design/boards/17.2-vercel-not-connected.png) | Vercel: not connected yet, paste a token |
 | [17.3](../design/boards/17.3-vercel-closed-notch.png) | closed notch: building, failed, production live |
 | [17.4](../design/boards/17.4-vercel-peek-failed.png) | peek: a deploy failed |
-| [18](../design/boards/18-settings-focus-history.png) | Settings: Focus → History (the ··· menu per session is planned) |
+| [18](../design/boards/18-settings-focus-history.png) | Settings: Focus → History |
 | [18.1](../design/boards/18.1-settings-focus-setup.png) | Settings: Focus → Setup: goal, streak days, *Clear history…* |
 
 ## App icon
@@ -195,7 +195,8 @@ History (board 18), worked out when the page draws:
 | Numbers | four cards: *This week* (and the difference with last week so far, or *So far* in the first week), *Daily average* (*last 30 days*, or fewer days for a younger history), *Current streak* (*goal 2h · Mon–Fri*, or *25m a day · …* without a goal) and *Longest streak* (*95 active days*). Label 12 pt grey, value 20 pt bold, line 11.5 pt grey |
 | Heatmap | 52 weeks, Monday at the top, a column per week, square cells sized to the card (about 7 pt, 2 pt apart, radius 1.5); month names above the column where a month starts (not over a half month at the left edge), *M W F* on the left. Five levels: `control` for none, then the accent at 30, 50, 75 and 100 % (100 % at or above the goal, or 25 minutes without one). Coming days are left out. The chosen day has a white outline; a click chooses another. Below: *Tue 1 Dec · 48m · 2 sessions* and *Less ▪▪▪▪ Goal* (*25m* without a goal) |
 | Tasks | *Week · Month · Year* (the calendar week, month or year so far); each task with *6 sessions*, the time, and a 3 pt bar against the biggest task. *No focus in this period* when empty |
-| Day | the chosen day and its total; a row per session: *09:10–09:35*, the task, the time. Stopped early reads *23 of 25m* in grey. Sessions kept before the end time was stored show their start plus the focused time. *No focus this day* when empty. The ··· menu (change the task, delete) is the next step |
+| Day | the chosen day and its total; a row per session: the task (13 pt) with *09:10–09:35* below it (11.5 pt grey), the time on the right, and a grey ···. The board puts the times in front on one line; below the task, a long task name keeps its room next to *23 of 25m*. Stopped early reads *23 of 25m* in grey. Sessions kept before the end time was stored show their start plus the focused time. *No focus this day* when empty |
+| ··· | *Change task…* opens a popover (no board): the task field, for a session that came from an app the checkbox *Always for Xcode · wisp* (it becomes your own rule in Setup, replacing a learned one), *Cancel* and *Save*. *Delete* asks first; the time comes off the day |
 
 Setup (board 18.1) keeps the timer settings and the task rules, and adds:
 
