@@ -359,8 +359,13 @@ final class DockerStore: ObservableObject {
         retry = Task { [weak self] in
             for _ in 0..<30 {
                 try? await Task.sleep(for: .seconds(2))
-                guard !Task.isCancelled, let self, self.engine == .notRunning else { return }
-                self.connect()
+                guard !Task.isCancelled, let self else { return }
+                switch self.engine {
+                case .running, .off: return
+                // An attempt is still under way: look again in two seconds.
+                case .connecting: continue
+                case .notRunning: self.connect()
+                }
             }
         }
     }
