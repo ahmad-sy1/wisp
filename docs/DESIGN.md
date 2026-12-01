@@ -12,6 +12,9 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [3](../design/boards/3-agenda-weather.png) | Agenda & weather |
 | [3.1](../design/boards/3.1-agenda-now.png) | Agenda: the event that is on now |
 | [4](../design/boards/4-focus-timer.png) | Focus timer |
+| [4.1](../design/boards/4.1-focus-week.png) | Focus: the Week page (focus history) |
+| [4.2](../design/boards/4.2-focus-timer-summary.png) | Focus: the tab-bar summary as a button; only that changes on the Timer page (its single card is not built) |
+| [4.3](../design/boards/4.3-closed-notch-focus-unchanged.png) | closed notch: unchanged by the focus history (reference) |
 | [5](../design/boards/5-clipboard.png) | Clipboard |
 | [6](../design/boards/6-notes.png) | Notes |
 | [7](../design/boards/7-system.png) | System |
@@ -43,6 +46,7 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [11.1](../design/boards/11.1-open-notch-home-layouts.png) | Home with 4, 3, 2 and 1 places |
 | [11.2](../design/boards/11.2-home-items-three-sizes.png) | Home items in three sizes (the large *In progress* with focus time and last commit comes later) |
 | [11.3](../design/boards/11.3-integration-tab-template.png) | template for an integration's tab: metrics (WHOOP), list, *No data yet*, *Connection lost* |
+| [11.4](../design/boards/11.4-home-focus-tile.png) | Home: the *Focus* tile with a goal, without, during a session, and wide (planned) |
 | [12](../design/boards/12-departure.png) | Departure |
 | [13](../design/boards/13-github.png) | GitHub |
 | [14](../design/boards/14-settings-departure.png) | Settings: Departure |
@@ -57,6 +61,8 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [17.2](../design/boards/17.2-vercel-not-connected.png) | Vercel: not connected yet, paste a token |
 | [17.3](../design/boards/17.3-vercel-closed-notch.png) | closed notch: building, failed, production live |
 | [17.4](../design/boards/17.4-vercel-peek-failed.png) | peek: a deploy failed |
+| [18](../design/boards/18-settings-focus-history.png) | Settings: Focus → History (planned) |
+| [18.1](../design/boards/18.1-settings-focus-setup.png) | Settings: Focus → Setup: goal, streak days, *Clear history…* (planned) |
 
 ## App icon
 
