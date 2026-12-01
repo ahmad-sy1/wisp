@@ -140,10 +140,10 @@ final class DockerWireTests: XCTestCase {
             "Connecting to postgres:5432", "Retry 3/3 · connection refused", "Error: ECONNREFUSED 172.18.0.2:5432",
             "    at TCPConnectWrap.afterConnect", "Process exited",
         ].map { DockerLogLine(stream: .stdout, time: nil, text: $0) }
-        XCTAssertEqual(DockerLogs.reason(in: lines), "Error: ECONNREFUSED 172.18.0.2:5432")
-        XCTAssertEqual(DockerLogs.tone(of: "Retry 3/3 · connection refused"), .warning)
-        XCTAssertEqual(DockerLogs.tone(of: "    at TCPConnectWrap.afterConnect"), .error)
-        XCTAssertEqual(DockerLogs.tone(of: "GET /trips 200 · 12ms"), .normal)
+        XCTAssertEqual(LogText.reason(in: lines.map(\.text)), "Error: ECONNREFUSED 172.18.0.2:5432")
+        XCTAssertEqual(LogText.tone(of: "Retry 3/3 · connection refused"), .warning)
+        XCTAssertEqual(LogText.tone(of: "    at TCPConnectWrap.afterConnect"), .error)
+        XCTAssertEqual(LogText.tone(of: "GET /trips 200 · 12ms"), .normal)
     }
 }
 

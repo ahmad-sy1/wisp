@@ -117,6 +117,7 @@ targets:
       - path: Wisp/WHOOP/Core
       - path: Wisp/Docker/Core
       - path: Wisp/Support/HTTPTransport.swift
+      - path: Wisp/Support/LogText.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ahmadalasmi.wisp.tests

@@ -190,27 +190,4 @@ enum DockerLogs {
         formatter.formatOptions = [.withInternetDateTime]
         return formatter.date(from: text)
     }
-
-    /// The line that best says why a container stopped: the last one that sounds like an
-    /// error, or else the last line.
-    static func reason(in lines: [DockerLogLine]) -> String? {
-        let meaningful = lines.filter { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }
-        let error = meaningful.last { tone(of: $0.text) == .error && !$0.text.trimmingCharacters(in: .whitespaces).hasPrefix("at ") }
-        return (error ?? meaningful.last)?.text.trimmingCharacters(in: .whitespaces)
-    }
-
-    enum Tone: Equatable { case normal, warning, error }
-
-    /// How a log line is coloured (board *container-detail*).
-    static func tone(of text: String) -> Tone {
-        let lower = text.lowercased()
-        let trimmed = lower.trimmingCharacters(in: .whitespaces)
-        if trimmed.hasPrefix("at ")
-            || ["error", "exception", "fatal", "panic", "exited with code", "traceback"].contains(where: lower.contains)
-        {
-            return .error
-        }
-        if ["warn", "retry", "deprecated"].contains(where: lower.contains) { return .warning }
-        return .normal
-    }
 }

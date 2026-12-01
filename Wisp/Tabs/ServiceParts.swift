@@ -152,7 +152,7 @@ struct LogCard: View {
     struct Line: Identifiable {
         let id: Int
         let text: String
-        let tone: DockerLogs.Tone
+        let tone: LogText.Tone
     }
 
     let title: String
@@ -197,7 +197,7 @@ struct LogCard: View {
         }
     }
 
-    private func color(_ tone: DockerLogs.Tone) -> Color {
+    private func color(_ tone: LogText.Tone) -> Color {
         switch tone {
         case .normal: Theme.textSecondary
         case .warning: Theme.warning
