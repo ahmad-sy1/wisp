@@ -48,6 +48,8 @@ final class VercelStore: ObservableObject {
     private var observers: [NSObjectProtocol] = []
     private var asleep = false
     private var isSyncing = false
+    /// Asked for while a round ran (a new token): another round follows at once.
+    private var syncAgain = false
 
     private enum Key {
         static let token = "vercel-token"
@@ -146,13 +148,26 @@ final class VercelStore: ObservableObject {
     }
 
     private func sync() async {
-        guard let client, !isSyncing else { return }
+        guard let client else { return }
+        guard !isSyncing else {
+            syncAgain = true
+            return
+        }
         isSyncing = true
-        defer { isSyncing = false }
+        defer {
+            isSyncing = false
+            if syncAgain {
+                syncAgain = false
+                schedule(after: 0)
+            }
+        }
         do {
             let list = try await client.deployments()
-            // Disconnected or another token meanwhile: this answer is stale.
-            guard self.client?.token == client.token else { return }
+            // Disconnected or another token meanwhile: this answer is stale, the new token's round follows.
+            guard self.client?.token == client.token else {
+                syncAgain = true
+                return
+            }
             if username == nil, let name = try? await client.username() {
                 username = name
                 UserDefaults.standard.set(name, forKey: Key.username)
@@ -161,7 +176,10 @@ final class VercelStore: ObservableObject {
             status = .connected
             lastSync = Date()
         } catch VercelError.rejected {
-            guard self.client?.token == client.token else { return }
+            guard self.client?.token == client.token else {
+                syncAgain = true
+                return
+            }
             let since = Date()
             UserDefaults.standard.set(since, forKey: Key.signedOutSince)
             status = .signedOut(since: since)
