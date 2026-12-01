@@ -243,7 +243,8 @@ final class VercelStore: ObservableObject {
                 actionError = String(localized: "Couldn't reach Vercel.")
             }
             redeploying.remove(deployment.id)
-            detailID = nil
+            // Back to the list only when it worked; a failure stays in view with its message.
+            if actionError == nil, detailID == deployment.id { detailID = nil }
             schedule(after: 1)
         }
     }
@@ -266,6 +267,8 @@ final class VercelStore: ObservableObject {
     func watchDetail(_ id: String) {
         detailTask?.cancel()
         detailLog = []
+        // A message belongs to the deploy it was about.
+        actionError = nil
         guard let client else { return }
         detailTask = Task { [weak self] in
             while !Task.isCancelled {
