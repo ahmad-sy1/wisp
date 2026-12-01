@@ -394,11 +394,10 @@ private struct ChangeTaskForm: View {
         return !trimmed.isEmpty && (trimmed != session.task || always)
     }
 
-    /// "Xcode · wisp", "Pages".
+    /// "Xcode · wisp", "Pages": read from the rule's own key, so it is also right for a
+    /// session whose guessed task was typed over (it keeps no app name).
     private var target: String? {
-        guard session.ruleKey != nil else { return nil }
-        let app = session.app ?? String(localized: "this app")
-        return session.project.map { "\(app) · \($0)" } ?? app
+        session.ruleKey.map(FocusRule.describe)
     }
 
     var body: some View {
