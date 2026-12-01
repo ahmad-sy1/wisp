@@ -25,7 +25,7 @@ enum SettingsPageID: String, CaseIterable, Identifiable {
         switch id {
         case .github: .github
         case .docker: .docker
-        case .gmail, .ns, .whoop: nil
+        case .gmail, .ns, .whoop, .vercel: nil
         }
     }
 

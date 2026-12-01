@@ -95,9 +95,11 @@ struct DetailBar: View {
             .buttonStyle(IconButtonStyle())
             .accessibilityLabel(Text("Back"))
             HStack(spacing: 8) {
-                Text(verbatim: parent)
-                    .font(.system(size: 15))
-                    .foregroundStyle(Theme.textSecondary)
+                if !parent.isEmpty {
+                    Text(verbatim: parent)
+                        .font(.system(size: 15))
+                        .foregroundStyle(Theme.textSecondary)
+                }
                 if let trailing {
                     // Vercel: "website  Production · main".
                     Text(verbatim: title).font(.system(size: 15, weight: .semibold))

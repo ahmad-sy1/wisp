@@ -43,6 +43,12 @@ enum IntegrationConnections {
                 docker.engine == .running
                 ? .connected(String(localized: "Connected · \(name)")) : .connected(String(localized: "\(name) · not running"))
         }
+        let vercel = VercelStore.shared
+        var vercelProblem: String?
+        if case .signedOut = vercel.status { vercelProblem = String(localized: "Signed out · reconnect") }
+        result[.vercel] = .make(
+            isStored: vercel.hasConnection, isReady: vercel.status == .connected, problem: vercelProblem,
+            detail: vercel.username.map { String(localized: "Connected · \($0)") } ?? String(localized: "Connected"))
         #if DEBUG
             // `-pretendNotConnected '("ns")'` for snapshots of a row that still needs setting up.
             for name in UserDefaults.standard.stringArray(forKey: "pretendNotConnected") ?? [] {

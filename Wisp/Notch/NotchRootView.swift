@@ -257,6 +257,7 @@ struct ExpandedPanel: View {
     @ObservedObject var model: NotchModel
     @ObservedObject private var prefs = Preferences.shared
     @ObservedObject private var docker = DockerStore.shared
+    @ObservedObject private var vercel = VercelStore.shared
 
     var body: some View {
         VStack(spacing: Theme.tabBarGap) {
@@ -279,6 +280,8 @@ struct ExpandedPanel: View {
     @ViewBuilder private var header: some View {
         if model.tab == .docker, docker.detailID != nil {
             DockerDetailBar(store: docker)
+        } else if model.tab == .vercel, vercel.detailID != nil {
+            VercelDetailBar(store: vercel)
         } else {
             TabBar(model: model)
         }

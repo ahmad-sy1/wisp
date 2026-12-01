@@ -47,6 +47,9 @@ struct TabBar: View {
                 } else if model.tab == .system {
                     SystemToolbar(stats: .shared)
                         .padding(.trailing, 10)
+                } else if model.tab == .vercel {
+                    VercelToolbar(store: .shared)
+                        .padding(.trailing, 10)
                 } else if model.tab == .music {
                     MusicToolbar()
                         .padding(.trailing, 10)

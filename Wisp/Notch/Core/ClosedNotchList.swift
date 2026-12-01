@@ -6,23 +6,27 @@ enum ClosedNotchSlot: Int, CaseIterable, Comparable, Sendable {
     case focus
     case departure
     case ciFailed
+    case deployFailed
     case dockerCrashed
     case dockerUnhealthy
     case review
     case comments
+    case deployLive
     case music
     case ciRunning
+    case deployBuilding
     case dockerStarting
     case mail
 
     static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
 
     /// An urgent alert that arrives while you browse the list takes you to it. Music, a run
-    /// going, a Compose project starting and unread mail wait their turn.
+    /// going, a build, a deploy that went live, a Compose project starting and unread mail wait
+    /// their turn.
     var isUrgent: Bool {
         switch self {
-        case .focus, .departure, .ciFailed, .dockerCrashed, .dockerUnhealthy, .review, .comments: true
-        case .music, .ciRunning, .dockerStarting, .mail: false
+        case .focus, .departure, .ciFailed, .deployFailed, .dockerCrashed, .dockerUnhealthy, .review, .comments: true
+        case .deployLive, .music, .ciRunning, .deployBuilding, .dockerStarting, .mail: false
         }
     }
 }
