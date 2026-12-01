@@ -29,7 +29,7 @@ wisp.app
 | `Wisp/Clipboard` | `ClipboardStore`: the last 20 copied texts, stored in `clipboard.json` |
 | `Wisp/Notes` | `NotesStore`: quick notes, stored in `notes.json` |
 | `Wisp/System` | `SystemStats`: battery, AirPods, CPU, storage and Wi-Fi for the System tab |
-| `Wisp/Focus` | `FocusStore`: the focus timer, the task guess and what it learned; `Core/` the focus history (sessions, day totals, weeks, tasks, streaks, the heatmap, a goal to suggest; tested) |
+| `Wisp/Focus` | `FocusStore`: the focus timer, the task guess and what it learned; `Core/` the focus history (sessions, day totals, weeks, tasks, streaks, the heatmap, a goal to suggest) and `FocusTime`, how focus time reads (*1h 05m*, *+20m vs last week*, *Yesterday*); both tested |
 | `Wisp/Settings` | `Preferences` (UserDefaults), the Settings window (`SettingsView`: sidebar + one page per topic) and its building blocks (`SettingsComponents`) |
 | `Wisp/Design` | `Theme`: colours, sizes, the accent options |
 | `Wisp/Support` | small helpers: `Keychain`, `HTTPTransport` (the protocol all newer network code goes through) |

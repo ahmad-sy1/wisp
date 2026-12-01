@@ -242,7 +242,7 @@ private struct TaskShareRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 8) {
-                Image(systemName: FocusTime.symbol(source))
+                Image(systemName: source.symbol)
                     .font(.system(size: 11))
                     .foregroundStyle(Theme.textSecondary)
                     .frame(width: 14)
@@ -266,45 +266,10 @@ private struct TaskShareRow: View {
     }
 }
 
-// MARK: - Shared
-
-/// How focus time reads in the notch: "50m", "1h 05m", "+1h 05m vs last week".
-enum FocusTime {
-    static func text(_ seconds: TimeInterval) -> String {
-        let minutes = Int((max(0, seconds) / 60).rounded(.down))
-        guard minutes >= 60 else { return String(localized: "\(minutes)m") }
-        let rest = String(format: "%02d", minutes % 60)
-        return String(localized: "\(minutes / 60)h \(rest)m")
-    }
-
-    /// A goal: "2h", "1h 30m".
-    static func goal(_ seconds: TimeInterval) -> String {
-        let minutes = Int(seconds / 60)
-        return minutes >= 60 && minutes % 60 == 0 ? String(localized: "\(minutes / 60)h") : text(seconds)
-    }
-
-    /// Against last week, without colour: "+1h 05m vs last week".
-    static func difference(_ seconds: TimeInterval) -> String {
-        if abs(seconds) < 60 { return String(localized: "Same as last week") }
-        let sign = seconds > 0 ? "+" : "−"
-        return String(localized: "\(sign)\(text(abs(seconds))) vs last week")
-    }
-
-    /// "+1h 05m", "−20m", "±0m".
-    static func signed(_ seconds: TimeInterval) -> String {
-        if abs(seconds) < 60 { return "±0m" }
-        return (seconds > 0 ? "+" : "−") + text(abs(seconds))
-    }
-
-    /// "Today", "Yesterday", or the weekday ("Monday").
-    static func dayName(_ day: FocusDay, today: FocusDay, calendar: Calendar) -> String {
-        if day == today { return String(localized: "Today") }
-        if day == today.adding(days: -1, calendar: calendar) { return String(localized: "Yesterday") }
-        return day.noon(in: calendar).formatted(.dateTime.weekday(.wide))
-    }
-
-    static func symbol(_ source: FocusSession.Source) -> String {
-        switch source {
+extension FocusSession.Source {
+    /// The SF Symbol next to a task: calendar, terminal for a project, app, pencil for typed.
+    var symbol: String {
+        switch self {
         case .calendar: "calendar"
         case .project: "terminal"
         case .app: "app"
