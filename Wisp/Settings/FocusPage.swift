@@ -1,17 +1,51 @@
 import SwiftUI
 
-/// Settings → Focus (board 10.6): the timer's defaults, and which task an app or project
-/// means: learned from your corrections or added here.
+/// The two halves of Settings → Focus.
+enum FocusSettingsSection: CaseIterable {
+    case history, setup
+
+    var title: String {
+        switch self {
+        case .history: String(localized: "History")
+        case .setup: String(localized: "Setup")
+        }
+    }
+}
+
+/// Settings → Focus: *History · Setup* at the top (boards 18, 18.1). History shows the
+/// focus history; Setup the timer's defaults, the goal and streak days, which task an app
+/// or project means (board 10.6), and *Clear history…*.
 struct FocusPage: View {
     @ObservedObject var focus: FocusStore
-    @State private var adding = false
+    @ObservedObject var navigation: SettingsNavigation = .shared
 
     var body: some View {
         SettingsPage(
             title: String(localized: "Focus"),
-            note: String(
-                localized: "When you change a task in the notch, wisp remembers it here as “Learned”. You can always remove a rule.")
+            note: navigation.focusSection == .setup
+                ? String(
+                    localized: "When you change a task in the notch, wisp remembers it here as “Learned”. You can always remove a rule.")
+                : nil
         ) {
+            SegmentedControl(
+                selection: $navigation.focusSection, values: FocusSettingsSection.allCases, title: { $0.title })
+        } content: {
+            switch navigation.focusSection {
+            case .history: FocusHistorySection(focus: focus, navigation: navigation)
+            case .setup: FocusSetupSection(focus: focus)
+            }
+        }
+    }
+}
+
+/// Setup (board 18.1): the existing settings plus the goal, the streak days and the history.
+private struct FocusSetupSection: View {
+    @ObservedObject var focus: FocusStore
+    @State private var adding = false
+    @State private var confirmingClear = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 22) {
             SettingsGroup(header: String(localized: "Timer")) {
                 SettingsRow(
                     String(localized: "Default duration"),
@@ -26,6 +60,8 @@ struct FocusPage: View {
                     isOn: $focus.doNotDisturb)
                 SettingsToggle(String(localized: "Start music when a session begins"), isOn: $focus.startMusic)
             }
+
+            FocusGoalGroup(focus: focus)
 
             SettingsGroup(header: String(localized: "Recognising the task · your calendar first, then the app you use")) {
                 if focus.rules.isEmpty && !adding {
@@ -53,6 +89,23 @@ struct FocusPage: View {
                     SettingsLinkRow(title: String(localized: "+ Add rule")) { adding = true }
                 }
             }
+
+            SettingsGroup(header: String(localized: "History")) {
+                SettingsRow(
+                    String(localized: "Focus history"), subtitle: String(localized: "Focus history is stored only on this Mac.")
+                ) {
+                    Button("Clear history…") { confirmingClear = true }
+                        .buttonStyle(.danger)
+                        .disabled(focus.history.sessions.isEmpty)
+                }
+            }
+        }
+        .confirmationDialog(
+            String(localized: "Clear your focus history?"), isPresented: $confirmingClear
+        ) {
+            Button("Clear history", role: .destructive) { focus.clearHistory() }
+        } message: {
+            Text("Every session and its totals are deleted from this Mac. This can't be undone.")
         }
     }
 
