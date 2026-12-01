@@ -35,7 +35,7 @@ struct ManageSpec: Equatable, Sendable {
             return [ManageSpec.clientIDField, ManageSpec.clientSecretField].allSatisfy {
                 !(values[$0] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             }
-        case .github, .docker:
+        case .github, .docker, .stripe:
             return false
         }
     }
@@ -57,7 +57,7 @@ extension IntegrationCatalog {
         all.first { $0.id == id }
     }
 
-    /// `nil` for a service that is set up on its own page (GitHub, Docker).
+    /// `nil` for a service that is set up on its own page (GitHub, Docker, Stripe).
     static func manageSpec(for id: IntegrationID) -> ManageSpec? {
         guard let info = info(id) else { return nil }
         switch id {
@@ -142,7 +142,7 @@ extension IntegrationCatalog {
                 rejectedMessage: String(localized: "Vercel rejected this token. Check that it hasn't expired and paste it again."),
                 unreachableMessage: String(localized: "Couldn't reach Vercel. Check your connection and try again."),
                 failureField: ManageSpec.keyField)
-        case .github, .docker:
+        case .github, .docker, .stripe:
             return nil
         }
     }
