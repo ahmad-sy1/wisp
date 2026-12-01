@@ -164,7 +164,11 @@ struct SettingsView: View {
     private func pageItem(_ id: SettingsPageID, badge: Int = 0) -> some View {
         SidebarItem(
             title: id.title, selected: navigation.page == id, badge: badge,
-            action: { navigation.page = id },
+            action: {
+                // From the sidebar, Focus → History starts on today.
+                if id == .focus { navigation.focusDay = nil }
+                navigation.page = id
+            },
             icon: { Image.wisp(id.symbol).font(.system(size: 13)).frame(width: 18) })
     }
 

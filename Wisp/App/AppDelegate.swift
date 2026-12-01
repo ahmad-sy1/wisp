@@ -533,6 +533,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             window.setContentSize(NSSize(width: 760, height: 620))
             window.center()
             settingsWindow = window
+            // A day chosen with *See history ›* is for that visit; next time History opens on today.
+            NotificationCenter.default.addObserver(
+                forName: NSWindow.willCloseNotification, object: window, queue: .main
+            ) { _ in
+                MainActor.assumeIsolated { SettingsNavigation.shared.focusDay = nil }
+            }
         }
         NSApp.activate()
         settingsWindow?.makeKeyAndOrderFront(nil)
