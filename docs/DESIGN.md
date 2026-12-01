@@ -12,6 +12,9 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [3](../design/boards/3-agenda-weather.png) | Agenda & weather |
 | [3.1](../design/boards/3.1-agenda-now.png) | Agenda: the event that is on now |
 | [4](../design/boards/4-focus-timer.png) | Focus timer |
+| [4.1](../design/boards/4.1-focus-week.png) | Focus: the Week page (focus history) |
+| [4.2](../design/boards/4.2-focus-timer-summary.png) | Focus: the tab-bar summary as a button; only that changes on the Timer page (its single card is not built) |
+| [4.3](../design/boards/4.3-closed-notch-focus-unchanged.png) | closed notch: unchanged by the focus history (reference) |
 | [5](../design/boards/5-clipboard.png) | Clipboard |
 | [6](../design/boards/6-notes.png) | Notes |
 | [7](../design/boards/7-system.png) | System |
@@ -43,6 +46,7 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [11.1](../design/boards/11.1-open-notch-home-layouts.png) | Home with 4, 3, 2 and 1 places |
 | [11.2](../design/boards/11.2-home-items-three-sizes.png) | Home items in three sizes (the large *In progress* with focus time and last commit comes later) |
 | [11.3](../design/boards/11.3-integration-tab-template.png) | template for an integration's tab: metrics (WHOOP), list, *No data yet*, *Connection lost* |
+| [11.4](../design/boards/11.4-home-focus-tile.png) | Home: the *Focus* tile with a goal, without, during a session, and wide (planned) |
 | [12](../design/boards/12-departure.png) | Departure |
 | [13](../design/boards/13-github.png) | GitHub |
 | [14](../design/boards/14-settings-departure.png) | Settings: Departure |
@@ -57,6 +61,8 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [17.2](../design/boards/17.2-vercel-not-connected.png) | Vercel: not connected yet, paste a token |
 | [17.3](../design/boards/17.3-vercel-closed-notch.png) | closed notch: building, failed, production live |
 | [17.4](../design/boards/17.4-vercel-peek-failed.png) | peek: a deploy failed |
+| [18](../design/boards/18-settings-focus-history.png) | Settings: Focus → History (planned) |
+| [18.1](../design/boards/18.1-settings-focus-setup.png) | Settings: Focus → Setup: goal, streak days, *Clear history…* (planned) |
 
 ## App icon
 
@@ -163,7 +169,7 @@ Two cards in the fixed 150 pt area (board 4):
 |---|---|
 | Left card (315 pt) | a 108 pt ring (7 pt, accent colour) that empties clockwise; the time left (26 pt bold) and the state (*gereed*, *focus*, *gepauzeerd*, *klaar*, 12 pt grey) inside. Next to it the task (15 pt semibold) with a pencil, *Start* / *Pauze* (accent) and *Reset*, and the source with a dot: green for *Automatisch · IntelliJ IDEA · wisp* and *Uit agenda*, grey for *Zelf gekozen* |
 | Right card | *Duur* (12 pt grey), a segmented control *25 / 50 / 90 min* across the card (board 0.2 replaces the separate pills of board 4), two checkboxes |
-| Tab bar | *Vandaag 3 sessies · 1u 45m* just left of Settings |
+| Tab bar | today's summary as an outlined button just left of Settings (board 4.2): *Today 1h 20m* (white) *of 2h* (grey) › with a goal, *Today 3 sessions · 1h 20m* › without; when room is short, *1h 20m of 2h*, then the time alone. It opens the Week page |
 | Closed notch | while a session runs or is paused: a small ring left of the camera, the time left (10.5 pt semibold) right of it. It replaces the music wings; paused shows both in grey |
 
 States the board doesn't show, built in the same style:
@@ -171,6 +177,14 @@ States the board doesn't show, built in the same style:
 - Before a session: a full ring, the chosen duration and *gereed*. The durations can't change while a session runs.
 - Done: an empty ring, *00:00* and *klaar*; the notch opens on the Focus tab and plays the *Glass* sound if sounds are on.
 - Editing the task: the title becomes a text field; Return saves, Escape cancels.
+
+The Week page (board 4.1). Opening the tab always shows the timer, also during a session; leaving the tab or closing the notch returns to it.
+
+| Part | Spec |
+|---|---|
+| Tab bar | the summary as plain grey text and a *‹ Timer* key (secondary) that goes back |
+| Left card (340 pt) | *This week* and the total (15 pt semibold); on the right *+1h 05m vs last week* (12 pt grey, never green or red: this week so far against last week up to the same weekday; just *+1h 05m* when the words don't fit, the sentence as a tooltip; hidden while there is no earlier week). Seven 26 pt bars Mon–Sun, radius 6, scaled to the highest day or the goal, whichever is higher; the chosen day (today at first) in the accent colour, the others `trackOff`; a day without focus is a 3 pt sliver, a coming day a 4 pt `textFaint` dot. Weekday letters below (12 pt; the chosen one white and semibold). With a goal, a dashed `textFaint` line at its height with *2h* (11 pt) at the end. A click on a bar chooses that day; its time is the tooltip |
+| Right card | the chosen day (*Today*, *Yesterday*, or the weekday) and its total; its tasks, most time first, each with the source's symbol (calendar, terminal for a project, app, pencil for typed), the time, and a 3 pt bar for its share against the day's biggest task (accent on `control`). Scrolls inside the card. *No focus this day* when empty. *See history ›* (12.5 pt grey) at the bottom opens Settings → Focus; until the History page exists (board 18) it doesn't choose the day there yet |
 
 Settings → Focus (board 10.6): each rule shows *Geleerd* or *Zelf ingesteld*. *+ Koppeling toevoegen* opens a form inside the card, which the board doesn't show: an app menu (the running apps and *Andere…*), an optional project, the task, *Annuleren* and *Toevoegen*. Not built yet: the board's *Standaard* rules and sites (*Safari · trello.com*).
 

@@ -1,17 +1,28 @@
 import SwiftUI
 
 /// Focus timer (board 4): the ring and the task on the left, duration and options on
-/// the right. Redraws once a second while a session runs and the tab is visible.
+/// the right. Redraws once a second while a session runs and the tab is visible. The
+/// tab bar's summary switches to the Week page (board 4.1) and back.
 struct FocusTab: View {
     @ObservedObject var focus: FocusStore
+    var openSettings: () -> Void = {}
 
     var body: some View {
-        HStack(spacing: 10) {
-            Card { TimerCard(focus: focus) }
-                .frame(width: 315)
-            Card { OptionsCard(focus: focus) }
+        Group {
+            if focus.showsWeek {
+                FocusWeekPage(focus: focus, openSettings: openSettings)
+            } else {
+                HStack(spacing: 10) {
+                    Card { TimerCard(focus: focus) }
+                        .frame(width: 315)
+                    Card { OptionsCard(focus: focus) }
+                }
+            }
         }
+        .transition(.opacity)
         .onAppear { focus.refreshTask() }
+        // Leaving the tab or closing the notch: the next visit starts on the timer.
+        .onDisappear { focus.showsWeek = false }
     }
 }
 
@@ -208,20 +219,66 @@ extension FocusStore.Phase {
     }
 }
 
-/// Right side of the tab bar on the Focus tab: "Today 3 sessions · 1h 45m".
+/// Right side of the tab bar on the Focus tab (boards 4.1, 4.2). On the timer, today's
+/// summary is a button to the Week page: "Today 1h 20m of 2h ›" with a goal, "Today 3
+/// sessions · 1h 20m ›" without. On the Week page the summary is plain and "‹ Timer" goes back.
 struct FocusToolbar: View {
     @ObservedObject var focus: FocusStore
 
     var body: some View {
         let today = focus.today()
-        let minutes = Int(today.seconds / 60)
-        let time =
-            minutes < 60
-            ? String(localized: "\(minutes)m")
-            : String(localized: "\(minutes / 60)h \(minutes % 60)m")
-        Text("Today \(today.sessions) sessions · \(time)")
-            .font(.system(size: 13))
-            .foregroundStyle(Theme.textSecondary)
-            .lineLimit(1)
+        if focus.showsWeek {
+            HStack(spacing: 12) {
+                summary(today, muted: true)
+                Button {
+                    show(week: false)
+                } label: {
+                    Text("‹ Timer")
+                }
+                .buttonStyle(SecondaryButtonStyle())
+                .fixedSize()
+            }
+        } else {
+            Button {
+                show(week: true)
+            } label: {
+                HStack(spacing: 6) {
+                    summary(today, muted: false)
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(Theme.textSecondary)
+                }
+            }
+            .buttonStyle(OutlinedButtonStyle())
+            .help("This week")
+        }
+    }
+
+    private func show(week: Bool) {
+        withAnimation(.easeInOut(duration: 0.18)) { focus.showsWeek = week }
+    }
+
+    /// Shorter when the tab bar is full: the time alone is the last that stays.
+    /// On the Week page it is all grey, as plain text; on the button today's time is white.
+    private func summary(_ today: FocusDayTotal, muted: Bool) -> some View {
+        let time = FocusTime.text(today.seconds)
+        let strong = muted ? Theme.textSecondary : Theme.textPrimary
+        return ViewThatFits(in: .horizontal) {
+            if let goal = focus.dailyGoal {
+                HStack(spacing: 4) {
+                    Text("Today \(time)").foregroundStyle(strong)
+                    Text("of \(FocusTime.goal(goal))").foregroundStyle(Theme.textSecondary)
+                }
+                HStack(spacing: 4) {
+                    Text(verbatim: time).foregroundStyle(strong)
+                    Text("of \(FocusTime.goal(goal))").foregroundStyle(Theme.textSecondary)
+                }
+            } else {
+                Text("Today \(today.sessions) sessions · \(time)").foregroundStyle(Theme.textSecondary)
+            }
+            Text(verbatim: time).foregroundStyle(focus.dailyGoal == nil ? Theme.textSecondary : strong)
+        }
+        .font(.system(size: 13))
+        .lineLimit(1)
     }
 }

@@ -121,6 +121,16 @@
         }
       }
     },
+    "%@%@ vs last week" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@%2$@ t.o.v. vorige week"
+          }
+        }
+      }
+    },
     "%lld comments" : {
       "localizations" : {
         "nl" : {
@@ -397,6 +407,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lldu"
+          }
+        }
+      }
+    },
+    "%lldh %@m" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lldu %2$@m"
           }
         }
       }
@@ -3331,6 +3351,16 @@
         }
       }
     },
+    "No focus this day" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen focus deze dag"
+          }
+        }
+      }
+    },
     "No integration for “%@”" : {
       "localizations" : {
         "nl" : {
@@ -4571,6 +4601,16 @@
         }
       }
     },
+    "Same as last week" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelijk aan vorige week"
+          }
+        }
+      }
+    },
     "Same as macOS (%@)" : {
       "localizations" : {
         "nl" : {
@@ -4637,6 +4677,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoek een plaats"
+          }
+        }
+      }
+    },
+    "See history ›" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijk geschiedenis ›"
           }
         }
       }
@@ -5351,6 +5401,16 @@
         }
       }
     },
+    "This week" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze week"
+          }
+        }
+      }
+    },
     "Tick animation" : {
       "localizations" : {
         "nl" : {
@@ -5367,6 +5427,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Timer"
+          }
+        }
+      }
+    },
+    "Today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vandaag"
+          }
+        }
+      }
+    },
+    "Today %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vandaag %@"
           }
         }
       }
@@ -5951,6 +6031,16 @@
         }
       }
     },
+    "Yesterday" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gisteren"
+          }
+        }
+      }
+    },
     "Your Compose projects at a glance, a peek when a container crashes, and restart, logs and a shell one click away. Works with OrbStack, Docker Desktop, Colima and Rancher Desktop on this Mac." : {
       "localizations" : {
         "nl" : {
@@ -6441,6 +6531,16 @@
         }
       }
     },
+    "of %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "van %@"
+          }
+        }
+      }
+    },
     "on time" : {
       "localizations" : {
         "nl" : {
@@ -6798,6 +6898,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "‘%@’ in de titel"
+          }
+        }
+      }
+    },
+    "‹ Timer" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‹ Timer"
           }
         }
       }
