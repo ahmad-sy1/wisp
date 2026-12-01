@@ -34,7 +34,7 @@ The notch is the one bit of screen you never use. wisp turns it into a quiet das
 - **Mail**: your Gmail inbox, with an *All / Unread* filter and an unread badge on the tab. New mail arrives by push (IMAP IDLE), not by polling. wisp never marks anything as read. New mail peeks out of the notch with *Open / Delete / Later*, and the closed notch shows the unread count.
 - **Music**: whatever your Mac is playing (Spotify, Music, YouTube in the browser), with artwork, progress and glass controls. Next to it, a **live spectrum** of what you hear: 24 bands from bass to treble, the bass/mid/treble mix and the loudness. While music plays, the closed notch grows a little wing on each side: artwork on the left, a mini spectrum on the right.
 - **Calendar & weather**: today's timeline from the macOS Calendar app (and so from Google Calendar too), with what's done struck through, what's on now in its own card with a bar that fills up, a red *now* line and a countdown to what's next; in the evening it already shows how tomorrow starts. Next to it the weather where you are and, on a work day, when to leave for your shift and whether it stays dry.
-- **Focus timer**: 25, 50 or 90 minutes with a ring that keeps counting in the closed notch. It guesses what you work on (the calendar event that's on, or the app and Claude Code project in front) and learns from your corrections; today's focus sits in the tab bar, and a click on it shows the week: a bar per day, with the tasks of the day you pick. The history stays on your Mac.
+- **Focus timer**: 25, 50 or 90 minutes with a ring that keeps counting in the closed notch. It guesses what you work on (the calendar event that's on, or the app and Claude Code project in front) and learns from your corrections; today's focus sits in the tab bar, and a click on it shows the week: a bar per day, with the tasks of the day you pick. Settings → Focus shows the history: your streak against a daily goal, a year of days, and your tasks per week, month or year. It stays on your Mac.
 - **Departure**: when to leave, from your calendar: for an event with a location, or home after your last one. By public transport with line numbers and tracks, by car with traffic and whether waiting helps, by bike with the rain. A countdown on the closed notch, and nothing when there is no trip.
 - **More than one thing at once**: the closed notch shows the most important alert, and a swipe with the mouse on it shows the others (a failed run behind a trip, a review, music, unread mail).
 - **GitHub**: your open pull requests with the state of their checks, requested reviews and your contribution graph. The closed notch stays empty until something matters: a run going, a failed job, a review request, a new comment.
@@ -88,6 +88,12 @@ The notch is the one bit of screen you never use. wisp turns it into a quiet das
 </tr>
 <tr>
 <td colspan="2" align="center"><sub>Focus: your week, with the tasks of the day you pick (sample data)</sub></td>
+</tr>
+<tr>
+<td colspan="2" align="center"><img src="docs/media/focus-history.png" width="560" alt="Settings: Focus history"></td>
+</tr>
+<tr>
+<td colspan="2" align="center"><sub>Focus history in Settings: streaks, a year of days, tasks and sessions (sample data)</sub></td>
 </tr>
 <tr>
 <td colspan="2"><img src="docs/media/clipboard.png" alt="The Clipboard tab"></td>
