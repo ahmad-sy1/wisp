@@ -169,7 +169,7 @@ Two cards in the fixed 150 pt area (board 4):
 |---|---|
 | Left card (315 pt) | a 108 pt ring (7 pt, accent colour) that empties clockwise; the time left (26 pt bold) and the state (*gereed*, *focus*, *gepauzeerd*, *klaar*, 12 pt grey) inside. Next to it the task (15 pt semibold) with a pencil, *Start* / *Pauze* (accent) and *Reset*, and the source with a dot: green for *Automatisch · IntelliJ IDEA · wisp* and *Uit agenda*, grey for *Zelf gekozen* |
 | Right card | *Duur* (12 pt grey), a segmented control *25 / 50 / 90 min* across the card (board 0.2 replaces the separate pills of board 4), two checkboxes |
-| Tab bar | *Vandaag 3 sessies · 1u 45m* just left of Settings |
+| Tab bar | today's summary as an outlined button just left of Settings (board 4.2): *Today 1h 20m* (white) *of 2h* (grey) › with a goal, *Today 3 sessions · 1h 20m* › without; when room is short, *1h 20m of 2h*, then the time alone. It opens the Week page |
 | Closed notch | while a session runs or is paused: a small ring left of the camera, the time left (10.5 pt semibold) right of it. It replaces the music wings; paused shows both in grey |
 
 States the board doesn't show, built in the same style:
@@ -177,6 +177,14 @@ States the board doesn't show, built in the same style:
 - Before a session: a full ring, the chosen duration and *gereed*. The durations can't change while a session runs.
 - Done: an empty ring, *00:00* and *klaar*; the notch opens on the Focus tab and plays the *Glass* sound if sounds are on.
 - Editing the task: the title becomes a text field; Return saves, Escape cancels.
+
+The Week page (board 4.1). Opening the tab always shows the timer, also during a session; leaving the tab or closing the notch returns to it.
+
+| Part | Spec |
+|---|---|
+| Tab bar | the summary as plain grey text and a *‹ Timer* key (secondary) that goes back |
+| Left card (340 pt) | *This week* and the total (15 pt semibold); on the right *+1h 05m vs last week* (12 pt grey, never green or red: this week so far against last week up to the same weekday; just *+1h 05m* when the words don't fit, the sentence as a tooltip; hidden while there is no earlier week). Seven 26 pt bars Mon–Sun, radius 6, scaled to the highest day or the goal, whichever is higher; the chosen day (today at first) in the accent colour, the others `trackOff`; a day without focus is a 3 pt sliver, a coming day a 4 pt `textFaint` dot. Weekday letters below (12 pt; the chosen one white and semibold). With a goal, a dashed `textFaint` line at its height with *2h* (11 pt) at the end. A click on a bar chooses that day; its time is the tooltip |
+| Right card | the chosen day (*Today*, *Yesterday*, or the weekday) and its total; its tasks, most time first, each with the source's symbol (calendar, terminal for a project, app, pencil for typed), the time, and a 3 pt bar for its share against the day's biggest task (accent on `control`). Scrolls inside the card. *No focus this day* when empty. *See history ›* (12.5 pt grey) at the bottom opens Settings → Focus; until the History page exists (board 18) it doesn't choose the day there yet |
 
 Settings → Focus (board 10.6): each rule shows *Geleerd* or *Zelf ingesteld*. *+ Koppeling toevoegen* opens a form inside the card, which the board doesn't show: an app menu (the running apps and *Andere…*), an optional project, the task, *Annuleren* and *Toevoegen*. Not built yet: the board's *Standaard* rules and sites (*Safari · trello.com*).
 

@@ -6,7 +6,7 @@ What is planned, roughly in order. Every item becomes its own branch and pull re
 
 | Item | Notes | Tracking |
 |---|---|---|
-| **Focus history** | Five steps: the history and its logic (this step), the Week page in the Focus tab (boards 4.1, 4.2), Settings → Focus with History · Setup, goal and streak days (boards 18, 18.1), changing or deleting a session, and the *Focus* Home tile (board 11.4). | |
+| **Focus history** | Five steps: the history and its logic (done), the Week page in the Focus tab (boards 4.1, 4.2; this step), Settings → Focus with History · Setup, goal and streak days (boards 18, 18.1), changing or deleting a session, and the *Focus* Home tile (board 11.4). | |
 | **Files tab** | The drop zone, restyled. | |
 | **Focus task rules: sites and defaults** | Adding app/project rules is done; browser sites as a source (needs Automation) and *Default* rules are left. Board 10.6. | [#27](https://github.com/ahmad-sy1/wisp/issues/27) |
 | **Integrations rework** | Boards 0.2, 10.1.1–10.1.3, 10.3.1–10.3.4, 10.9, 10.10 and 11.1–11.3, one pull request per step: the design system (colours, corners, buttons done; the rest arrives with the parts below), *Add integration*, one Manage window, the Integrations page and sidebar (done), the Notch page with *More*, Home with 1–4 places (done), the integration tab with WHOOP (this step); next WHOOP's Settings page and Home tile (boards 10.9, 11.2), then Notion, Resend, Cal.com, Stripe and n8n one by one. Docker and Vercel are done (boards 16–17.4). | |
