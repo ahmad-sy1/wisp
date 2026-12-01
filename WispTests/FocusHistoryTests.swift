@@ -288,8 +288,14 @@ final class FocusHistoryTests: XCTestCase {
 
         let loaded = FocusHistoryFile.load(from: url, calendar: calendar)
         XCTAssertEqual(loaded.sessions.map(\.id), [good.id])
-        let names = try FileManager.default.contentsOfDirectory(atPath: folder.path)
-        XCTAssertEqual(names.count, 1)
-        XCTAssertTrue(names[0].hasPrefix("focus-history-unreadable-"))
+        let names = try FileManager.default.contentsOfDirectory(atPath: folder.path).sorted()
+        XCTAssertEqual(names.count, 2)
+        XCTAssertTrue(names.contains("focus-history.json"))
+        XCTAssertTrue(names.contains { $0.hasPrefix("focus-history-unreadable-") })
+        // The readable session is back on disk without waiting for a save: a second launch
+        // still has it.
+        XCTAssertEqual(FocusHistoryFile.load(from: url, calendar: calendar).sessions.map(\.id), [good.id])
+        let permissions = try FileManager.default.attributesOfItem(atPath: url.path)[.posixPermissions] as? Int
+        XCTAssertEqual(permissions, 0o600)
     }
 }

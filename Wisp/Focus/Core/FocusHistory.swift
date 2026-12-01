@@ -294,12 +294,18 @@ enum FocusHistoryFile {
 
     /// Reads the history. When the file exists but can't be read in full, it is first moved
     /// aside (`focus-history-unreadable-20261201-221500.json`), so the next save can't
-    /// overwrite sessions that are only unreadable for now; what could be read is kept.
+    /// overwrite sessions that are only unreadable for now; what could be read is written
+    /// back at once.
     static func load(from url: URL, calendar: Calendar, now: Date = .now) -> FocusHistory {
         guard FileManager.default.fileExists(atPath: url.path) else { return FocusHistory(calendar: calendar) }
         let contents = (try? Data(contentsOf: url)).flatMap { try? decoder.decode(Lenient.self, from: $0) }
-        if contents == nil || contents?.skipped ?? 0 > 0 { setAside(url, now: now) }
-        return FocusHistory(sessions: contents?.sessions ?? [], calendar: calendar)
+        let history = FocusHistory(sessions: contents?.sessions ?? [], calendar: calendar)
+        if contents == nil || contents?.skipped ?? 0 > 0 {
+            setAside(url, now: now)
+            // What could be read goes straight back, so it doesn't depend on a next save.
+            if !history.sessions.isEmpty, let data = try? data(history) { try? write(data, to: url) }
+        }
+        return history
     }
 
     private static func setAside(_ url: URL, now: Date) {
