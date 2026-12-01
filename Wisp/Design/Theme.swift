@@ -47,7 +47,7 @@ enum Theme {
     /// Room under the dots, so they sit fully below the camera.
     static let pageDotBottom: CGFloat = 0.5
     /// Dots of the alerts that don't show.
-    static let pageDotInactiveOpacity = NotchPager.inactiveDot
+    static let pageDotInactiveOpacity = 0.32
 
     static let panelWidth: CGFloat = 600
     static let panelTopInset: CGFloat = 40

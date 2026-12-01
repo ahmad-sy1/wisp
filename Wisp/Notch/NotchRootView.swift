@@ -119,7 +119,7 @@ private struct PageDots: View {
                 Circle()
                     .fill(Theme.textPrimary)
                     .frame(width: Theme.pageDot, height: Theme.pageDot)
-                    .opacity(pager.dotOpacity(i, reduceMotion: reduceMotion))
+                    .opacity(pager.dotOpacity(i, inactive: Theme.pageDotInactiveOpacity, reduceMotion: reduceMotion))
                     .transition(.opacity)
             }
         }

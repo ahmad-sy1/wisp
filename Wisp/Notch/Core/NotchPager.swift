@@ -16,8 +16,6 @@ struct NotchPager: Equatable {
     static let returnDelay: Double = 4
     /// How far past the first or last alert the content may follow the fingers.
     static let maxStretch: CGFloat = 14
-    /// Dots of alerts that don't show (the one that shows is at 1).
-    static let inactiveDot = 0.32
 
     private(set) var pages: [Page] = []
     /// The alert chosen by browsing; nil shows the first one, whichever that is.
@@ -114,13 +112,14 @@ struct NotchPager: Equatable {
     /// while it must stay still. (Nor during the mail peek: that isn't the closed notch.)
     func showsDots(hovering: Bool) -> Bool { hovering && canBrowse }
 
-    /// Opacity of the dot of page `i`: full for the alert that shows, `inactiveDot` for the
-    /// others, in between while the fingers move (both about 0.66 halfway). The stretch at the
-    /// ends changes nothing; under Reduce Motion they switch when the alert does.
-    func dotOpacity(_ i: Int, reduceMotion: Bool = false) -> Double {
+    /// Opacity of the dot of page `i`: full for the alert that shows, `inactive` for the others
+    /// (`Theme.pageDotInactiveOpacity`), in between while the fingers move (halfway, both are
+    /// halfway between the two). The stretch at the ends changes nothing; under Reduce Motion
+    /// they switch when the alert does.
+    func dotOpacity(_ i: Int, inactive: Double, reduceMotion: Bool = false) -> Double {
         let at = reduceMotion ? Double(index) : settledPosition
         let closeness = max(0, 1 - abs(at - Double(i)))
-        return Self.inactiveDot + (1 - Self.inactiveDot) * closeness
+        return inactive + (1 - inactive) * closeness
     }
 
     // MARK: - Changes
