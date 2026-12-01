@@ -265,12 +265,54 @@ enum FocusHistoryFile {
             .appendingPathComponent("Library/Application Support/wisp/focus-history.json")
     }
 
-    /// An empty history when there is no file or it can't be read.
-    static func load(from url: URL, calendar: Calendar) -> FocusHistory {
-        guard let data = try? Data(contentsOf: url),
-            let contents = try? decoder.decode(Contents.self, from: data)
-        else { return FocusHistory(calendar: calendar) }
-        return FocusHistory(sessions: contents.sessions, calendar: calendar)
+    /// What reading gives when the file isn't there or isn't what it should be: sessions
+    /// are read one by one, and any that can't be (a newer version wrote it, the file got
+    /// damaged) are skipped.
+    private struct Lenient: Decodable {
+        let sessions: [FocusSession]
+        let skipped: Int
+
+        private struct Skip: Decodable {}
+        private enum CodingKeys: String, CodingKey { case sessions }
+
+        init(from decoder: any Decoder) throws {
+            var list = try decoder.container(keyedBy: CodingKeys.self).nestedUnkeyedContainer(forKey: .sessions)
+            var sessions: [FocusSession] = []
+            var skipped = 0
+            while !list.isAtEnd {
+                if let session = try? list.decode(FocusSession.self) {
+                    sessions.append(session)
+                } else {
+                    _ = try list.decode(Skip.self)
+                    skipped += 1
+                }
+            }
+            self.sessions = sessions
+            self.skipped = skipped
+        }
+    }
+
+    /// Reads the history. When the file exists but can't be read in full, it is first moved
+    /// aside (`focus-history-unreadable-20261201-221500.json`), so the next save can't
+    /// overwrite sessions that are only unreadable for now; what could be read is kept.
+    static func load(from url: URL, calendar: Calendar, now: Date = .now) -> FocusHistory {
+        guard FileManager.default.fileExists(atPath: url.path) else { return FocusHistory(calendar: calendar) }
+        let contents = (try? Data(contentsOf: url)).flatMap { try? decoder.decode(Lenient.self, from: $0) }
+        if contents == nil || contents?.skipped ?? 0 > 0 { setAside(url, now: now) }
+        return FocusHistory(sessions: contents?.sessions ?? [], calendar: calendar)
+    }
+
+    private static func setAside(_ url: URL, now: Date) {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyyMMdd-HHmmss"
+        let stamp = formatter.string(from: now)
+        let name = url.deletingPathExtension().lastPathComponent
+        var target = url.deletingLastPathComponent().appendingPathComponent("\(name)-unreadable-\(stamp).json")
+        if FileManager.default.fileExists(atPath: target.path) {
+            target = target.deletingPathExtension().appendingPathExtension("\(UUID().uuidString).json")
+        }
+        try? FileManager.default.moveItem(at: url, to: target)
     }
 
     static func data(_ history: FocusHistory) throws -> Data {

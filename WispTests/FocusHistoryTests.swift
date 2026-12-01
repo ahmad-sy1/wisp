@@ -251,10 +251,45 @@ final class FocusHistoryTests: XCTestCase {
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: folder.path), ["focus-history.json"])
     }
 
-    func testAnUnreadableFileGivesAnEmptyHistory() throws {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).json")
-        defer { try? FileManager.default.removeItem(at: url) }
+    func testAnUnreadableFileIsSetAsideNotOverwritten() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent("focus-history.json")
         try Data("not json".utf8).write(to: url)
-        XCTAssertEqual(FocusHistoryFile.load(from: url, calendar: calendar).sessions, [])
+        let now = date(today, 22, 15)
+
+        let loaded = FocusHistoryFile.load(from: url, calendar: calendar, now: now)
+        XCTAssertEqual(loaded.sessions, [])
+        XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))
+        // The stamp is in the Mac's own time zone.
+        let names = try FileManager.default.contentsOfDirectory(atPath: folder.path)
+        XCTAssertEqual(names.count, 1)
+        XCTAssertTrue(names[0].hasPrefix("focus-history-unreadable-202612"))
+        let aside = folder.appendingPathComponent(names[0])
+        XCTAssertEqual(try Data(contentsOf: aside), Data("not json".utf8))
+    }
+
+    func testSessionsThatCannotBeReadAreSkippedAndTheFileKept() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("focus-history.json")
+        let good = session(today, minutes: 25)
+        try FocusHistoryFile.write(try FocusHistoryFile.data(history([good])), to: url)
+        // A later version added a source this one doesn't know.
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        var sessions = try XCTUnwrap(json["sessions"] as? [[String: Any]])
+        var future = sessions[0]
+        future["id"] = UUID().uuidString
+        future["source"] = "browser"
+        sessions.append(future)
+        json["sessions"] = sessions
+        try JSONSerialization.data(withJSONObject: json).write(to: url)
+
+        let loaded = FocusHistoryFile.load(from: url, calendar: calendar)
+        XCTAssertEqual(loaded.sessions.map(\.id), [good.id])
+        let names = try FileManager.default.contentsOfDirectory(atPath: folder.path)
+        XCTAssertEqual(names.count, 1)
+        XCTAssertTrue(names[0].hasPrefix("focus-history-unreadable-"))
     }
 }
