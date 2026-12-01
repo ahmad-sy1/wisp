@@ -219,6 +219,34 @@ final class FocusHistoryTests: XCTestCase {
         XCTAssertEqual(weeks.first?.first, FocusDay(year: 2025, month: 12, day: 8))
     }
 
+    func testMonthLabelsSitWhereAMonthStarts() {
+        let history = history([])
+        let weeks = history.heatmapWeeks(today)
+        let starts = history.monthStarts(weeks)
+        // The first column starts on Monday 8 December 2025: mid-month, so no label there.
+        XCTAssertEqual(starts.first?.month, 1)
+        XCTAssertEqual(starts.count, 11)
+        XCTAssertEqual(starts.map(\.month), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+        let firstOfJanuary = weeks[starts[0].column][0]
+        XCTAssertEqual(firstOfJanuary, FocusDay(year: 2026, month: 1, day: 5))
+    }
+
+    func testAnOlderSessionWithoutAnEndStillReadsOne() throws {
+        let json = Data(
+            #"{"version":1,"sessions":[{"id":"6F1C2D3E-0000-4000-8000-000000000001","start":"2026-12-01T08:10:00Z","plannedSeconds":1500,"focusedSeconds":1380,"task":"wisp","source":"app","finished":false,"doNotDisturb":false}]}"#
+                .utf8)
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("focus-history.json")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try json.write(to: url)
+        let session = try XCTUnwrap(FocusHistoryFile.load(from: url, calendar: calendar).sessions.first)
+        XCTAssertNil(session.end)
+        XCTAssertEqual(session.shownEnd, session.start.addingTimeInterval(1380))
+        // Nothing was set aside: the file was fine.
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: folder.path), ["focus-history.json"])
+    }
+
     // MARK: - Goal suggestion
 
     func testGoalIsSuggestedAfterSevenActiveDays() {

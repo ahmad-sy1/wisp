@@ -58,3 +58,21 @@ final class FocusTimeTests: XCTestCase {
             "zondag")
     }
 }
+
+extension FocusTimeTests {
+    func testStreakDaysRead() {
+        let english = Locale(identifier: "en_US")
+        XCTAssertEqual(FocusTime.weekdays(FocusStreakRule.defaultWeekdays, calendar: calendar, locale: english), "Mon–Fri")
+        XCTAssertEqual(FocusTime.weekdays(Set(1...7), calendar: calendar, locale: english), "Every day")
+        XCTAssertEqual(FocusTime.weekdays([], calendar: calendar, locale: english), "No days")
+        XCTAssertEqual(FocusTime.weekdays([1, 2, 4, 6], calendar: calendar, locale: english), "Mon, Wed, Fri, Sun")
+        XCTAssertEqual(
+            FocusTime.weekdays(FocusStreakRule.defaultWeekdays, calendar: calendar, locale: Locale(identifier: "nl_NL")),
+            "ma–vr")
+    }
+
+    func testShortDate() {
+        let day = FocusDay(year: 2026, month: 12, day: 1)
+        XCTAssertEqual(FocusTime.shortDate(day, calendar: calendar, locale: Locale(identifier: "en_GB")), "Tue 1 Dec")
+    }
+}
