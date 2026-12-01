@@ -951,6 +951,26 @@
         }
       }
     },
+    "Also saves it as a task rule in Setup" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaart het ook als taakregel onder Instellen"
+          }
+        }
+      }
+    },
+    "Always for %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altijd voor %@"
+          }
+        }
+      }
+    },
     "Always on" : {
       "localizations" : {
         "nl" : {
@@ -1427,6 +1447,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas een taak aan die de timer raadde en wisp onthoudt hem voor die app of dat project."
+          }
+        }
+      }
+    },
+    "Change task" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taak wijzigen"
+          }
+        }
+      }
+    },
+    "Change task…" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taak wijzigen…"
           }
         }
       }
@@ -2217,6 +2257,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwijderen"
+          }
+        }
+      }
+    },
+    "Delete this session?" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze sessie verwijderen?"
           }
         }
       }
@@ -3131,6 +3181,16 @@
         }
       }
     },
+    "Its time comes off the day's total. This can't be undone." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De tijd gaat van het dagtotaal af. Dit kan niet ongedaan worden gemaakt."
+          }
+        }
+      }
+    },
     "Keep a clipboard history" : {
       "localizations" : {
         "nl" : {
@@ -3467,6 +3527,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Maand"
+          }
+        }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meer"
           }
         }
       }
@@ -7118,6 +7188,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "de bron"
+          }
+        }
+      }
+    },
+    "this app" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deze app"
           }
         }
       }

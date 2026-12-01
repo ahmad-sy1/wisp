@@ -25,7 +25,7 @@ struct FocusHistorySection: View {
             HStack(alignment: .top, spacing: 12) {
                 TasksCard(history: history, today: today, period: $period, accent: accent)
                     .historyCard()
-                DaySessionsCard(history: history, day: day)
+                DaySessionsCard(focus: focus, history: history, day: day)
                     .historyCard()
             }
         }
@@ -276,6 +276,7 @@ private struct TasksCard: View {
 // MARK: - The chosen day
 
 private struct DaySessionsCard: View {
+    let focus: FocusStore
     let history: FocusHistory
     let day: FocusDay
 
@@ -302,7 +303,7 @@ private struct DaySessionsCard: View {
             }
             ForEach(sessions) { session in
                 Rectangle().fill(Theme.cardBorder).frame(height: 1)
-                SessionRow(session: session)
+                SessionRow(session: session, focus: focus)
             }
         }
         .padding(14)
@@ -310,22 +311,28 @@ private struct DaySessionsCard: View {
     }
 }
 
-/// "09:10–09:35  wisp  25m"; stopped early reads "18 of 25m", muted.
+/// "wisp 25m ···" with "09:10–09:35" below the task; stopped early reads "18 of 25m", muted. ··· changes the
+/// task or deletes the session.
 private struct SessionRow: View {
     let session: FocusSession
+    let focus: FocusStore
+    @State private var editing = false
+    @State private var confirmingDelete = false
 
     var body: some View {
         let focused = FocusTime.text(session.focusedSeconds)
         HStack(spacing: 10) {
-            Text(verbatim: "\(session.start.clockTime)–\(session.shownEnd.clockTime)")
-                .font(.system(size: 12.5))
-                .monospacedDigit()
-                .foregroundStyle(Theme.textSecondary)
-                .fixedSize()
-            Text(verbatim: session.task)
-                .font(.system(size: 13))
-                .lineLimit(1)
-                .help(session.task)
+            // The task gets the width; the times sit below it.
+            VStack(alignment: .leading, spacing: 1) {
+                Text(verbatim: session.task)
+                    .font(.system(size: 13))
+                    .lineLimit(1)
+                    .help(session.task)
+                Text(verbatim: "\(session.start.clockTime)–\(session.shownEnd.clockTime)")
+                    .font(.system(size: 11.5))
+                    .monospacedDigit()
+                    .foregroundStyle(Theme.textSecondary)
+            }
             Spacer(minLength: 6)
             Group {
                 if session.finished {
@@ -338,8 +345,91 @@ private struct SessionRow: View {
             .font(.system(size: 13))
             .monospacedDigit()
             .fixedSize()
+            Menu {
+                Button("Change task…") { editing = true }
+                Button("Delete", role: .destructive) { confirmingDelete = true }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(Theme.textSecondary)
+                    .frame(width: 22, height: 22)
+                    .contentShape(Rectangle())
+            }
+            .menuStyle(.borderlessButton)
+            .menuIndicator(.hidden)
+            // A borderless menu takes the accent colour otherwise.
+            .tint(Theme.textSecondary)
+            .fixedSize()
+            .help("More")
+            .popover(isPresented: $editing, arrowEdge: .bottom) {
+                ChangeTaskForm(session: session) { task, always in
+                    focus.changeTask(of: session.id, to: task, always: always)
+                    editing = false
+                } cancel: {
+                    editing = false
+                }
+            }
         }
-        .frame(minHeight: 34)
+        .frame(minHeight: 40)
+        .confirmationDialog(String(localized: "Delete this session?"), isPresented: $confirmingDelete) {
+            Button("Delete", role: .destructive) { focus.deleteSession(session.id) }
+        } message: {
+            Text("Its time comes off the day's total. This can't be undone.")
+        }
+    }
+}
+
+/// The task field, and for a session that came from an app, whether the new task becomes
+/// the rule for that app (and project) too.
+private struct ChangeTaskForm: View {
+    let session: FocusSession
+    let save: (_ task: String, _ always: Bool) -> Void
+    let cancel: () -> Void
+    @State private var task = ""
+    @State private var always = false
+    @FocusState private var fieldFocused: Bool
+
+    private var canSave: Bool {
+        let trimmed = task.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !trimmed.isEmpty && (trimmed != session.task || always)
+    }
+
+    /// "Xcode · wisp", "Pages".
+    private var target: String? {
+        guard session.ruleKey != nil else { return nil }
+        let app = session.app ?? String(localized: "this app")
+        return session.project.map { "\(app) · \($0)" } ?? app
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Change task").font(.system(size: 13, weight: .semibold))
+            TextField("Task", text: $task)
+                .textFieldStyle(.roundedBorder)
+                .focused($fieldFocused)
+                .onSubmit { if canSave { save(task, always) } }
+            if let target {
+                Toggle(String(localized: "Always for \(target)"), isOn: $always)
+                    .toggleStyle(.checkbox)
+                    .font(.system(size: 12.5))
+                    .help("Also saves it as a task rule in Setup")
+            }
+            HStack(spacing: 8) {
+                Spacer()
+                Button("Cancel", action: cancel)
+                    .buttonStyle(.settings)
+                    .keyboardShortcut(.cancelAction)
+                Button("Save") { save(task, always) }
+                    .buttonStyle(AccentButtonStyle())
+                    .disabled(!canSave)
+            }
+        }
+        .padding(14)
+        .frame(width: 280)
+        .onAppear {
+            task = session.task
+            fieldFocused = true
+        }
     }
 }
 

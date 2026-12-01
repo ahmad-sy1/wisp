@@ -284,6 +284,27 @@ final class FocusStore: ObservableObject {
         writer.async { FocusHistoryFile.remove(at: file) }
     }
 
+    /// *Change task* on a session in Settings → Focus → History. With `always`, the task
+    /// also becomes your own rule for the app and project the session came from, the same
+    /// rule *+ Add rule* makes.
+    func changeTask(of id: FocusSession.ID, to name: String, always: Bool) {
+        let task = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !task.isEmpty, let session = history.sessions.first(where: { $0.id == id }) else { return }
+        history.setTask(task, source: session.source, for: id)
+        save()
+        if always, let key = session.ruleKey {
+            learned[key] = nil
+            defaults.set(learned, forKey: Key.learned)
+            setOwnRule(key, task)
+        }
+    }
+
+    /// *Delete* on a session: it goes, and so does its time from the day's total.
+    func deleteSession(_ id: FocusSession.ID) {
+        history.delete(id)
+        save()
+    }
+
     /// "You average 1h 15m. Set a goal?": after seven active days, while no goal is set and
     /// the question hasn't been answered.
     func goalSuggestion(_ now: Date = .now) -> TimeInterval? {
