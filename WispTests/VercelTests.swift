@@ -120,6 +120,18 @@ final class VercelWatchTests: XCTestCase {
         XCTAssertEqual(watch.update(with: [deployment("d1", .ready)], now: now.addingTimeInterval(120)), [])
     }
 
+    func testAnOldFailureFromATeamThatAnsweredLateIsNoNews() {
+        var watch = VercelWatch()
+        _ = watch.update(with: [deployment("a", project: "mine", .ready, minutes: -10)], now: now)
+        let old = deployment("t1", project: "team-site", .error, minutes: -3 * 24 * 60)
+        XCTAssertEqual(
+            watch.update(with: [deployment("a", project: "mine", .ready, minutes: -10), old], now: now.addingTimeInterval(60)), [])
+        XCTAssertEqual(watch.compacts(now: now.addingTimeInterval(60)), [], "not on the closed notch either")
+        // A new one from that team still counts.
+        let fresh = deployment("t2", project: "team-site", .error, minutes: 1)
+        XCTAssertEqual(watch.update(with: [old, fresh], now: now.addingTimeInterval(120)), [.failed(fresh)])
+    }
+
     func testSeenFailuresSurviveARestart() {
         var watch = VercelWatch(seenFailures: ["d1"])
         _ = watch.update(with: [deployment("x", project: "other", .ready)], now: now)

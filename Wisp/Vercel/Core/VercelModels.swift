@@ -203,6 +203,9 @@ struct VercelWatch: Equatable, Sendable {
     private(set) var liveUntil: [String: Date] = [:]
     private(set) var latest: [VercelDeployment] = []
     private var hasRun = false
+    /// When the first answer came. A deploy first seen later but made before this (a team that
+    /// didn't answer the first time) is old news too.
+    private var since: Date?
 
     static let liveFor: TimeInterval = 10
     /// How many deployments are remembered before the ones no longer listed are forgotten.
@@ -221,6 +224,10 @@ struct VercelWatch: Equatable, Sendable {
             let before = states[deployment.id]
             states[deployment.id] = deployment.state
             guard hasRun, before != deployment.state else { continue }
+            if before == nil, let since, deployment.created < since {
+                if deployment.state == .error { seenFailures.insert(deployment.id) }
+                continue
+            }
             switch deployment.state {
             case .error where !seenFailures.contains(deployment.id) && isLatest(deployment):
                 changes.append(.failed(deployment))
@@ -234,6 +241,7 @@ struct VercelWatch: Equatable, Sendable {
         if !hasRun {
             seenFailures.formUnion(deployments.filter { $0.state == .error }.map(\.id))
             hasRun = true
+            since = now
         }
         // A deploy can drop out of one answer (a team that didn't answer) and come back: keep
         // what is known about it, and only trim once the memory gets long.
