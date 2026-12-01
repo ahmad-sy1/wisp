@@ -122,6 +122,18 @@ final class FocusStore: ObservableObject {
         streakWeekdays = days.map(Set.init) ?? FocusStreakRule.defaultWeekdays
         history = FocusHistoryFile.load(from: historyFile, calendar: .current)
         for key in Key.retired { defaults.removeObject(forKey: key) }
+        // Days are counted in the time zone the Mac is in: on a trip, regroup the sessions
+        // when it changes (an event, so nothing runs in between).
+        NotificationCenter.default.addObserver(
+            forName: .NSSystemTimeZoneDidChange, object: nil, queue: .main
+        ) { _ in
+            MainActor.assumeIsolated { FocusStore.shared.timeZoneChanged() }
+        }
+    }
+
+    private func timeZoneChanged() {
+        NSTimeZone.resetSystemTimeZone()
+        history = FocusHistory(sessions: history.sessions, calendar: .current)
     }
 
     // MARK: - Timer
