@@ -182,6 +182,8 @@ struct ResendHomeItem: View {
             label: label, value: store.emails == nil ? "–" : "\(summary.sent)",
             detail: bounced ? String(localized: "\(summary.bounced) bounced") : String(localized: "\(summary.delivered) delivered"),
             detailColor: bounced ? Theme.warning : Theme.textSecondary, place: place,
-            lines: summary.recent.map { "\($0.subject) · \(ResendWords.outcome($0.outcome))" })
+            lines: summary.recent.prefix(3).map {
+                "\($0.subject.isEmpty ? String(localized: "(no subject)") : $0.subject) · \(ResendWords.outcome($0.outcome))"
+            })
     }
 }
