@@ -13,6 +13,7 @@ Golden rule: **check the official documentation when you build or change an inte
 | WHOOP | ✓ live | your own WHOOP developer app, then sign in with WHOOP |
 | Docker | ✓ live | nothing: the engine's Unix socket on this Mac |
 | Vercel | ✓ live | a personal token |
+| Resend | ✓ live | an API key with Full access (read-only use) |
 | Agenda | ✓ live | macOS Calendar access (EventKit) |
 | Weather | ✓ live | nothing (Open-Meteo, no key) |
 | System info | ✓ live | nothing; Location access only to show the Wi-Fi name |
@@ -132,6 +133,25 @@ Docs: <https://developer.whoop.com/docs/developing/oauth>, <https://developer.wh
 - **How often**: every 60 s, every 5 s while something is queued or building; nothing while the Mac sleeps or the screen is off, and once 3 s after waking. Opening the tab asks at once.
 - **What's new**: the first answer only sets the scene. After that, a newest deploy that turns `ERROR` peeks once (the failures you've seen are saved in `vercelSeenFailures`, IDs only), and a production deploy that turns `READY` shows *live* for ten seconds.
 - **Writing**, only after a click: *Redeploy* is `POST /v13/deployments?forceNew=1` with `name`, `deploymentId` and, for production, `target: production`.
+
+## Keyed services (Stripe, and the ones that follow)
+
+Services wisp reads with one key share `Wisp/Integrations/Core/KeyedService.swift` and `KeyedPoller`:
+
+- **Requests** go through `KeyedRequester`, which only sends GET (and a read-only search where a service needs POST for it). 2xx is an answer, 401 and 403 mean the key was refused, anything else is *try again later*.
+- **The key** is entered under *Settings → <service>* and checked with *Test*; it is stored in the Keychain only when the service accepts it. A 401 or 403 later stops the checks and shows since when.
+- **How often** (`KeyedPollPlan`): every 60 s while the tab or the Home tile shows, every 5 minutes with the notch closed only while one of its closed-notch statuses is switched on, never while the Mac sleeps or the screen is off or locked (each ends on its own: a screen that wakes on the lock screen waits for unlocking), and once 3 s after waking. Opening the tab again within 20 s doesn't ask again. With the statuses off and the notch closed it costs 0 % CPU.
+- **What's new**: the first answer after connecting only sets the mark, so nothing old shows up as news; opening the tab counts as having looked.
+- **Live testing**: a debug build reads `WISP_<SERVICE>_KEY` from its environment (for example `WISP_STRIPE_KEY`) and keeps it in memory only, never in the Keychain. `-<service>Demo YES` shows made-up data without a key.
+
+## Resend
+
+Docs: <https://resend.com/docs/api-reference/emails/list-emails>
+
+- **Key**: an API key from <https://resend.com/api-keys> with Full access, because a key with sending access only can't list emails (Resend answers 401). wisp still only reads: `GET /emails?limit=1` checks it.
+- **Reading**: `GET /emails?limit=100`, following `has_more` with `after=<last id>` while the page still reaches into the last 24 hours, three pages at most. `created_at` comes as `2026-12-02 00:08:13.577000+00`. `last_event` is the outcome: `delivered`, `opened` and `clicked` are *Delivered*; `bounced` is *Bounced*; `failed`, `suppressed` and `canceled` count as bounced too; `complained` is *Spam*; the rest is *Sending*.
+- **Closed notch**: orange *Bounce* with how many bounced since you last looked (urgent, on by default). What you've seen is `resendSeenBounces`, email IDs only. Looking is the tab or the Home tile on screen, *Settings → Resend*, or (with the tab off) a click on the status.
+- **Testing**: send test mail only to `delivered@resend.dev` and `bounced@resend.dev`.
 
 ## Planned: Notion
 
