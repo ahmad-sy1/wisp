@@ -235,6 +235,11 @@ struct StripeHomeItem: View {
         if !store.hasKey {
             return HomeServiceTile(label: label, value: "–", detail: String(localized: "Not connected"), place: place)
         }
+        // The tab has the details; the tile only says something is wrong.
+        if case .rejected = store.status {
+            return HomeServiceTile(
+                label: label, value: "–", detail: String(localized: "Key refused"), detailColor: Theme.redText, place: place)
+        }
         let detail: String
         let color: Color
         if summary.failed > 0 {
