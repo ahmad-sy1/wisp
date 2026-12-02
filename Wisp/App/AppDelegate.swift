@@ -38,6 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         startWhoop()
         startDocker(notch: notch)
         startVercel(notch: notch)
+        CalcomStore.shared.attach(to: notch)
         ClipboardStore.shared.start()
         startHotKey(notch: notch)
         #if DEBUG
@@ -245,9 +246,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         notch.ticksOnJump = { slot in
             switch slot {
             case .ciFailed, .review, .comments, .ciRunning: github.tickAnimation
-            case .focus, .departure, .music, .mail, .dockerCrashed, .dockerUnhealthy, .dockerStarting, .deployFailed,
-                .deployLive, .deployBuilding:
-                true
+            default: true
             }
         }
         github.onEvent = { event in

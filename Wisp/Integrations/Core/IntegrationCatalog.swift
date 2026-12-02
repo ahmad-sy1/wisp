@@ -1,7 +1,7 @@
 import Foundation
 
 enum IntegrationID: String, Sendable {
-    case gmail, github, ns, whoop, docker, vercel
+    case gmail, github, ns, whoop, docker, vercel, calcom
 }
 
 /// What a service said about credentials that were not stored yet.
@@ -116,6 +116,17 @@ enum IntegrationCatalog {
             notchPreview: String(localized: "website failed · Production"),
             connectWith: String(localized: "Personal token"), setupMinutes: 1,
             keywords: ["deploy", "deployment", "hosting", "next.js", "nextjs", "preview", "build"]),
+        IntegrationInfo(
+            id: .calcom, name: "Cal.com", letters: "Cal", tint: 0xFFFFFF, category: .productivity,
+            summary: String(localized: "Your next bookings, with Join"),
+            details: String(
+                localized:
+                    "Your next bookings and who they're with, a Join key when there's a video link, and a countdown on the closed notch ten minutes before one starts. Read-only."
+            ),
+            vendor: "Cal.com",
+            notchPreview: String(localized: "10 min · Join"),
+            connectWith: String(localized: "API key"), setupMinutes: 1,
+            keywords: ["calendar", "agenda", "booking", "boeking", "meeting", "afspraak", "scheduling", "calendly"], hasOptions: true),
     ]
 
     /// The chips to offer: everything, what's added, and each category that has a service.
