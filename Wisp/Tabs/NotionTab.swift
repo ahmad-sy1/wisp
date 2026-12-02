@@ -141,6 +141,11 @@ struct NotionHomeItem: View {
         guard store.hasKey else {
             return HomeServiceTile(label: label, value: "–", detail: String(localized: "Not connected"), place: place)
         }
+        // The tab has the details; the tile only says something is wrong.
+        if case .rejected = store.status {
+            return HomeServiceTile(
+                label: label, value: "–", detail: String(localized: "Key refused"), detailColor: Theme.redText, place: place)
+        }
         return HomeServiceTile(
             label: label, value: store.pages == nil ? "–" : "\(pages.count)",
             detail: pages.count == 1 ? String(localized: "page") : String(localized: "pages"), place: place,

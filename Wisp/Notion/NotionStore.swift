@@ -23,6 +23,8 @@ final class NotionStore: ObservableObject {
     private let transport = URLSessionTransport()
     private var client: NotionClient?
     private lazy var poller = KeyedPoller { [weak self] in await self?.sync() }
+    /// User IDs whose name was asked for, found or not.
+    private var asked: Set<String> = []
     private var subscriptions: Set<AnyCancellable> = []
 
     private enum Key {
@@ -74,6 +76,7 @@ final class NotionStore: ObservableObject {
         if first {
             pages = nil
             names = [:]
+            asked = []
             placeTabOnce()
         }
         // *Test* just proved the secret works.
@@ -90,6 +93,7 @@ final class NotionStore: ObservableObject {
         workspace = nil
         pages = nil
         names = [:]
+        asked = []
         lastSync = nil
         poller.setHasKey(false)
     }
@@ -109,7 +113,9 @@ final class NotionStore: ObservableObject {
             lastSync = Date()
             pages = list
             // Who edited: only for today's pages, each person once.
-            for id in Set(NotionToday.edited(list, now: Date()).compactMap(\.editedBy)) where names[id] == nil {
+            // A name Notion won't give (no user-information capability) is asked once, not every minute.
+            for id in Set(NotionToday.edited(list, now: Date()).compactMap(\.editedBy)) where !asked.contains(id) {
+                asked.insert(id)
                 if let name = await client.userName(id) { names[id] = name }
             }
         } catch KeyedServiceError.rejected {
