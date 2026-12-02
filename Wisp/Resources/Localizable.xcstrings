@@ -51,6 +51,16 @@
         }
       }
     },
+    "%@ stopped accepting the key" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ accepteert de sleutel niet meer"
+          }
+        }
+      }
+    },
     "%@ uses %lld%%" : {
       "localizations" : {
         "nl" : {
@@ -171,6 +181,16 @@
         }
       }
     },
+    "%lld bounced" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld gebounced"
+          }
+        }
+      }
+    },
     "%lld comments" : {
       "localizations" : {
         "nl" : {
@@ -237,6 +257,16 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld delivered" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld afgeleverd"
           }
         }
       }
@@ -1191,6 +1221,46 @@
         }
       }
     },
+    "Bounce" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bounce"
+          }
+        }
+      }
+    },
+    "Bounce · 1" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bounce · 1"
+          }
+        }
+      }
+    },
+    "Bounced" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebounced"
+          }
+        }
+      }
+    },
+    "Bounces in closed notch" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bounces in dichte notch"
+          }
+        }
+      }
+    },
     "Browser (YouTube etc.)" : {
       "localizations" : {
         "nl" : {
@@ -1481,6 +1551,16 @@
         }
       }
     },
+    "Checks every 5 minutes while the Mac is awake. Turn off to keep 0 % CPU when closed." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kijkt elke 5 minuten zolang de Mac wakker is. Zet uit voor 0 % CPU als de notch dicht is."
+          }
+        }
+      }
+    },
     "Checks failed" : {
       "localizations" : {
         "nl" : {
@@ -1717,6 +1797,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verbinden"
+          }
+        }
+      }
+    },
+    "Connect %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ koppelen"
           }
         }
       }
@@ -2021,6 +2111,16 @@
         }
       }
     },
+    "Couldn't reach Resend. Check your connection and try again." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kon Resend niet bereiken. Controleer je verbinding en probeer het opnieuw."
+          }
+        }
+      }
+    },
     "Couldn't reach Vercel." : {
       "localizations" : {
         "nl" : {
@@ -2121,6 +2221,16 @@
         }
       }
     },
+    "Create in Resend → API Keys with Full access: a key with sending access only can't read emails. Stored in the Keychain on this Mac only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak aan in Resend → API Keys met Full access: een sleutel die alleen mag versturen kan geen mails lezen. Alleen bewaard in de sleutelhanger van deze Mac."
+          }
+        }
+      }
+    },
     "Created" : {
       "localizations" : {
         "nl" : {
@@ -2217,6 +2327,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwijderen"
+          }
+        }
+      }
+    },
+    "Delivered" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afgeleverd"
           }
         }
       }
@@ -3141,6 +3261,26 @@
         }
       }
     },
+    "Key refused" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleutel geweigerd"
+          }
+        }
+      }
+    },
+    "Key refused · paste a new one" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleutel geweigerd · plak een nieuwe"
+          }
+        }
+      }
+    },
     "Keys stay in your Mac's Keychain. Nothing is sent anywhere except to %@ itself." : {
       "localizations" : {
         "nl" : {
@@ -3167,6 +3307,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taal & uiterlijk"
+          }
+        }
+      }
+    },
+    "Last 24 hours" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afgelopen 24 uur"
           }
         }
       }
@@ -3701,6 +3851,16 @@
         }
       }
     },
+    "No emails in the last 24 hours" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen mails in de afgelopen 24 uur"
+          }
+        }
+      }
+    },
     "No engine found yet" : {
       "localizations" : {
         "nl" : {
@@ -3897,6 +4057,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notities"
+          }
+        }
+      }
+    },
+    "Nothing bounced" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niets gebounced"
           }
         }
       }
@@ -4321,6 +4491,16 @@
         }
       }
     },
+    "Paste a key in Settings. wisp only reads, and keeps the key in the Keychain." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plak een sleutel in Instellingen. wisp leest alleen en bewaart de sleutel in de sleutelhanger."
+          }
+        }
+      }
+    },
     "Paste token" : {
       "localizations" : {
         "nl" : {
@@ -4601,12 +4781,32 @@
         }
       }
     },
+    "Read-only. wisp never sends, changes or deletes anything." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen lezen. wisp verstuurt, wijzigt of verwijdert nooit iets."
+          }
+        }
+      }
+    },
     "Ready" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klaar"
+          }
+        }
+      }
+    },
+    "Recent emails" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recente mails"
           }
         }
       }
@@ -4751,6 +4951,16 @@
         }
       }
     },
+    "Remove key" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleutel verwijderen"
+          }
+        }
+      }
+    },
     "Repeating locations count as trips automatically" : {
       "localizations" : {
         "nl" : {
@@ -4787,6 +4997,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vraag deze integratie aan"
+          }
+        }
+      }
+    },
+    "Resend refused this key. A key with sending access only can't read emails: use full access." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resend weigert deze sleutel. Een sleutel die alleen mag versturen kan geen mails lezen: gebruik Full access."
+          }
+        }
+      }
+    },
+    "Resend · 24 h" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resend · 24 u"
           }
         }
       }
@@ -5101,6 +5331,36 @@
         }
       }
     },
+    "Sending" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderweg"
+          }
+        }
+      }
+    },
+    "Sent" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verstuurd"
+          }
+        }
+      }
+    },
+    "Sent emails, delivered or bounced" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verstuurde mails, afgeleverd of gebounced"
+          }
+        }
+      }
+    },
     "Set %@" : {
       "localizations" : {
         "nl" : {
@@ -5281,6 +5541,16 @@
         }
       }
     },
+    "Show tile on Home" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegel op Home tonen"
+          }
+        }
+      }
+    },
     "Shown" : {
       "localizations" : {
         "nl" : {
@@ -5341,6 +5611,16 @@
         }
       }
     },
+    "Since %@. Paste a new key in Settings." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinds %@. Plak een nieuwe sleutel in Instellingen."
+          }
+        }
+      }
+    },
     "Sleep" : {
       "localizations" : {
         "nl" : {
@@ -5387,6 +5667,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spatie"
+          }
+        }
+      }
+    },
+    "Spam" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spam"
           }
         }
       }
@@ -5701,12 +5991,42 @@
         }
       }
     },
+    "Test" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test"
+          }
+        }
+      }
+    },
     "The clipboard history is off in Settings." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "De klembordgeschiedenis staat uit in Instellingen."
+          }
+        }
+      }
+    },
+    "The emails your app sent in the last 24 hours, whether each was delivered or bounced, and an orange status on the closed notch when one bounces. Read-only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De mails die je app de afgelopen 24 uur verstuurde, of ze aankwamen of bouncten, en een oranje status in de dichte notch als er een bouncet. Alleen lezen."
+          }
+        }
+      }
+    },
+    "The key works" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sleutel werkt"
           }
         }
       }
@@ -7148,6 +7468,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "onweer met hagel"
+          }
+        }
+      }
+    },
+    "to %@ · %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aan %@ · %@"
           }
         }
       }
