@@ -21,35 +21,20 @@ final class KeyedPoller {
     func start() {
         guard observers.isEmpty else { return }
         let workspace = NSWorkspace.shared.notificationCenter
-        let distributed = DistributedNotificationCenter.default()
-        let pause: @Sendable (Notification) -> Void = { [weak self] _ in
-            MainActor.assumeIsolated { self?.setAsleep(true) }
+        let distributed: NotificationCenter = DistributedNotificationCenter.default()
+        func on(_ center: NotificationCenter, _ name: Notification.Name, _ reason: Pause, paused: Bool) {
+            let observer = center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.set(reason, paused: paused) }
+            }
+            observers.append((center, observer))
         }
-        let resume: @Sendable (Notification) -> Void = { [weak self] _ in
-            MainActor.assumeIsolated { self?.setAsleep(false) }
-        }
-        observers = [
-            (workspace, workspace.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main, using: pause)),
-            (
-                workspace,
-                workspace.addObserver(forName: NSWorkspace.screensDidSleepNotification, object: nil, queue: .main, using: pause)
-            ),
-            (workspace, workspace.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main, using: resume)),
-            (
-                workspace,
-                workspace.addObserver(forName: NSWorkspace.screensDidWakeNotification, object: nil, queue: .main, using: resume)
-            ),
-            (
-                distributed,
-                distributed.addObserver(
-                    forName: Notification.Name("com.apple.screenIsLocked"), object: nil, queue: .main, using: pause)
-            ),
-            (
-                distributed,
-                distributed.addObserver(
-                    forName: Notification.Name("com.apple.screenIsUnlocked"), object: nil, queue: .main, using: resume)
-            ),
-        ]
+        on(workspace, NSWorkspace.willSleepNotification, .sleep, paused: true)
+        on(workspace, NSWorkspace.didWakeNotification, .sleep, paused: false)
+        on(workspace, NSWorkspace.screensDidSleepNotification, .screen, paused: true)
+        on(workspace, NSWorkspace.screensDidWakeNotification, .screen, paused: false)
+        // The screen wakes on the lock screen: that alone doesn't resume, unlocking does.
+        on(distributed, Notification.Name("com.apple.screenIsLocked"), .lock, paused: true)
+        on(distributed, Notification.Name("com.apple.screenIsUnlocked"), .lock, paused: false)
     }
 
     /// A key was stored or removed.
@@ -81,7 +66,13 @@ final class KeyedPoller {
         reschedule(askNow: true)
     }
 
-    private func setAsleep(_ asleep: Bool) {
+    /// Why nothing may run: each reason ends on its own (waking, the screen, unlocking).
+    private enum Pause { case sleep, screen, lock }
+    private var pauses: Set<Pause> = []
+
+    private func set(_ reason: Pause, paused: Bool) {
+        if paused { pauses.insert(reason) } else { pauses.remove(reason) }
+        let asleep = !pauses.isEmpty
         guard plan.asleep != asleep else { return }
         plan.asleep = asleep
         // Waking asks at once, after a moment for the network to come back.
