@@ -193,6 +193,11 @@ struct CalcomHomeItem: View {
         guard store.hasKey else {
             return HomeServiceTile(label: label, value: "–", detail: String(localized: "Not connected"), place: place)
         }
+        // The tab has the details; the tile only says something is wrong.
+        if case .rejected = store.status {
+            return HomeServiceTile(
+                label: label, value: "–", detail: String(localized: "Key refused"), detailColor: Theme.redText, place: place)
+        }
         guard let next = bookings.first else {
             return HomeServiceTile(
                 label: label, value: "–", detail: store.bookings == nil ? "" : String(localized: "Nothing planned"), place: place)
