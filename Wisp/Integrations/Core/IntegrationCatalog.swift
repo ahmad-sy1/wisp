@@ -1,7 +1,7 @@
 import Foundation
 
 enum IntegrationID: String, Sendable {
-    case gmail, github, ns, whoop, docker, vercel
+    case gmail, github, ns, whoop, docker, vercel, notion
 }
 
 /// What a service said about credentials that were not stored yet.
@@ -116,6 +116,17 @@ enum IntegrationCatalog {
             notchPreview: String(localized: "website failed · Production"),
             connectWith: String(localized: "Personal token"), setupMinutes: 1,
             keywords: ["deploy", "deployment", "hosting", "next.js", "nextjs", "preview", "build"]),
+        IntegrationInfo(
+            id: .notion, name: "Notion", letters: "N", tint: 0xFFFFFF, category: .productivity,
+            summary: String(localized: "Pages edited today"),
+            details: String(
+                localized:
+                    "The pages you edited today, one click from opening them. Only pages you share with your wisp integration show up. Read-only."
+            ),
+            vendor: "Notion",
+            notchPreview: String(localized: "1 page edited today"),
+            connectWith: String(localized: "Internal integration secret"), setupMinutes: 2,
+            keywords: ["notes", "notities", "wiki", "docs", "pages", "pagina's", "knowledge"], hasOptions: true),
     ]
 
     /// The chips to offer: everything, what's added, and each category that has a service.
