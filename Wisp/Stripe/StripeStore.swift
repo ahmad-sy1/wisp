@@ -232,15 +232,11 @@ final class StripeStore: ObservableObject {
                 reported = Set(bySlot.keys)
             }
             .store(in: &subscriptions)
-        // With the tab off, a click on the status opens Home: opening the panel is looking.
-        notch.model.$phase
-            .removeDuplicates()
-            .receive(on: RunLoop.main)
-            .sink { [weak self] phase in
-                guard phase == .expanded, !prefs.visibleTabs.contains(.stripe) else { return }
-                self?.acknowledge()
-            }
-            .store(in: &subscriptions)
+        // With the tab off, a click on a Stripe status opens Home: that click is looking.
+        notch.onStatusTap { [weak self] tapped in
+            guard let self, tapped.tab != .stripe else { return }
+            if self.alerts.contains(where: { StatusWings($0, tab: tapped.tab) == tapped }) { self.acknowledge() }
+        }
         #if DEBUG
             if UserDefaults.standard.bool(forKey: "stripeDemo") {
                 startDemo()
