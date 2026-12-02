@@ -42,6 +42,13 @@ final class NotchController {
     private let openSpring = Animation.spring(response: 0.42, dampingFraction: 0.82)
     private let closeSpring = Animation.spring(response: 0.32, dampingFraction: 0.95)
 
+    private var statusTapHandlers: [(StatusWings) -> Void] = []
+
+    /// Hears which closed-notch status was clicked, before the panel opens on its tab.
+    func onStatusTap(_ handler: @escaping (StatusWings) -> Void) {
+        statusTapHandlers.append(handler)
+    }
+
     init() {
         panel = NotchPanel(frame: .zero)
         applyGeometry()
@@ -56,7 +63,9 @@ final class NotchController {
             guard let self else { return }
             // A click opens the tab of the alert that shows.
             switch self.model.wings {
-            case .status(let status)?: self.expand(to: status.tab)
+            case .status(let status)?:
+                for handler in self.statusTapHandlers { handler(status) }
+                self.expand(to: status.tab)
             case .focus?: self.expand(to: .focus)
             case .music?: self.expand(to: .music)
             case .mail?: self.expand(to: .mail)
