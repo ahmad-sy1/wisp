@@ -39,6 +39,7 @@ final class CalcomParserTests: XCTestCase {
         XCTAssertEqual(CalcomParser.place(URL(string: "https://us02web.zoom.us/j/1")!), "Zoom")
         XCTAssertEqual(CalcomParser.place(URL(string: "https://meet.google.com/abc")!), "Google Meet")
         XCTAssertNil(CalcomParser.videoLink("integrations:daily"))
+        XCTAssertEqual(CalcomParser.title("Break between talks between Ahmad and Sam"), "Break between talks")
     }
 }
 
@@ -56,6 +57,11 @@ final class CalcomScheduleTests: XCTestCase {
         let later = booking("a", in: 60, from: now)
         XCTAssertEqual(CalcomSchedule.nextChange([later], now: now), later.start.addingTimeInterval(-600))
         XCTAssertEqual(CalcomSchedule.nextChange([booking("b", in: 5, from: now)], now: now), now.addingTimeInterval(60))
+        XCTAssertEqual(
+            CalcomSchedule.nextChange([booking("c", in: 4.5, from: now)], now: now)!.timeIntervalSince(now), 30, accuracy: 0.01,
+            "ticks on the minute before the start")
+        let begun = booking("d", in: -1, from: now)
+        XCTAssertEqual(CalcomSchedule.nextChange([begun], now: now), begun.start.addingTimeInterval(300))
         XCTAssertNil(CalcomSchedule.nextChange([], now: now))
     }
 

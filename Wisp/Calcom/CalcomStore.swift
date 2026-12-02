@@ -154,7 +154,8 @@ final class CalcomStore: ObservableObject {
         guard let change = CalcomSchedule.nextChange(list, now: now) else { return }
         let work = DispatchWorkItem { [weak self] in self?.updateCountdown() }
         countdownWork = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + max(change.timeIntervalSince(now), 1), execute: work)
+        // By the wall clock, so a Mac that slept still wakes it on time.
+        DispatchQueue.main.asyncAfter(wallDeadline: .now() + max(change.timeIntervalSince(now), 1), execute: work)
     }
 
     func join(_ booking: CalcomBooking) {

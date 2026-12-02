@@ -37,7 +37,13 @@ enum CalcomSchedule {
     /// When the closed notch must change next: a booking coming into its window, the
     /// minute changing while one shows, or it leaving the window. `nil` when nothing is due.
     static func nextChange(_ bookings: [CalcomBooking], now: Date) -> Date? {
-        if soon(bookings, now: now) != nil { return now.addingTimeInterval(60) }
+        if let shown = soon(bookings, now: now) {
+            // On the minute before the start, so *now* comes on time; after it, when it goes.
+            let left = shown.start.timeIntervalSince(now)
+            if left <= 0 { return shown.start.addingTimeInterval(soonAfter) }
+            let step = left.truncatingRemainder(dividingBy: 60)
+            return now.addingTimeInterval(step > 0 ? step : 60)
+        }
         return upcoming(bookings, now: now).map { $0.start.addingTimeInterval(-soonBefore) }.filter { $0 > now }.min()
     }
 
@@ -107,7 +113,8 @@ enum CalcomParser {
     /// "15 Minuten afspraak tussen Ahmad en Sam" → "15 Minuten afspraak".
     static func title(_ text: String) -> String {
         for joiner in [" between ", " tussen ", " zwischen ", " entre "] {
-            if let range = text.range(of: joiner) { return String(text[..<range.lowerBound]) }
+            // The last one: "Break between talks between Ahmad and Sam" keeps "Break between talks".
+            if let range = text.range(of: joiner, options: .backwards) { return String(text[..<range.lowerBound]) }
         }
         return text
     }
