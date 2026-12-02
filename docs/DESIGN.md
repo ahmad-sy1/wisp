@@ -61,6 +61,10 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [17.2](../design/boards/17.2-vercel-not-connected.png) | Vercel: not connected yet, paste a token |
 | [17.3](../design/boards/17.3-vercel-closed-notch.png) | closed notch: building, failed, production live |
 | [17.4](../design/boards/17.4-vercel-peek-failed.png) | peek: a deploy failed |
+| [16 (tiles)](../design/boards/16-home-tiles.png) | Home: tiles for Stripe, Cal.com, n8n, Resend and Notion |
+| [21](../design/boards/21-n8n.png) | n8n: failed runs today and the workflows' last runs |
+| [22](../design/boards/22-closed-notch-integrations.png) | closed notch: Stripe, Resend, Cal.com and n8n statuses |
+| [23](../design/boards/23-settings-integrations.png) | Settings: a keyed integration (Stripe) with its key, *Test* and switches; the others follow it |
 | [18](../design/boards/18-settings-focus-history.png) | Settings: Focus → History (the ··· menu per session is planned) |
 | [18.1](../design/boards/18.1-settings-focus-setup.png) | Settings: Focus → Setup: goal, streak days, *Clear history…* |
 
@@ -434,6 +438,10 @@ Like Docker, the tab drops the 28 pt header of board 11.3; it follows the newer 
 A deploy's detail (17.1) takes the tab bar's row like Docker's: *website* and *Production · main*, the state, commit, duration and what is live now, *Redeploy*, *Commit*, *Open in browser*, and the build log's last lines. Not connected (17.2), the tab has a token field with *Connect* and *Get token*; that's why Vercel's tab exists as soon as Vercel is added, not only once connected as board 11.3 says. A token Vercel stops accepting shows 11.3's *signed wisp out* card; *Reconnect* brings back the token field.
 
 The closed notch: a spinner with the build's time (it counts each second while it shows), a red cloud with *fail* until you open the tab, and a green cloud with *live* for ten seconds after a production deploy went live. A preview that gets ready stays quiet.
+
+## n8n (boards 16, 21, 22, 23)
+
+The board's header row (*n8n · localhost:5678*, *● Running*) is the tab bar's row, so the tabs stay and the server with *● Running* (red *Not reachable*) sits on the right. A 170 pt card with *Failed runs today*, the count at 40 pt bold (red when above zero) and *of 2 runs · last 00:30*; the other card lists the two workflows that ran last: a dot, the name in bold, *Error in Fout: test fout* or *Succeeded · manual*, and the time. The Home tile is *n8n · today*, the count in red and *failed run*. The closed notch shows red *n8n* and *Failed*. Settings → n8n is board 23's page with an API key; not on the board and added: a *Server* row above the checkboxes, because n8n runs wherever you host it.
 
 ## Language
 

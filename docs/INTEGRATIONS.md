@@ -13,6 +13,7 @@ Golden rule: **check the official documentation when you build or change an inte
 | WHOOP | ✓ live | your own WHOOP developer app, then sign in with WHOOP |
 | Docker | ✓ live | nothing: the engine's Unix socket on this Mac |
 | Vercel | ✓ live | a personal token |
+| n8n | ✓ live | an API key and the server's address (read-only use) |
 | Agenda | ✓ live | macOS Calendar access (EventKit) |
 | Weather | ✓ live | nothing (Open-Meteo, no key) |
 | System info | ✓ live | nothing; Location access only to show the Wi-Fi name |
@@ -132,6 +133,26 @@ Docs: <https://developer.whoop.com/docs/developing/oauth>, <https://developer.wh
 - **How often**: every 60 s, every 5 s while something is queued or building; nothing while the Mac sleeps or the screen is off, and once 3 s after waking. Opening the tab asks at once.
 - **What's new**: the first answer only sets the scene. After that, a newest deploy that turns `ERROR` peeks once (the failures you've seen are saved in `vercelSeenFailures`, IDs only), and a production deploy that turns `READY` shows *live* for ten seconds.
 - **Writing**, only after a click: *Redeploy* is `POST /v13/deployments?forceNew=1` with `name`, `deploymentId` and, for production, `target: production`.
+
+## Keyed services (Stripe, and the ones that follow)
+
+Services wisp reads with one key share `Wisp/Integrations/Core/KeyedService.swift` and `KeyedPoller`:
+
+- **Requests** go through `KeyedRequester`, which only sends GET (and a read-only search where a service needs POST for it). 2xx is an answer, 401 and 403 mean the key was refused, anything else is *try again later*.
+- **The key** is entered under *Settings → <service>* and checked with *Test*; it is stored in the Keychain only when the service accepts it. A 401 or 403 later stops the checks and shows since when.
+- **How often** (`KeyedPollPlan`): every 60 s while the tab or the Home tile shows, every 5 minutes with the notch closed only while one of its closed-notch statuses is switched on, never while the Mac sleeps or the screen is off or locked (each ends on its own: a screen that wakes on the lock screen waits for unlocking), and once 3 s after waking. Opening the tab again within 20 s doesn't ask again. With the statuses off and the notch closed it costs 0 % CPU.
+- **What's new**: the first answer after connecting only sets the mark, so nothing old shows up as news; opening the tab counts as having looked.
+- **Live testing**: a debug build reads `WISP_<SERVICE>_KEY` from its environment (for example `WISP_STRIPE_KEY`) and keeps it in memory only, never in the Keychain. `-<service>Demo YES` shows made-up data without a key.
+
+## n8n
+
+Docs: <https://docs.n8n.io/api/api-reference/>
+
+- **Key and server**: an API key from n8n's *Settings → n8n API*, sent as `X-N8N-API-KEY`, and the server (`http://localhost:5678` by default; `localhost:5678` and a trailing `/api/v1` are understood). The server isn't a secret and lives in UserDefaults (`n8nServer`). *Test* reads the workflows to check both. Plain `http` to `localhost` needs no App Transport Security exception; a remote server should use `https`.
+- **Reading**: `GET /api/v1/workflows?limit=100` (archived ones left out) and `GET /api/v1/executions?limit=100`, newest first. `error` and `crashed` count as failed. Why a run failed is `GET /api/v1/executions/{id}?includeData=true`: `data.resultData.error.message` (without the Code node's *[line 1]*) and `lastNodeExecuted`, asked once per shown failure.
+- **Running**: the tab bar says *Running* when the server answered last time and *Not reachable* when it didn't; with nothing loaded yet, the tab says *n8n isn't running*.
+- **Closed notch**: red *n8n* and *Failed* for a failed run since you last looked (urgent, on by default). What you've seen is `n8nSeenFailures`, execution IDs only. Looking is the tab or the Home tile on screen, *Settings → n8n*, or (with the tab off) a click on the status.
+- **Never**: running, activating, changing or deleting a workflow.
 
 ## Planned: Notion
 

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- n8n (boards 16, 21, 22, 23): failed runs today and each workflow's last run with why it failed, in a tab of its own (off until you switch it on in Settings → Notch), a Home tile, and Settings → n8n with the API key, the server, *Test* and the switches. A failed run shows a red *n8n Failed* on the closed notch until you look. Works with n8n on this Mac (`http://localhost:5678`) or your own server. Read-only: wisp never runs or changes a workflow
 - Focus history, step 3 (boards 18, 18.1): Settings → Focus has *History · Setup*. History shows this week, the 30-day average, the current and longest streak, a year of days as a heatmap, your tasks per week, month or year, and the sessions of a day (*See history ›* in the notch opens it on that day). Setup adds a daily goal (Off by default, a suggestion after seven days), the weekdays a streak counts on, and *Clear history…*
 - Focus history, step 2 (boards 4.1, 4.2): today's summary in the Focus tab bar is a button to a Week page with a bar per day, a goal line, this week against last week, and the chosen day's tasks; *‹ Timer* goes back. The Focus history boards are in `design/boards`
 - Focus history, step 1: every focus session of 5 minutes or more is kept on this Mac (start, focused time without pauses, task and source, finished or stopped early), with a total per day; today's numbers in the tab bar now come from it. Weeks, streaks and the views follow in the next steps
