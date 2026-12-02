@@ -10,6 +10,8 @@ struct StatusWings: Equatable {
         case spinner
         /// A symbol with a small dot next to it (a review request).
         case symbolDot(String, Color)
+        /// Only words: the service's name in its colour (boards 22).
+        case none
     }
 
     var icon: Icon
@@ -35,7 +37,12 @@ struct StatusWings: Equatable {
         let leftText = WingText.width(left)
         // A timer gets room for "00:00" from the start, so the notch doesn't grow while it counts.
         let rightText = WingText.width(rightTimer == nil ? right : "00:00")
-        let iconWidth: CGFloat = if case .symbolDot = icon { 30 } else { 20 }
+        let iconWidth: CGFloat =
+            switch icon {
+            case .symbolDot: 30
+            case .none: 0
+            default: 20
+            }
         let rightIcon: CGFloat = rightSymbol == nil ? 0 : 18
         return min(Self.maxWingWidth, max(leftText + iconWidth, rightText + rightIcon) + Self.cameraGap).rounded(.up)
     }
@@ -98,6 +105,8 @@ struct StatusWingsView: View {
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(color)
             Circle().fill(color).frame(width: 6, height: 6)
+        case .none:
+            EmptyView()
         }
     }
 }
