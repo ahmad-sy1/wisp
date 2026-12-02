@@ -49,6 +49,12 @@ enum IntegrationConnections {
         result[.vercel] = .make(
             isStored: vercel.hasConnection, isReady: vercel.status == .connected, problem: vercelProblem,
             detail: vercel.username.map { String(localized: "Connected · \($0)") } ?? String(localized: "Connected"))
+        let n8nStore = N8nStore.shared
+        var n8nProblem: String?
+        if case .rejected = n8nStore.status { n8nProblem = String(localized: "Key refused · paste a new one") }
+        result[.n8n] = .make(
+            isStored: n8nStore.hasKey, isReady: n8nStore.status == .connected, problem: n8nProblem,
+            detail: String(localized: "Connected"))
         #if DEBUG
             // `-pretendNotConnected '("ns")'` for snapshots of a row that still needs setting up.
             for name in UserDefaults.standard.stringArray(forKey: "pretendNotConnected") ?? [] {

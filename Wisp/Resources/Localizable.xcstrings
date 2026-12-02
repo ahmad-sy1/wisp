@@ -51,6 +51,16 @@
         }
       }
     },
+    "%@ stopped accepting the key" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ accepteert de sleutel niet meer"
+          }
+        }
+      }
+    },
     "%@ uses %lld%%" : {
       "localizations" : {
         "nl" : {
@@ -791,6 +801,16 @@
         }
       }
     },
+    "API key and URL" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-sleutel en URL"
+          }
+        }
+      }
+    },
     "Accent colour" : {
       "localizations" : {
         "nl" : {
@@ -1481,6 +1501,16 @@
         }
       }
     },
+    "Checks every 5 minutes while the Mac is awake. Turn off to keep 0 % CPU when closed." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kijkt elke 5 minuten zolang de Mac wakker is. Zet uit voor 0 % CPU als de notch dicht is."
+          }
+        }
+      }
+    },
     "Checks failed" : {
       "localizations" : {
         "nl" : {
@@ -1717,6 +1747,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verbinden"
+          }
+        }
+      }
+    },
+    "Connect %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ koppelen"
           }
         }
       }
@@ -2121,6 +2161,16 @@
         }
       }
     },
+    "Create in n8n → Settings → n8n API. Test checks the key against the server below. Stored in the Keychain on this Mac only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak aan in n8n → Settings → n8n API. Test controleert de sleutel bij de server hieronder. Alleen bewaard in de sleutelhanger van deze Mac."
+          }
+        }
+      }
+    },
     "Created" : {
       "localizations" : {
         "nl" : {
@@ -2441,6 +2491,16 @@
         }
       }
     },
+    "Error in %@: %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fout in %@: %@"
+          }
+        }
+      }
+    },
     "Esc cancels · ⌫ turns it off" : {
       "localizations" : {
         "nl" : {
@@ -2497,6 +2557,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mislukt"
+          }
+        }
+      }
+    },
+    "Failed runs in closed notch" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mislukte runs in dichte notch"
+          }
+        }
+      }
+    },
+    "Failed runs today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mislukte runs vandaag"
           }
         }
       }
@@ -2617,6 +2697,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gevonden"
+          }
+        }
+      }
+    },
+    "From Settings → n8n API" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uit Settings → n8n API"
           }
         }
       }
@@ -3137,6 +3227,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klembordgeschiedenis bijhouden"
+          }
+        }
+      }
+    },
+    "Key refused" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleutel geweigerd"
+          }
+        }
+      }
+    },
+    "Key refused · paste a new one" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleutel geweigerd · plak een nieuwe"
           }
         }
       }
@@ -3751,6 +3861,16 @@
         }
       }
     },
+    "No n8n at %@. Is it running?" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen n8n op %@. Draait het?"
+          }
+        }
+      }
+    },
     "No open pull requests" : {
       "localizations" : {
         "nl" : {
@@ -3777,6 +3897,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nog geen koppelingen"
+          }
+        }
+      }
+    },
+    "No runs today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vandaag geen runs"
+          }
+        }
+      }
+    },
+    "No runs yet" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen runs"
           }
         }
       }
@@ -3861,6 +4001,16 @@
         }
       }
     },
+    "Not reachable" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet bereikbaar"
+          }
+        }
+      }
+    },
     "Not scored yet" : {
       "localizations" : {
         "nl" : {
@@ -3897,6 +4047,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notities"
+          }
+        }
+      }
+    },
+    "Nothing answers at %@." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er antwoordt niets op %@."
           }
         }
       }
@@ -4321,6 +4481,16 @@
         }
       }
     },
+    "Paste a key in Settings. wisp only reads, and keeps the key in the Keychain." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plak een sleutel in Instellingen. wisp leest alleen en bewaart de sleutel in de sleutelhanger."
+          }
+        }
+      }
+    },
     "Paste token" : {
       "localizations" : {
         "nl" : {
@@ -4601,6 +4771,16 @@
         }
       }
     },
+    "Read-only. wisp never runs, changes or deletes a workflow." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen lezen. wisp start, wijzigt of verwijdert nooit een workflow."
+          }
+        }
+      }
+    },
     "Ready" : {
       "localizations" : {
         "nl" : {
@@ -4747,6 +4927,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ verwijderen?"
+          }
+        }
+      }
+    },
+    "Remove key" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleutel verwijderen"
           }
         }
       }
@@ -5101,6 +5291,16 @@
         }
       }
     },
+    "Server" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
+          }
+        }
+      }
+    },
     "Set %@" : {
       "localizations" : {
         "nl" : {
@@ -5281,6 +5481,16 @@
         }
       }
     },
+    "Show tile on Home" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegel op Home tonen"
+          }
+        }
+      }
+    },
     "Shown" : {
       "localizations" : {
         "nl" : {
@@ -5337,6 +5547,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aanmelden bij Gmail…"
+          }
+        }
+      }
+    },
+    "Since %@. Paste a new key in Settings." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinds %@. Plak een nieuwe sleutel in Instellingen."
           }
         }
       }
@@ -5611,6 +5831,26 @@
         }
       }
     },
+    "Succeeded" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelukt"
+          }
+        }
+      }
+    },
+    "Succeeded · %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelukt · %@"
+          }
+        }
+      }
+    },
     "Synced %lld min ago" : {
       "localizations" : {
         "nl" : {
@@ -5701,12 +5941,42 @@
         }
       }
     },
+    "Test" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test"
+          }
+        }
+      }
+    },
+    "That isn't a web address. Try http://localhost:5678." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dat is geen webadres. Probeer http://localhost:5678."
+          }
+        }
+      }
+    },
     "The clipboard history is off in Settings." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "De klembordgeschiedenis staat uit in Instellingen."
+          }
+        }
+      }
+    },
+    "The key works · %lld workflows" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sleutel werkt · %lld workflows"
           }
         }
       }
@@ -6231,6 +6501,16 @@
         }
       }
     },
+    "Waiting" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wacht"
+          }
+        }
+      }
+    },
     "Waiting for a build machine" : {
       "localizations" : {
         "nl" : {
@@ -6397,6 +6677,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Werk"
+          }
+        }
+      }
+    },
+    "Workflows" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workflows"
+          }
+        }
+      }
+    },
+    "Workflows and failed runs" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workflows en mislukte runs"
           }
         }
       }
@@ -6591,6 +6891,16 @@
         }
       }
     },
+    "Your workflows with their last run, how many runs failed today and why, and a red status on the closed notch when one fails. Works with n8n on this Mac or your own server. Read-only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je workflows met hun laatste run, hoeveel runs vandaag mislukten en waarom, en een rode status in de dichte notch als er een mislukt. Werkt met n8n op deze Mac of je eigen server. Alleen lezen."
+          }
+        }
+      }
+    },
     "add" : {
       "localizations" : {
         "nl" : {
@@ -6767,6 +7077,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "gefaald"
+          }
+        }
+      }
+    },
+    "failed run" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mislukte run"
+          }
+        }
+      }
+    },
+    "failed runs" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mislukte runs"
           }
         }
       }
@@ -6951,6 +7281,46 @@
         }
       }
     },
+    "n8n isn't running" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "n8n draait niet"
+          }
+        }
+      }
+    },
+    "n8n refused this key. Create a new one under Settings → n8n API." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "n8n weigert deze sleutel. Maak een nieuwe aan onder Settings → n8n API."
+          }
+        }
+      }
+    },
+    "n8n · Failed" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "n8n · Mislukt"
+          }
+        }
+      }
+    },
+    "n8n · today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "n8n · vandaag"
+          }
+        }
+      }
+    },
     "navigate" : {
       "localizations" : {
         "nl" : {
@@ -6987,6 +7357,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "van %@"
+          }
+        }
+      }
+    },
+    "of %lld runs · last %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "van %lld runs · laatste %@"
           }
         }
       }

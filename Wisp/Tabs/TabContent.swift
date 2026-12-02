@@ -15,6 +15,7 @@ struct TabContent: View {
         case .whoop: WhoopTab(store: .shared, openSettings: openSettings)
         case .docker: DockerTab(store: .shared, openSettings: openSettings)
         case .vercel: VercelTab(store: .shared, openSettings: openSettings)
+        case .n8n: N8nTab(store: .shared, openSettings: openSettings)
         case .focus: FocusTab(focus: .shared, openSettings: openSettings)
         case .clipboard: ClipboardTab(clipboard: .shared)
         case .notes: NotesTab(notes: .shared)

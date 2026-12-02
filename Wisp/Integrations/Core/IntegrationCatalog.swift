@@ -1,7 +1,7 @@
 import Foundation
 
 enum IntegrationID: String, Sendable {
-    case gmail, github, ns, whoop, docker, vercel
+    case gmail, github, ns, whoop, docker, vercel, n8n
 }
 
 /// What a service said about credentials that were not stored yet.
@@ -116,6 +116,17 @@ enum IntegrationCatalog {
             notchPreview: String(localized: "website failed · Production"),
             connectWith: String(localized: "Personal token"), setupMinutes: 1,
             keywords: ["deploy", "deployment", "hosting", "next.js", "nextjs", "preview", "build"]),
+        IntegrationInfo(
+            id: .n8n, name: "n8n", letters: "n8n", tint: 0xEA4B71, category: .developer,
+            summary: String(localized: "Workflows and failed runs"),
+            details: String(
+                localized:
+                    "Your workflows with their last run, how many runs failed today and why, and a red status on the closed notch when one fails. Works with n8n on this Mac or your own server. Read-only."
+            ),
+            vendor: "n8n",
+            notchPreview: String(localized: "n8n · Failed"),
+            connectWith: String(localized: "API key and URL"), setupMinutes: 2,
+            keywords: ["automation", "automatisering", "workflow", "zapier", "make", "self-hosted"], hasOptions: true),
     ]
 
     /// The chips to offer: everything, what's added, and each category that has a service.

@@ -8,11 +8,21 @@ struct HomeTab: View {
 
     private static let gap: CGFloat = 10
 
+    /// `-homeDemo stripe,github`: Home with these items, for snapshots, without saving them.
+    private static var demoLayout: HomeLayout? {
+        #if DEBUG
+            guard let names = UserDefaults.standard.string(forKey: "homeDemo") else { return nil }
+            return HomeLayout(items: names.split(separator: ",").compactMap { HomeItem(rawValue: String($0)) })
+        #else
+            nil
+        #endif
+    }
+
     var body: some View {
         if let approval = sessions.approval {
             ApprovalCard(approval: approval) { sessions.answer($0) }
         } else {
-            grid(prefs.homeLayout ?? .standard)
+            grid(Self.demoLayout ?? prefs.homeLayout ?? .standard)
         }
     }
 
@@ -62,6 +72,7 @@ struct HomeTab: View {
         case .nextEvent: NextEventItem(place: place)
         case .github: GitHubItem(place: place)
         case .music: HomeMusicItem(place: place)
+        case .n8n: N8nHomeItem(place: place)
         }
     }
 }

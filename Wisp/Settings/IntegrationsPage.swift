@@ -12,6 +12,7 @@ struct IntegrationsPage: View {
     /// Docker's row says whether the engine runs.
     @ObservedObject private var docker = DockerStore.shared
     @ObservedObject private var vercel = VercelStore.shared
+    @ObservedObject private var n8nStore = N8nStore.shared
     @ObservedObject private var navigation = SettingsNavigation.shared
     @State private var removing: IntegrationInfo?
 
@@ -92,6 +93,7 @@ struct IntegrationsPage: View {
         case .whoop: WhoopStore.shared.disconnect()
         case .docker: DockerStore.shared.stop()
         case .vercel: VercelStore.shared.disconnect()
+        case .n8n: N8nStore.shared.disconnect()
         }
     }
 
