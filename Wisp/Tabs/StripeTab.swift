@@ -32,9 +32,14 @@ struct StripeTab: View {
 
     private func content(_ summary: StripeSummary) -> some View {
         HStack(spacing: 8) {
-            // Only the oldest charges fall off, so today is always complete.
-            RevenueCard(summary: summary, range: store.range, isComplete: store.isComplete || store.range == .today)
-                .frame(width: 180)
+            // Only the oldest charges fall off: today is complete when the oldest one read is older.
+            RevenueCard(
+                summary: summary, range: store.range,
+                isComplete: store.isComplete
+                    || (store.range == .today
+                        && (store.charges?.last?.created ?? .distantPast) < StripeRange.today.start(now: Date()))
+            )
+            .frame(width: 180)
             RecentPaymentsCard(charges: Array(summary.recent.prefix(3)), range: store.range)
         }
     }
