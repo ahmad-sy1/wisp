@@ -9,10 +9,10 @@ Golden rule: **check the official documentation when you build or change an inte
 | Now Playing | ✓ live | nothing |
 | Live spectrum | ✓ live | one-time *System Audio Recording* permission |
 | GitHub | planned | sign in with GitHub |
-| Notion | planned | sign in with Notion |
 | WHOOP | ✓ live | your own WHOOP developer app, then sign in with WHOOP |
 | Docker | ✓ live | nothing: the engine's Unix socket on this Mac |
 | Vercel | ✓ live | a personal token |
+| Notion (internal integration) | ✓ live | an internal integration secret; OAuth later |
 | Agenda | ✓ live | macOS Calendar access (EventKit) |
 | Weather | ✓ live | nothing (Open-Meteo, no key) |
 | System info | ✓ live | nothing; Location access only to show the Wi-Fi name |
@@ -133,9 +133,28 @@ Docs: <https://developer.whoop.com/docs/developing/oauth>, <https://developer.wh
 - **What's new**: the first answer only sets the scene. After that, a newest deploy that turns `ERROR` peeks once (the failures you've seen are saved in `vercelSeenFailures`, IDs only), and a production deploy that turns `READY` shows *live* for ten seconds.
 - **Writing**, only after a click: *Redeploy* is `POST /v13/deployments?forceNew=1` with `name`, `deploymentId` and, for production, `target: production`.
 
-## Planned: Notion
+## Keyed services (Stripe, and the ones that follow)
 
-Plan: like WHOOP, Notion's token exchange needs a client secret, so it follows the same flow: the client ID and secret of your own Notion integration in the Manage window, then Notion's sign-in in the browser, back on `wisp://oauth/notion`. Tokens are stored in the Keychain.
+Services wisp reads with one key share `Wisp/Integrations/Core/KeyedService.swift` and `KeyedPoller`:
+
+- **Requests** go through `KeyedRequester`, which only sends GET (and a read-only search where a service needs POST for it). 2xx is an answer, 401 and 403 mean the key was refused, anything else is *try again later*.
+- **The key** is entered under *Settings → <service>* and checked with *Test*; it is stored in the Keychain only when the service accepts it. A 401 or 403 later stops the checks and shows since when.
+- **How often** (`KeyedPollPlan`): every 60 s while the tab or the Home tile shows, every 5 minutes with the notch closed only while one of its closed-notch statuses is switched on, never while the Mac sleeps or the screen is off or locked (each ends on its own: a screen that wakes on the lock screen waits for unlocking), and once 3 s after waking. Opening the tab again within 20 s doesn't ask again. With the statuses off and the notch closed it costs 0 % CPU.
+- **What's new**: the first answer after connecting only sets the mark, so nothing old shows up as news; opening the tab counts as having looked.
+- **Live testing**: a debug build reads `WISP_<SERVICE>_KEY` from its environment (for example `WISP_STRIPE_KEY`) and keeps it in memory only, never in the Keychain. `-<service>Demo YES` shows made-up data without a key.
+
+## Notion
+
+Docs: <https://developers.notion.com/reference/post-search>, <https://developers.notion.com/docs/authorization#internal-integration-auth-flow-set-up>
+
+- **Secret**: an internal integration from <https://www.notion.so/profile/integrations> with *Read content*. It only sees pages shared with it (••• → *Connections* in Notion), which the tab says. `GET /v1/users/me` checks it and gives the workspace's name. Every request sends `Notion-Version: 2022-06-28`.
+- **Reading**: `POST /v1/search` with `filter: {property: object, value: page}` and `sort: {timestamp: last_edited_time, direction: descending}`, 25 at a time, following `next_cursor` while the page still reaches into today, three pages at most. The search is a POST but only reads; it is the one POST `KeyedRequester` sends. Pages in the trash are left out. The title is the property of type `title`; an untitled page says *Untitled*. Who edited comes from `GET /v1/users/{id}` when the integration may read user information; without it, the name is left out.
+- **How often**: only while the tab or the Home tile shows, every minute. There is no closed-notch status (board 22: an edited page is never urgent), so nothing runs while the notch is closed.
+- **Later**: a public release needs OAuth (*Sign in with Notion*) instead of a secret per user; the planned flow is below.
+
+## Later: Notion with OAuth
+
+For a public release, instead of a secret per user: like WHOOP, Notion's token exchange needs a client secret, so it follows the same flow: the client ID and secret of your own Notion integration in the Manage window, then Notion's sign-in in the browser, back on `wisp://oauth/notion`. Tokens are stored in the Keychain.
 
 | Service | Home tile | Data |
 |---|---|---|
