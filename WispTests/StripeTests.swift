@@ -91,18 +91,42 @@ final class StripeWatchTests: XCTestCase {
     func testTheFirstAnswerIsSeenSoOldFailuresNeverShow() {
         var watch = StripeWatch()
         let now = Date()
-        XCTAssertEqual(watch.news(in: [charge("old", .failed, at: now.addingTimeInterval(-60))]), [])
+        let old = charge("old", .failed, at: now.addingTimeInterval(-60))
+        XCTAssertEqual(watch.news(in: [old]), [])
         let new = charge("new", .failed, at: now)
-        XCTAssertEqual(watch.news(in: [new, charge("old", .failed, at: now.addingTimeInterval(-60))]).map(\.id), ["new"])
+        XCTAssertEqual(watch.news(in: [new, old]).map(\.id), ["new"])
     }
 
     func testLookingClearsTheNews() {
         let now = Date()
-        var watch = StripeWatch(seenUntil: now.addingTimeInterval(-100))
+        var watch = StripeWatch(seen: [])
         let list = [charge("a", .succeeded, at: now)]
         XCTAssertEqual(watch.news(in: list).count, 1)
-        watch.acknowledge(list, now: now)
+        watch.acknowledge(list)
         XCTAssertEqual(watch.news(in: list), [])
+    }
+
+    func testAPendingChargeThatFailsLaterIsNews() {
+        let now = Date()
+        var watch = StripeWatch()
+        _ = watch.news(in: [charge("sepa", .pending, at: now.addingTimeInterval(-3600))])
+        watch.acknowledge([charge("sepa", .pending, at: now.addingTimeInterval(-3600))])
+        XCTAssertEqual(watch.news(in: [charge("sepa", .failed, at: now.addingTimeInterval(-3600))]).map(\.id), ["sepa"])
+    }
+
+    func testTwoChargesInTheSameSecondAreBothNews() {
+        let now = Date(timeIntervalSince1970: 1_796_166_198)
+        var watch = StripeWatch()
+        let first = charge("a", .succeeded, at: now)
+        _ = watch.news(in: [first])
+        XCTAssertEqual(watch.news(in: [charge("b", .failed, at: now), first]).map(\.id), ["b"])
+    }
+
+    func testForgetsWhatLeftTheWindow() {
+        let now = Date()
+        var watch = StripeWatch(seen: ["gone"])
+        watch.acknowledge([charge("a", .succeeded, at: now)])
+        XCTAssertEqual(watch.seen, ["a"])
     }
 
     func testCompactsFollowTheSwitches() {
@@ -144,8 +168,9 @@ final class StripeClientTests: XCTestCase {
             "/v1/charges?limit=100&created%5Bgte%5D=1796000000": (200, first),
             "/v1/charges?limit=100&created%5Bgte%5D=1796000000&starting_after=ch_b": (200, second),
         ])
-        let charges = try await StripeClient(key: "rk_test_x", transport: transport).charges(since: start)
-        XCTAssertEqual(charges.map(\.id), ["ch_b", "ch_a"])
+        let list = try await StripeClient(key: "rk_test_x", transport: transport).charges(since: start)
+        XCTAssertEqual(list.charges.map(\.id), ["ch_b", "ch_a"])
+        XCTAssertTrue(list.isComplete)
         XCTAssertTrue(transport.requests.allSatisfy { $0.method == "GET" && $0.body == nil })
         XCTAssertTrue(transport.requests.allSatisfy { $0.headers["Authorization"] == "Bearer rk_test_x" })
     }

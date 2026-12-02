@@ -13,6 +13,8 @@ final class StripeStore: ObservableObject {
     /// `nil` until Stripe answered once.
     @Published private(set) var charges: [StripeCharge]?
     @Published private(set) var lastSync: Date?
+    /// False when the week had more charges than wisp reads: totals are at least this much.
+    @Published private(set) var isComplete = true
     /// New since you last looked at the tab.
     @Published private(set) var news: [StripeCharge] = []
     @Published private(set) var alerts: [StripeCompact] = []
@@ -49,7 +51,7 @@ final class StripeStore: ObservableObject {
 
     private enum Key {
         static let key = "stripe-key"
-        static let seenUntil = "stripeSeenUntil"
+        static let seen = "stripeSeenCharges"
         static let rejectedSince = "stripeRejectedSince"
         static let notifyFailed = "stripeNotifyFailed"
         static let notifyPayments = "stripeNotifyPayments"
@@ -65,7 +67,7 @@ final class StripeStore: ObservableObject {
         poller.start()
         guard let key = Keychain.get(Key.key) else { return }
         use(key)
-        watch.seenUntil = UserDefaults.standard.object(forKey: Key.seenUntil) as? Date
+        watch.seen = (UserDefaults.standard.stringArray(forKey: Key.seen)).map(Set.init)
         if let since = UserDefaults.standard.object(forKey: Key.rejectedSince) as? Date {
             status = .rejected(since: since)
             return
@@ -106,7 +108,7 @@ final class StripeStore: ObservableObject {
         if first {
             charges = nil
             watch = StripeWatch()
-            UserDefaults.standard.removeObject(forKey: Key.seenUntil)
+            UserDefaults.standard.removeObject(forKey: Key.seen)
             placeTabOnce()
         }
         status = .connecting
@@ -123,7 +125,7 @@ final class StripeStore: ObservableObject {
     func disconnect() {
         client = nil
         Keychain.remove(Key.key)
-        for key in [Key.seenUntil, Key.rejectedSince] { UserDefaults.standard.removeObject(forKey: key) }
+        for key in [Key.seen, Key.rejectedSince] { UserDefaults.standard.removeObject(forKey: key) }
         status = .notConnected
         charges = nil
         news = []
@@ -146,9 +148,11 @@ final class StripeStore: ObservableObject {
             let list = try await client.charges(since: start)
             // Removed or replaced meanwhile: this answer belongs to the old key.
             guard self.client?.key == client.key else { return }
-            apply(list)
+            // Connected first: the closed notch only hears from a connected store.
             status = .connected
             lastSync = Date()
+            isComplete = list.isComplete
+            apply(list.charges)
         } catch KeyedServiceError.rejected {
             guard self.client?.key == client.key else { return }
             let since = Date()
@@ -166,17 +170,22 @@ final class StripeStore: ObservableObject {
         var watch = self.watch
         news = watch.news(in: list)
         self.watch = watch
-        UserDefaults.standard.set(watch.seenUntil, forKey: Key.seenUntil)
+        saveSeen()
         publishAlerts()
     }
 
-    /// You looked at the tab: what was new isn't any more.
+    /// You looked (the tab, the Home tile, Settings → Stripe, or the panel while the tab is
+    /// off): what was new isn't any more.
     func acknowledge() {
-        guard let charges, !news.isEmpty || watch.seenUntil == nil else { return }
-        watch.acknowledge(charges, now: Date())
-        UserDefaults.standard.set(watch.seenUntil, forKey: Key.seenUntil)
+        guard let charges, !news.isEmpty else { return }
+        watch.acknowledge(charges)
+        saveSeen()
         news = []
         publishAlerts()
+    }
+
+    private func saveSeen() {
+        UserDefaults.standard.set(watch.seen.map { Array($0) }, forKey: Key.seen)
     }
 
     private func settingsChanged() {
@@ -221,6 +230,15 @@ final class StripeStore: ObservableObject {
                     notch.report(slot, bySlot[slot].map { .status(StatusWings($0, tab: tabOn ? .stripe : .home)) })
                 }
                 reported = Set(bySlot.keys)
+            }
+            .store(in: &subscriptions)
+        // With the tab off, a click on the status opens Home: opening the panel is looking.
+        notch.model.$phase
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] phase in
+                guard phase == .expanded, !prefs.visibleTabs.contains(.stripe) else { return }
+                self?.acknowledge()
             }
             .store(in: &subscriptions)
         #if DEBUG

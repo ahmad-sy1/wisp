@@ -24,7 +24,9 @@ struct StripePage: View {
                 KeyedCheckRow(String(localized: "Show tile on Home"), isOn: homeTile)
                 KeyedCheckRow(String(localized: "Failed payments in closed notch"), isOn: $store.notifyFailed)
                 KeyedCheckRow(String(localized: "New payments in closed notch"), isOn: $store.notifyPayments)
-            })
+            }
+        )
+        .onAppear { store.acknowledge() }
     }
 
     private var status: (text: String, color: Color)? {

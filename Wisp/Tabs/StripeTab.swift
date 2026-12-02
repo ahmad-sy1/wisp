@@ -32,7 +32,7 @@ struct StripeTab: View {
 
     private func content(_ summary: StripeSummary) -> some View {
         HStack(spacing: 8) {
-            RevenueCard(summary: summary, range: store.range)
+            RevenueCard(summary: summary, range: store.range, isComplete: store.isComplete)
                 .frame(width: 180)
             RecentPaymentsCard(charges: Array(summary.recent.prefix(3)), range: store.range)
         }
@@ -67,6 +67,7 @@ struct StripeToolbar: View {
 private struct RevenueCard: View {
     let summary: StripeSummary
     let range: StripeRange
+    let isComplete: Bool
 
     var body: some View {
         Card {
@@ -75,7 +76,8 @@ private struct RevenueCard: View {
                     .font(.system(size: 13))
                     .foregroundStyle(Theme.textSecondary)
                 Spacer(minLength: 4)
-                Text(verbatim: StripeMoney.format(summary.revenue, currency: summary.currency ?? "usd"))
+                // More charges than wisp reads: at least this much.
+                Text(verbatim: (isComplete ? "" : "≥ ") + StripeMoney.format(summary.revenue, currency: summary.currency ?? "usd"))
                     .font(.system(size: 29, weight: .bold))
                     .monospacedDigit()
                     .lineLimit(1)
@@ -214,7 +216,11 @@ struct StripeHomeItem: View {
         TimelineView(.periodic(from: .now, by: 60)) { context in
             tile(store.summary(.today, now: context.date))
         }
-        .onAppear { store.setVisible(true, by: "home") }
+        .onAppear {
+            store.setVisible(true, by: "home")
+            store.acknowledge()
+        }
+        .onChange(of: store.news) { _, _ in store.acknowledge() }
         .onDisappear { store.setVisible(false, by: "home") }
     }
 

@@ -7,8 +7,14 @@ struct StripeClient: Sendable {
     let transport: HTTPTransport
 
     private static let base = "https://api.stripe.com/v1"
-    /// A busy account's week stops here; the tab shows a few and counts the rest.
+    /// A busy account's week stops here (500 charges); `ChargeList.isComplete` says so.
     static let maxPages = 5
+
+    struct ChargeList: Sendable {
+        let charges: [StripeCharge]
+        /// False when Stripe had more than `maxPages` pages: totals are then a lower bound.
+        let isComplete: Bool
+    }
 
     private var requester: KeyedRequester {
         // Stripe takes the key as the user name of basic auth, or as a bearer token.
@@ -20,8 +26,8 @@ struct StripeClient: Sendable {
         _ = try StripeParser.charges(try await requester.get(url("/charges?limit=1")))
     }
 
-    /// Every charge since `start`, newest first.
-    func charges(since start: Date) async throws -> [StripeCharge] {
+    /// Every charge since `start`, newest first, up to `maxPages` pages.
+    func charges(since start: Date) async throws -> ChargeList {
         var all: [StripeCharge] = []
         var after: String?
         for _ in 0..<Self.maxPages {
@@ -29,10 +35,10 @@ struct StripeClient: Sendable {
             if let after { path += "&starting_after=\(after)" }
             let page = try StripeParser.charges(try await requester.get(url(path)))
             all += page.charges
-            guard page.hasMore, let last = page.charges.last else { break }
+            guard page.hasMore, let last = page.charges.last else { return ChargeList(charges: all, isComplete: true) }
             after = last.id
         }
-        return all
+        return ChargeList(charges: all, isComplete: false)
     }
 
     private func url(_ path: String) throws -> URL {

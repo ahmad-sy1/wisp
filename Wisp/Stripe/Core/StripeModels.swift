@@ -70,24 +70,30 @@ enum StripeCompact: Equatable, Sendable {
     case received(amount: Int, currency: String)
 }
 
-/// Which charges are new since you looked at the tab. The first answer after connecting
-/// counts as seen, so an old failure never shows up as news.
+/// Which charges are new since you looked at the tab: settled (succeeded or failed) and not
+/// seen yet. A pending charge that settles later is news then. The first answer after
+/// connecting counts as seen, so an old failure never shows up as news.
 struct StripeWatch: Equatable, Sendable {
-    /// Everything created up to here has been seen.
-    var seenUntil: Date?
+    /// IDs of settled charges you've seen; `nil` until the first answer.
+    var seen: Set<String>?
 
-    /// Charges newer than `seenUntil`. The first call only sets the mark.
-    mutating func news(in charges: [StripeCharge]) -> [StripeCharge] {
-        guard let seenUntil else {
-            self.seenUntil = charges.map(\.created).max() ?? Date.distantPast
-            return []
-        }
-        return charges.filter { $0.created > seenUntil }.sorted { $0.created > $1.created }
+    private static func settled(_ charges: [StripeCharge]) -> [StripeCharge] {
+        charges.filter { $0.status != .pending }
     }
 
-    /// You looked at the tab.
-    mutating func acknowledge(_ charges: [StripeCharge], now: Date) {
-        seenUntil = max(charges.map(\.created).max() ?? now, seenUntil ?? .distantPast)
+    /// Settled charges not seen yet, newest first. The first call only marks what's there.
+    mutating func news(in charges: [StripeCharge]) -> [StripeCharge] {
+        guard let seen else {
+            self.seen = Set(Self.settled(charges).map(\.id))
+            return []
+        }
+        return Self.settled(charges).filter { !seen.contains($0.id) }.sorted { $0.created > $1.created }
+    }
+
+    /// You looked: everything settled in `charges` is seen. IDs that left the window are forgotten.
+    mutating func acknowledge(_ charges: [StripeCharge]) {
+        let current = Set(charges.map(\.id))
+        seen = (seen ?? []).intersection(current).union(Self.settled(charges).map(\.id))
     }
 
     /// What the closed notch shows: the newest failure, and what came in, each when switched on.
