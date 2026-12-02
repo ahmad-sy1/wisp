@@ -23,6 +23,8 @@ wisp.app
 | `Wisp/GitHub` | `GitHubStore`; `Core`: the API client, models and radar logic (no UI, unit tested) |
 | `Wisp/WHOOP` | `WhoopStore`; `Core`: the OAuth steps, the API client and the parsers (no UI, unit tested) |
 | `Wisp/Vercel` | `VercelStore`; `Core`: the API client, the parsers, and the watch that tells what's new (no UI, unit tested) |
+| `Wisp/Integrations` (keyed) | `KeyedPoller`, `KeyedServiceViews` (the Settings page of board 23, the Home tile of board 16); `Core/KeyedService.swift`: the read-only requester and the poll plan (unit tested) |
+| `Wisp/Calcom` | `CalcomStore`; `Core`: the client, the parser and the schedule that says when the countdown shows (no UI, unit tested) |
 | `Wisp/Docker` | `DockerStore`; `Core`: HTTP over the engine's Unix socket, the parsers, and the tracker that turns events into crashes (no UI, unit tested) |
 | `Wisp/Integrations` | `Core`: the catalog behind *Add integration*, what the Manage window and the Integrations list show (no UI, unit tested) |
 | `Wisp/Agenda` | `AgendaStore` (EventKit, today's events, shifts) and `WeatherStore` (Open-Meteo) |
@@ -181,6 +183,19 @@ Vercel REST ◄─ VercelClient (token) ◄─ VercelStore (one pending wake-up)
 - **`VercelStore`** keeps the token in the Keychain and one pending `DispatchWorkItem`, 60 s or 5 s away (`VercelWatch.interval`). Sleep and a sleeping screen cancel it; waking schedules one in 3 s. A refused token stops it until you paste a new one. The tab exists once Vercel is added, so the token can be pasted in it.
 - **The closed notch**: `deployFailed` after a failed run, `deployLive` before music, `deployBuilding` after a run going. The build's timer is `StatusWings.rightTimer`: a `TimelineView` once a second, only while it shows; its width is measured for *00:00* so the notch doesn't grow while it counts.
 
+## Keyed services: Cal.com
+
+```
+Cal.com API v2 ◄─ CalcomClient (KeyedRequester, GET only) ◄─ CalcomStore ◄─ KeyedPoller (KeyedPollPlan)
+                                                               ├── CalcomTab, CalcomToolbar, CalcomHomeItem
+                                                               ├── CalcomPage (KeyedSettingsPage, board 23)
+                                                               └── CalcomSchedule → countdown → closed notch
+```
+
+- `Wisp/Calcom/Core` and `Wisp/Integrations/Core/KeyedService.swift` are free of UI and compiled by the tests.
+- **The countdown** is one `DispatchWorkItem` at `CalcomSchedule.nextChange`: the moment a booking comes within ten minutes, then once a minute while it shows. Nothing is pending when no booking is coming.
+- **The closed notch**: `bookingSoon` right after the departure countdown, urgent: a meeting about to start is the kind of thing the notch is for.
+
 ## Departure assistant
 
 `Wisp/Departure/Core` holds the logic, free of clock, network and UI. `DepartureEngine.plan` turns calendar events and settings into the one trip that matters (or none), `nextWake` says when that can next change, and `resolve` turns the providers' answers into one `DepartureOutput`: what to show, in which colour, how many minutes, which alternatives. `RoutineDetector` fills in the location of repeating events that have none, and `EventLocation` tells a place from a video call. Providers sit behind `TravelProvider`, `RainProvider` and `PlaceLookup`, with mocks.
@@ -230,7 +245,7 @@ Vercel REST ◄─ VercelClient (token) ◄─ VercelStore (one pending wake-up)
 
 ## Performance rules
 
-- Closed: no timers, no animations, nothing redrawn, with these exceptions: the clipboard history checks the pasteboard's change count once a second (see [Clipboard](#clipboard)), and a connected GitHub account has one pending wake-up (see [CI & PR radar](#ci--pr-radar)); so does a home address (see [Departure assistant](#departure-assistant)), a connected WHOOP account sleeps 30 minutes between rounds (see [WHOOP](#whoop)), and a connected Vercel account asks every minute, every 5 s during a build (see [Vercel](#vercel)); all can be switched off. The only other background work is event-driven (the hook socket, the IMAP IDLE connection, the Now Playing bridge, Docker's event stream).
+- Closed: no timers, no animations, nothing redrawn, with these exceptions: the clipboard history checks the pasteboard's change count once a second (see [Clipboard](#clipboard)), and a connected GitHub account has one pending wake-up (see [CI & PR radar](#ci--pr-radar)); so does a home address (see [Departure assistant](#departure-assistant)), a connected WHOOP account sleeps 30 minutes between rounds (see [WHOOP](#whoop)), a connected Vercel account asks every minute, every 5 s during a build (see [Vercel](#vercel)), and a keyed service asks every 5 minutes, only while one of its closed-notch statuses is on (see [INTEGRATIONS.md](INTEGRATIONS.md#keyed-services-stripe-and-the-ones-that-follow)); all can be switched off. The only other background work is event-driven (the hook socket, the IMAP IDLE connection, the Now Playing bridge, Docker's event stream).
 - Open: views that tick (the session timer, the music progress) use `TimelineView(.periodic)` at one update per second or once a minute, and only exist while their tab is visible.
 - A running focus session redraws its ring and time once a second, in the tab and on the closed notch. Nothing runs before or after a session.
 - The live spectrum and the music wings are the exception: they move while music plays, because that is what they are for. The audio tap only runs while one of them is on screen and music plays (music behind a focus session or a status in the closed notch's list counts as off screen): about 3–4 % CPU for the Release build (the FFT itself is a fraction of that; the rest is drawing). Bars are drawn in a single `Canvas`, and only the views that draw them observe `SpectrumLevels`, so nothing else redraws 30 times a second. Measure in Release: a Debug build is several times slower.
