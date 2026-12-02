@@ -72,7 +72,8 @@ final class StripeStore: ObservableObject {
             status = .rejected(since: since)
             return
         }
-        status = .connecting
+        // Accepted before: connected until Stripe says otherwise (nothing may ask with the notch closed).
+        status = .connected
         poller.setHasKey(true)
         settingsChanged()
     }
@@ -111,7 +112,8 @@ final class StripeStore: ObservableObject {
             UserDefaults.standard.removeObject(forKey: Key.seen)
             placeTabOnce()
         }
-        status = .connecting
+        // *Test* just proved the key works.
+        status = .connected
         poller.setHasKey(true)
         poller.askNow()
         settingsChanged()
