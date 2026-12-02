@@ -89,3 +89,17 @@ final class N8nClientTests: XCTestCase {
         }
     }
 }
+
+final class N8nPagingTests: XCTestCase {
+    func testFollowsTheCursorBackToMidnight() async throws {
+        let first = #"{"data":[{"id":"9","status":"success","startedAt":"2026-12-02T12:00:00Z","workflowId":"w1"}],"nextCursor":"c2"}"#
+        let second = #"{"data":[{"id":"8","status":"error","startedAt":"2026-12-01T12:00:00Z","workflowId":"w1"}],"nextCursor":"c3"}"#
+        let transport = KeyedFakeTransport([
+            "/api/v1/executions?limit=100": (200, first), "/api/v1/executions?limit=100&cursor=c2": (200, second),
+        ])
+        let client = N8nClient(server: URL(string: "http://localhost:5678")!, key: "k", transport: transport)
+        let runs = try await client.executions(since: Date(timeIntervalSince1970: 1_796_166_000))
+        XCTAssertEqual(runs.map(\.id), ["9", "8"])
+        XCTAssertEqual(transport.requests.count, 2, "stops once a page reaches before midnight")
+    }
+}

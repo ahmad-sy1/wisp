@@ -41,6 +41,8 @@ final class N8nStore: ObservableObject {
     private var client: N8nClient?
     private var watch = N8nWatch()
     private lazy var poller = KeyedPoller { [weak self] in await self?.sync() }
+    /// Runs whose reason was asked for, found or not: the full run data is fetched once.
+    private var askedWhy: Set<String> = []
     private var subscriptions: Set<AnyCancellable> = []
 
     private enum Key {
@@ -93,7 +95,8 @@ final class N8nStore: ObservableObject {
             return .failed(String(localized: "No n8n at \(N8nServer.label(address)). Is it running?"))
         }
         if !typed.isEmpty || status != .connected || address != server { store(key, server: address) }
-        return .works(String(localized: "The key works · \(count) workflows"))
+        return .works(
+            count == 1 ? String(localized: "The key works · 1 workflow") : String(localized: "The key works · \(count) workflows"))
     }
 
     private func store(_ key: String, server address: URL) {
@@ -108,6 +111,7 @@ final class N8nStore: ObservableObject {
             workflows = nil
             executions = []
             failures = [:]
+            askedWhy = []
             watch = N8nWatch()
             UserDefaults.standard.removeObject(forKey: Key.seen)
         }
@@ -129,6 +133,7 @@ final class N8nStore: ObservableObject {
         workflows = nil
         executions = []
         failures = [:]
+        askedWhy = []
         newFailures = []
         watch = N8nWatch()
         lastSync = nil
@@ -146,7 +151,7 @@ final class N8nStore: ObservableObject {
         guard let client else { return }
         do {
             async let flows = client.workflows()
-            async let runs = client.executions()
+            async let runs = client.executions(since: Calendar.current.startOfDay(for: Date()))
             let (list, history) = try await (flows, runs)
             guard self.client?.key == client.key, self.client?.server == client.server else { return }
             status = .connected
@@ -161,8 +166,12 @@ final class N8nStore: ObservableObject {
             publishAlerts()
             // Why each shown failure happened, asked once per run.
             let shown = N8nSummary(workflows: list, executions: history, now: Date()).rows.map(\.last)
-            for run in shown where run.status == .failed && failures[run.id] == nil {
-                if let failure = try? await client.failure(of: run) { failures[run.id] = failure }
+            for run in shown where run.status == .failed && !askedWhy.contains(run.id) {
+                askedWhy.insert(run.id)
+                let failure = try? await client.failure(of: run)
+                // Another server meanwhile: run IDs restart at 1 there, so this answer isn't theirs.
+                guard self.client?.server == client.server, self.client?.key == client.key else { return }
+                if let failure { failures[run.id] = failure }
             }
         } catch KeyedServiceError.rejected {
             guard self.client?.key == client.key else { return }

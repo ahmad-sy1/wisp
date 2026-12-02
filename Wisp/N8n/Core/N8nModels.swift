@@ -126,6 +126,7 @@ enum N8nParser {
             let createdAt: String?
         }
         let data: [Execution]
+        let nextCursor: String?
     }
 
     private struct Detail: Decodable {
@@ -149,12 +150,18 @@ enum N8nParser {
     }
 
     static func executions(_ data: Data) throws -> [N8nExecution] {
-        try JSONDecoder().decode(Executions.self, from: data).data.compactMap { execution in
+        try executionPage(data).executions
+    }
+
+    static func executionPage(_ data: Data) throws -> (executions: [N8nExecution], nextCursor: String?) {
+        let wire = try JSONDecoder().decode(Executions.self, from: data)
+        let executions = wire.data.compactMap { execution -> N8nExecution? in
             guard let started = KeyedDate.parse(execution.startedAt ?? execution.createdAt) else { return nil }
             return N8nExecution(
                 id: execution.id, workflowID: execution.workflowId, status: N8nExecution.Status(execution.status),
                 mode: execution.mode ?? "", started: started)
         }
+        return (executions, wire.nextCursor)
     }
 
     static func failure(_ data: Data) throws -> N8nFailure? {

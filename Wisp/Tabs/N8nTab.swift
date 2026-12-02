@@ -63,7 +63,9 @@ struct N8nTab: View {
 
     private func footer(_ summary: N8nSummary) -> String {
         guard let last = summary.lastRun else { return String(localized: "No runs today") }
-        return String(localized: "of \(summary.runs) runs · last \(last.clockTime)")
+        return summary.runs == 1
+            ? String(localized: "of 1 run · last \(last.clockTime)")
+            : String(localized: "of \(summary.runs) runs · last \(last.clockTime)")
     }
 
     private func openN8nSettings() {

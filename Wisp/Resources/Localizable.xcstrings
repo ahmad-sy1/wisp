@@ -5981,6 +5981,16 @@
         }
       }
     },
+    "The key works · 1 workflow" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sleutel werkt · 1 workflow"
+          }
+        }
+      }
+    },
     "The last %lld texts you copied, stored only on this Mac. Passwords and one-time codes that apps mark as such are never kept." : {
       "localizations" : {
         "nl" : {
@@ -7367,6 +7377,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "van %lld runs · laatste %@"
+          }
+        }
+      }
+    },
+    "of 1 run · last %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "van 1 run · laatste %@"
           }
         }
       }
