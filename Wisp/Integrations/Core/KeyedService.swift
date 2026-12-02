@@ -87,12 +87,17 @@ struct KeyedPollPlan: Equatable, Sendable {
 
 enum KeyedDate {
     /// ISO 8601 with or without fractional seconds ("2026-12-02T09:00:00.000Z").
+    // ISO8601DateFormatter is thread-safe; made once, not per date.
+    nonisolated(unsafe) private static let fractional: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter
+    }()
+    nonisolated(unsafe) private static let whole = ISO8601DateFormatter()
+
     static func parse(_ text: String?) -> Date? {
         guard let text else { return nil }
-        let fractional = ISO8601DateFormatter()
-        fractional.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        if let date = fractional.date(from: text) { return date }
-        return ISO8601DateFormatter().date(from: text)
+        return fractional.date(from: text) ?? whole.date(from: text)
     }
 
     /// Midnight today in `calendar`'s time zone.
