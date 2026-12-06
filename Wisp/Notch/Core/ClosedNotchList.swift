@@ -9,6 +9,7 @@ enum ClosedNotchSlot: Int, CaseIterable, Comparable, Sendable {
     case deployFailed
     case dockerCrashed
     case dockerUnhealthy
+    case paymentFailed
     case emailBounced
     case review
     case comments
@@ -17,6 +18,7 @@ enum ClosedNotchSlot: Int, CaseIterable, Comparable, Sendable {
     case ciRunning
     case deployBuilding
     case dockerStarting
+    case paymentReceived
     case mail
 
     static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
@@ -26,8 +28,10 @@ enum ClosedNotchSlot: Int, CaseIterable, Comparable, Sendable {
     /// their turn.
     var isUrgent: Bool {
         switch self {
-        case .focus, .departure, .ciFailed, .deployFailed, .dockerCrashed, .dockerUnhealthy, .emailBounced, .review, .comments: true
-        case .deployLive, .music, .ciRunning, .deployBuilding, .dockerStarting, .mail: false
+        case .focus, .departure, .ciFailed, .deployFailed, .dockerCrashed, .dockerUnhealthy, .paymentFailed, .emailBounced, .review,
+            .comments:
+            true
+        case .deployLive, .music, .ciRunning, .deployBuilding, .dockerStarting, .paymentReceived, .mail: false
         }
     }
 }

@@ -66,7 +66,7 @@ final class Preferences: ObservableObject {
 
     /// Integration tabs whose service isn't connected: they don't exist yet, not even in
     /// Settings → Notch. Set by the integrations themselves; not saved.
-    @Published var unavailableTabs: Set<WispTab> = [.whoop, .docker, .vercel, .resend]
+    @Published var unavailableTabs: Set<WispTab> = [.whoop, .docker, .vercel, .stripe, .resend]
 
     /// Every tab that can be shown, in order.
     var availableTabs: [WispTab] { tabOrder.filter { !unavailableTabs.contains($0) } }

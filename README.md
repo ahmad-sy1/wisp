@@ -40,6 +40,7 @@ The notch is the one bit of screen you never use. wisp turns it into a quiet das
 - **GitHub**: your open pull requests with the state of their checks, requested reviews and your contribution graph. The closed notch stays empty until something matters: a run going, a failed job, a review request, a new comment.
 - **WHOOP**: today's recovery with the last week of scores, last night's sleep by stage and today's strain, in a tab of its own that appears once you connect.
 - **Vercel**: the latest deploy of each project, a build's timer on the closed notch, and a failed deploy's build log with *Redeploy*. A failure peeks with the error; a production deploy that goes live says so for ten seconds.
+- **Stripe**: today's revenue (or the week's), the latest payments and why one failed, a Home tile, and a red status on the closed notch when a payment fails. Read-only, with a restricted key.
 - **Resend**: the emails your app sent in the last 24 hours and whether each arrived or bounced, a Home tile, and an orange *Bounce* on the closed notch. Read-only.
 - **Docker**: your Compose projects with a dot per container, a container's last log lines, and restart, start, stop, a shell and the full logs one click away. A crashed container peeks with its error; unhealthy containers and a starting project show on the closed notch. OrbStack, Docker Desktop, Colima and Rancher Desktop all work.
 - **Clipboard**: the last 20 texts you copied, searchable, one click to copy again. Stored only on your Mac; passwords and one-time codes are never kept.
@@ -95,6 +96,12 @@ The notch is the one bit of screen you never use. wisp turns it into a quiet das
 </tr>
 <tr>
 <td colspan="2" align="center"><sub>Focus history in Settings: streaks, a year of days, tasks and sessions (sample data)</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/media/stripe.png" alt="The Stripe tab"></td>
+</tr>
+<tr>
+<td colspan="2" align="center"><sub>Stripe: today's revenue and the latest payments (Stripe test mode)</sub></td>
 </tr>
 <tr>
 <td colspan="2"><img src="docs/media/resend.png" alt="The Resend tab"></td>
@@ -164,6 +171,7 @@ Open **Settings**: click the notch, then the sliders icon on the right. On a ful
 | **GitHub** | the GitHub tab and closed-notch states | *Settings → Integrations → Add integration*, then GitHub: use your `gh` login with one click, or add a token. It is stored in the Keychain only. |
 | **Docker** | the Docker tab, the crash peek and closed-notch states | *Integrations → Add integration → Docker*. Nothing to fill in: wisp finds the engine's socket; *Settings → Docker* picks another source and what may reach the notch. |
 | **Vercel** | the Deploys tab, the failure peek and closed-notch states | *Integrations → Add integration → Vercel*, then paste a [token](https://vercel.com/account/settings/tokens) in the Deploys tab or under *Manage*. It is stored in the Keychain only. *Redeploy* needs a token that may deploy. |
+| **Stripe** | the Stripe tab, its Home tile and closed-notch states | *Integrations → Add integration → Stripe*, then paste a [restricted key](https://dashboard.stripe.com/apikeys) with Read on Charges under *Settings → Stripe* and press *Test*. It is stored in the Keychain only; a secret key is refused. The tab starts switched off: turn it on under *Settings → Notch*. |
 | **Resend** | the Resend tab, its Home tile and the bounce status | *Integrations → Add integration → Resend*, then paste an [API key](https://resend.com/api-keys) with Full access (a sending-only key can't read emails) under *Settings → Resend* and press *Test*. It is stored in the Keychain only. The tab starts switched off: turn it on under *Settings → Notch*. |
 | **WHOOP** | the WHOOP tab | WHOOP only hands out data to a registered app, so you make your own once at [developer-dashboard.whoop.com](https://developer-dashboard.whoop.com) with redirect URL `wisp://oauth/whoop` and the scopes `read:recovery`, `read:sleep`, `read:cycles`, `read:profile` and `offline`. Enter its client ID and secret under *Integrations → Add integration → WHOOP*; *Connect* opens WHOOP's sign-in in your browser. Everything is stored in the Keychain only. |
 | **Accent colour** | buttons, unread dots, highlights | Blue, green, orange or purple. |
@@ -212,7 +220,7 @@ The details are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/INT
 
 ## Privacy
 
-wisp has no servers and no analytics. It connects to Gmail, GitHub, NS, WHOOP, Vercel and Resend only after you add them, talks to Docker only through its socket on your Mac, and reads Now Playing, your calendar and your Claude Code sessions locally on your Mac. Your calendar is only read and never leaves the Mac; for the weather, only the coordinates of the place you chose go to Open-Meteo. The live spectrum analyses the sound on your Mac and never records, stores or sends it. Tool output and file contents from Claude Code never reach the app: `wisp-hook` strips them before forwarding. Your WHOOP scores are only kept in memory and never leave the Mac. Passwords are stored in the macOS Keychain and nowhere else.
+wisp has no servers and no analytics. It connects to Gmail, GitHub, NS, WHOOP, Vercel, Stripe and Resend only after you add them, talks to Docker only through its socket on your Mac, and reads Now Playing, your calendar and your Claude Code sessions locally on your Mac. Your calendar is only read and never leaves the Mac; for the weather, only the coordinates of the place you chose go to Open-Meteo. The live spectrum analyses the sound on your Mac and never records, stores or sends it. Tool output and file contents from Claude Code never reach the app: `wisp-hook` strips them before forwarding. Your WHOOP scores are only kept in memory and never leave the Mac. Passwords are stored in the macOS Keychain and nowhere else.
 
 ## Credits
 

@@ -96,7 +96,7 @@ private struct ManageWindow: View {
                 vercel.username.map { String(localized: "Connected as \($0) · token ending in \(vercel.tokenSuffix)") }
                 ?? String(localized: "Connected")
             account = ManageAccount(isConnected: vercel.hasConnection, health: health, summary: summary)
-        case .github, .docker, .resend:
+        case .github, .docker, .stripe, .resend:
             account = ManageAccount()
         }
     }
@@ -292,7 +292,7 @@ private struct ManageWindow: View {
         case .ns: departure.setNSKey(nil)
         case .whoop: whoop.disconnect()
         case .vercel: vercel.disconnect()
-        case .github, .docker, .resend: break
+        case .github, .docker, .stripe, .resend: break
         }
         values = [:]
         phase = .idle
@@ -331,7 +331,7 @@ private struct ManageWindow: View {
         case .vercel:
             let token = (entered[ManageSpec.keyField] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             check = await vercel.connect(token: token)
-        case .github, .docker, .resend:
+        case .github, .docker, .stripe, .resend:
             check = .unreachable
         }
         return spec.phase(after: check)
