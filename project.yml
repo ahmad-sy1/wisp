@@ -118,6 +118,7 @@ targets:
       - path: Wisp/Docker/Core
       - path: Wisp/Vercel/Core
       - path: Wisp/Stripe/Core
+      - path: Wisp/Resend/Core
       - path: Wisp/Focus/Core
       - path: Wisp/Support/HTTPTransport.swift
       - path: Wisp/Support/LogText.swift

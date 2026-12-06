@@ -55,6 +55,12 @@ enum IntegrationConnections {
         result[.stripe] = .make(
             isStored: stripe.hasKey, isReady: stripe.status == .connected, problem: stripeProblem,
             detail: stripe.isTestMode ? String(localized: "Connected · test mode") : String(localized: "Connected"))
+        let resendStore = ResendStore.shared
+        var resendProblem: String?
+        if case .rejected = resendStore.status { resendProblem = String(localized: "Key refused · paste a new one") }
+        result[.resend] = .make(
+            isStored: resendStore.hasKey, isReady: resendStore.status == .connected, problem: resendProblem,
+            detail: String(localized: "Connected"))
         #if DEBUG
             // `-pretendNotConnected '("ns")'` for snapshots of a row that still needs setting up.
             for name in UserDefaults.standard.stringArray(forKey: "pretendNotConnected") ?? [] {

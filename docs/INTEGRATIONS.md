@@ -14,6 +14,7 @@ Golden rule: **check the official documentation when you build or change an inte
 | Docker | ✓ live | nothing: the engine's Unix socket on this Mac |
 | Vercel | ✓ live | a personal token |
 | Stripe | ✓ live | a restricted key with Read on Charges |
+| Resend | ✓ live | an API key with Full access (read-only use) |
 | Agenda | ✓ live | macOS Calendar access (EventKit) |
 | Weather | ✓ live | nothing (Open-Meteo, no key) |
 | System info | ✓ live | nothing; Location access only to show the Wi-Fi name |
@@ -151,6 +152,15 @@ Docs: <https://docs.stripe.com/api/charges/list>, <https://docs.stripe.com/keys#
 - **Key**: a restricted key (`rk_live_…` or `rk_test_…`) from <https://dashboard.stripe.com/apikeys> with Read on Charges (board 23 also names Balance and PaymentIntents, for later). A secret key (`sk_…`) is refused before anything is sent: it could change or refund things. `rk_test_` shows *Test mode*.
 - **Reading**: `GET /v1/charges?limit=100&created[gte]=<six days ago at midnight>`, following `has_more` with `starting_after`, five pages (500 charges) at most; beyond that the revenue shows *≥*. Revenue is what succeeded minus what was refunded, in the currency most of the range's charges use (other currencies aren't converted). A failure shows its `failure_code` in words (*card declined*).
 - **Closed notch**: a payment that failed since you last looked (red *Stripe* and the amount, urgent; on by default), and money that came in (green *Stripe* and *+$20*, calm; off by default). What you've seen is `stripeSeenCharges`: the IDs of settled charges of the last seven days, nothing else. A pending charge (SEPA, ACH) that fails later is news then. Looking is the tab or the Home tile on screen, *Settings → Stripe*, or (with the tab off) a click on the Stripe status; the panel opening for something else is not.
+
+## Resend
+
+Docs: <https://resend.com/docs/api-reference/emails/list-emails>
+
+- **Key**: an API key from <https://resend.com/api-keys> with Full access, because a key with sending access only can't list emails (Resend answers 401). wisp still only reads: `GET /emails?limit=1` checks it.
+- **Reading**: `GET /emails?limit=100`, following `has_more` with `after=<last id>` while the page still reaches into the last 24 hours, three pages at most. `created_at` comes as `2026-12-02 00:08:13.577000+00`. `last_event` is the outcome: `delivered`, `opened` and `clicked` are *Delivered*; `bounced` is *Bounced*; `failed`, `suppressed` and `canceled` count as bounced too; `complained` is *Spam*; the rest is *Sending*.
+- **Closed notch**: orange *Bounce* with how many bounced since you last looked (urgent, on by default). What you've seen is `resendSeenBounces`, email IDs only. Looking is the tab or the Home tile on screen, *Settings → Resend*, or (with the tab off) a click on the status.
+- **Testing**: send test mail only to `delivered@resend.dev` and `bounced@resend.dev`.
 
 ## Planned: Notion
 

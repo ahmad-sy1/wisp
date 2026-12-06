@@ -25,6 +25,7 @@ wisp.app
 | `Wisp/Vercel` | `VercelStore`; `Core`: the API client, the parsers, and the watch that tells what's new (no UI, unit tested) |
 | `Wisp/Integrations` (keyed) | `KeyedPoller`, `KeyedServiceViews` (the Settings page of board 23, the Home tile of board 16); `Core/KeyedService.swift`: the read-only requester and the poll plan (unit tested) |
 | `Wisp/Stripe` | `StripeStore`; `Core`: the client, the parser, the summary per range and the watch that tells what's new (no UI, unit tested) |
+| `Wisp/Resend` | `ResendStore`; `Core`: the client, the parser, the 24-hour summary and the watch for new bounces (no UI, unit tested) |
 | `Wisp/Docker` | `DockerStore`; `Core`: HTTP over the engine's Unix socket, the parsers, and the tracker that turns events into crashes (no UI, unit tested) |
 | `Wisp/Integrations` | `Core`: the catalog behind *Add integration*, what the Manage window and the Integrations list show (no UI, unit tested) |
 | `Wisp/Agenda` | `AgendaStore` (EventKit, today's events, shifts) and `WeatherStore` (Open-Meteo) |
@@ -197,6 +198,19 @@ Stripe REST ◄─ StripeClient (KeyedRequester, GET only) ◄─ StripeStore �
 - **The tab** is available once Stripe is added or has a key, and is switched off the first time a key is stored (Settings → Notch turns it on). Closed-notch statuses follow their own switches, not the tab; with the tab off, a click on one opens Home.
 - **The closed notch**: `paymentFailed` with the urgent alerts (after a failed deploy and Docker), `paymentReceived` with the calm ones before mail. `StatusWings.Icon.none` draws only words, as board 22 does.
 
+## Keyed services: Resend
+
+```
+Resend REST ◄─ ResendClient (KeyedRequester, GET only) ◄─ ResendStore ◄─ KeyedPoller (KeyedPollPlan)
+                                                             ├── ResendTab, ResendToolbar, ResendHomeItem
+                                                             ├── ResendPage (KeyedSettingsPage, board 23)
+                                                             └── ResendWatch → bounces → closed notch
+```
+
+- `Wisp/Resend/Core` and `Wisp/Integrations/Core/KeyedService.swift` are free of UI and compiled by the tests. `KeyedPoller` asks when the tab or tile shows, and in the background only while *Bounces in closed notch* is on.
+- **The tab** is available once Resend is added or has a key, and switched off the first time a key is stored. The bounce status follows its own switch, not the tab; with the tab off, a click on it opens Home.
+- **The closed notch**: `emailBounced` with the urgent alerts, after Docker. `StatusWings.Icon.none` draws only words, as board 22 does.
+
 ## Departure assistant
 
 `Wisp/Departure/Core` holds the logic, free of clock, network and UI. `DepartureEngine.plan` turns calendar events and settings into the one trip that matters (or none), `nextWake` says when that can next change, and `resolve` turns the providers' answers into one `DepartureOutput`: what to show, in which colour, how many minutes, which alternatives. `RoutineDetector` fills in the location of repeating events that have none, and `EventLocation` tells a place from a video call. Providers sit behind `TravelProvider`, `RainProvider` and `PlaceLookup`, with mocks.
@@ -246,7 +260,7 @@ Stripe REST ◄─ StripeClient (KeyedRequester, GET only) ◄─ StripeStore �
 
 ## Performance rules
 
-- Closed: no timers, no animations, nothing redrawn, with these exceptions: the clipboard history checks the pasteboard's change count once a second (see [Clipboard](#clipboard)), and a connected GitHub account has one pending wake-up (see [CI & PR radar](#ci--pr-radar)); so does a home address (see [Departure assistant](#departure-assistant)), a connected WHOOP account sleeps 30 minutes between rounds (see [WHOOP](#whoop)), a connected Vercel account asks every minute, every 5 s during a build (see [Vercel](#vercel)), and a keyed service such as Stripe asks every 5 minutes, only while one of its closed-notch statuses is on (see [Keyed services](#keyed-services-stripe)); all can be switched off. The only other background work is event-driven (the hook socket, the IMAP IDLE connection, the Now Playing bridge, Docker's event stream).
+- Closed: no timers, no animations, nothing redrawn, with these exceptions: the clipboard history checks the pasteboard's change count once a second (see [Clipboard](#clipboard)), and a connected GitHub account has one pending wake-up (see [CI & PR radar](#ci--pr-radar)); so does a home address (see [Departure assistant](#departure-assistant)), a connected WHOOP account sleeps 30 minutes between rounds (see [WHOOP](#whoop)), a connected Vercel account asks every minute, every 5 s during a build (see [Vercel](#vercel)), and a keyed service such as Stripe or Resend asks every 5 minutes, only while one of its closed-notch statuses is on (see [Keyed services](#keyed-services-stripe)); all can be switched off. The only other background work is event-driven (the hook socket, the IMAP IDLE connection, the Now Playing bridge, Docker's event stream).
 - Open: views that tick (the session timer, the music progress) use `TimelineView(.periodic)` at one update per second or once a minute, and only exist while their tab is visible.
 - A running focus session redraws its ring and time once a second, in the tab and on the closed notch. Nothing runs before or after a session.
 - The live spectrum and the music wings are the exception: they move while music plays, because that is what they are for. The audio tap only runs while one of them is on screen and music plays (music behind a focus session or a status in the closed notch's list counts as off screen): about 3–4 % CPU for the Release build (the FFT itself is a fraction of that; the rest is drawing). Bars are drawn in a single `Canvas`, and only the views that draw them observe `SpectrumLevels`, so nothing else redraws 30 times a second. Measure in Release: a Debug build is several times slower.

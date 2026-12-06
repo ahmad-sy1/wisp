@@ -63,6 +63,7 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [17.4](../design/boards/17.4-vercel-peek-failed.png) | peek: a deploy failed |
 | [16 (tiles)](../design/boards/16-home-tiles.png) | Home: tiles for Stripe, Cal.com, n8n, Resend and Notion |
 | [17 (Stripe)](../design/boards/17-stripe.png) | Stripe: revenue today and the latest payments |
+| [18 (Resend)](../design/boards/18-resend.png) | Resend: the last 24 hours, delivered and bounced |
 | [22](../design/boards/22-closed-notch-integrations.png) | closed notch: Stripe, Resend, Cal.com and n8n statuses |
 | [23](../design/boards/23-settings-integrations.png) | Settings: a keyed integration (Stripe) with its key, *Test* and switches |
 | [18](../design/boards/18-settings-focus-history.png) | Settings: Focus → History |
@@ -451,6 +452,10 @@ These boards were numbered 16–23 by the canvas export, next to the older 16–
 **Home (16)**: a tile is *Stripe · today* in grey, the amount at 20 pt bold, and *1 failed* in red (or *2 succeeded*) on the right. Home still has 1–4 places (board 11.1), so a tile takes one of them; board 16's 3 × 2 grid with *+ Add tile* isn't built. *Show tile on Home* in Settings adds the tile at the end, or in the last place when Home is full.
 
 **Closed notch (22)**: only words, no icon: red *Stripe* with the amount for a failed payment (urgent, until you look), green *Stripe* with *+$20* for money that came in (calm, off by default).
+
+## Resend (boards 16, 18 (Resend), 22, 23)
+
+The board's header row (*Resend · Last 24 hours*, *All · Bounced*) is the tab bar's row, so the tabs stay and *Last 24 hours* with the switch sits on the right. A 140 pt card counts *Sent*, *Delivered* (green) and *Bounced* (orange); the other card lists the two newest emails: the subject in bold, *to address · time*, and a thin *Bounced* or *Delivered* capsule. The Home tile is *Resend · 24 h*, how many went out, and *1 bounced* in orange. The closed notch shows orange *Bounce* and the count. Settings → Resend is board 23's page with an API key and two checkboxes.
 
 ## Language
 

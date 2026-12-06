@@ -16,6 +16,7 @@ struct TabContent: View {
         case .docker: DockerTab(store: .shared, openSettings: openSettings)
         case .vercel: VercelTab(store: .shared, openSettings: openSettings)
         case .stripe: StripeTab(store: .shared, openSettings: openSettings)
+        case .resend: ResendTab(store: .shared, openSettings: openSettings)
         case .focus: FocusTab(focus: .shared, openSettings: openSettings)
         case .clipboard: ClipboardTab(clipboard: .shared)
         case .notes: NotesTab(notes: .shared)

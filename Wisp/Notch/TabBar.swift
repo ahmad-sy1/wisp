@@ -52,6 +52,8 @@ struct TabBar: View {
                         .padding(.trailing, 10)
                 } else if model.tab == .stripe {
                     StripeToolbar(store: .shared)
+                } else if model.tab == .resend {
+                    ResendToolbar(store: .shared)
                         .padding(.trailing, 4)
                 } else if model.tab == .music {
                     MusicToolbar()

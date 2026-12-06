@@ -1,7 +1,7 @@
 import Foundation
 
 enum IntegrationID: String, Sendable {
-    case gmail, github, ns, whoop, docker, vercel, stripe
+    case gmail, github, ns, whoop, docker, vercel, stripe, resend
 }
 
 /// What a service said about credentials that were not stored yet.
@@ -127,6 +127,17 @@ enum IntegrationCatalog {
             notchPreview: String(localized: "Stripe · $20.00 failed"),
             connectWith: String(localized: "Restricted key"), setupMinutes: 2,
             keywords: ["payments", "betalingen", "revenue", "omzet", "money", "geld", "charges"], hasOptions: true),
+        IntegrationInfo(
+            id: .resend, name: "Resend", letters: "R", tint: 0xFFFFFF, category: .developer,
+            summary: String(localized: "Sent emails, delivered or bounced"),
+            details: String(
+                localized:
+                    "The emails your app sent in the last 24 hours, whether each was delivered or bounced, and an orange status on the closed notch when one bounces. Read-only."
+            ),
+            vendor: "Resend",
+            notchPreview: String(localized: "Bounce · 1"),
+            connectWith: String(localized: "API key"), setupMinutes: 1,
+            keywords: ["email", "mail", "e-mail", "transactional", "bounce", "delivery", "smtp"], hasOptions: true),
     ]
 
     /// The chips to offer: everything, what's added, and each category that has a service.

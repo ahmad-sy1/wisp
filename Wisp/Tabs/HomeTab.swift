@@ -73,6 +73,7 @@ struct HomeTab: View {
         case .github: GitHubItem(place: place)
         case .music: HomeMusicItem(place: place)
         case .stripe: StripeHomeItem(place: place)
+        case .resend: ResendHomeItem(place: place)
         }
     }
 }
