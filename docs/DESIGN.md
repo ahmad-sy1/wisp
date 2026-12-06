@@ -62,10 +62,12 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [17.3](../design/boards/17.3-vercel-closed-notch.png) | closed notch: building, failed, production live |
 | [17.4](../design/boards/17.4-vercel-peek-failed.png) | peek: a deploy failed |
 | [16 (tiles)](../design/boards/16-home-tiles.png) | Home: tiles for Stripe, Cal.com, n8n, Resend and Notion |
+| [17 (Stripe)](../design/boards/17-stripe.png) | Stripe: revenue today and the latest payments |
+| [18 (Resend)](../design/boards/18-resend.png) | Resend: the last 24 hours, delivered and bounced |
 | [19](../design/boards/19-calcom.png) | Cal.com: the next booking with Join, and the ones after it |
 | [22](../design/boards/22-closed-notch-integrations.png) | closed notch: Stripe, Resend, Cal.com and n8n statuses |
-| [23](../design/boards/23-settings-integrations.png) | Settings: a keyed integration (Stripe) with its key, *Test* and switches; the others follow it |
-| [18](../design/boards/18-settings-focus-history.png) | Settings: Focus → History (the ··· menu per session is planned) |
+| [23](../design/boards/23-settings-integrations.png) | Settings: a keyed integration (Stripe) with its key, *Test* and switches |
+| [18](../design/boards/18-settings-focus-history.png) | Settings: Focus → History |
 | [18.1](../design/boards/18.1-settings-focus-setup.png) | Settings: Focus → Setup: goal, streak days, *Clear history…* |
 
 ## App icon
@@ -199,7 +201,8 @@ History (board 18), worked out when the page draws:
 | Numbers | four cards: *This week* (and the difference with last week so far, or *So far* in the first week), *Daily average* (*last 30 days*, or fewer days for a younger history), *Current streak* (*goal 2h · Mon–Fri*, or *25m a day · …* without a goal) and *Longest streak* (*95 active days*). Label 12 pt grey, value 20 pt bold, line 11.5 pt grey |
 | Heatmap | 52 weeks, Monday at the top, a column per week, square cells sized to the card (about 7 pt, 2 pt apart, radius 1.5); month names above the column where a month starts (not over a half month at the left edge), *M W F* on the left. Five levels: `control` for none, then the accent at 30, 50, 75 and 100 % (100 % at or above the goal, or 25 minutes without one). Coming days are left out. The chosen day has a white outline; a click chooses another. Below: *Tue 1 Dec · 48m · 2 sessions* and *Less ▪▪▪▪ Goal* (*25m* without a goal) |
 | Tasks | *Week · Month · Year* (the calendar week, month or year so far); each task with *6 sessions*, the time, and a 3 pt bar against the biggest task. *No focus in this period* when empty |
-| Day | the chosen day and its total; a row per session: *09:10–09:35*, the task, the time. Stopped early reads *23 of 25m* in grey. Sessions kept before the end time was stored show their start plus the focused time. *No focus this day* when empty. The ··· menu (change the task, delete) is the next step |
+| Day | the chosen day and its total; a row per session: the task (13 pt) with *09:10–09:35* below it (11.5 pt grey), the time on the right, and a grey ···. The board puts the times in front on one line; below the task, a long task name keeps its room next to *23 of 25m*. Stopped early reads *23 of 25m* in grey. Sessions kept before the end time was stored show their start plus the focused time. *No focus this day* when empty |
+| ··· | *Change task…* opens a popover (no board): the task field, for a session that came from an app the checkbox *Always for Xcode · wisp* (it becomes your own rule in Setup, replacing a learned one), *Cancel* and *Save*. *Delete* asks first; the time comes off the day |
 
 Setup (board 18.1) keeps the timer settings and the task rules, and adds:
 
@@ -438,6 +441,22 @@ Like Docker, the tab drops the 28 pt header of board 11.3; it follows the newer 
 A deploy's detail (17.1) takes the tab bar's row like Docker's: *website* and *Production · main*, the state, commit, duration and what is live now, *Redeploy*, *Commit*, *Open in browser*, and the build log's last lines. Not connected (17.2), the tab has a token field with *Connect* and *Get token*; that's why Vercel's tab exists as soon as Vercel is added, not only once connected as board 11.3 says. A token Vercel stops accepting shows 11.3's *signed wisp out* card; *Reconnect* brings back the token field.
 
 The closed notch: a spinner with the build's time (it counts each second while it shows), a red cloud with *fail* until you open the tab, and a green cloud with *live* for ten seconds after a production deploy went live. A preview that gets ready stays quiet.
+
+## Keyed integrations (boards 16, 17 (Stripe), 22, 23)
+
+These boards were numbered 16–23 by the canvas export, next to the older 16–18 boards; the file names tell them apart (`16-home-tiles`, `17-stripe`, …).
+
+**Settings (23)**: the page has its own build, not `SettingsPage`: a 17 pt title, a grey line on what wisp does and doesn't do, and the status as a thin capsule top right (*Connected · test mode* in green). One card holds the key (*Restricted key* in bold, a black field, *Test*, help text in grey); a second card holds checkboxes, as on the board, not the switches of the older pages. A grey note under it says how often wisp checks. Not on the board and added: the result of *Test* under the field, and *Remove key* in red under the help text.
+
+**Tab (17)**: the board's header row (*Stripe* with *Test mode*, *Today · 7 days* on the right) is the tab bar's row, so the tabs stay on the left and *Test mode* with the switch sits on the right as a toolbar. A 180 pt card with *Revenue today*, the amount at 29 pt bold and *2 succeeded · 1 failed* in green and red, and a card with up to three payments: a dot, the amount in bold, *Succeeded · Visa 4242* or *Failed · card declined*, and the time (the weekday for *7 days*).
+
+**Home (16)**: a tile is *Stripe · today* in grey, the amount at 20 pt bold, and *1 failed* in red (or *2 succeeded*) on the right. Home still has 1–4 places (board 11.1), so a tile takes one of them; board 16's 3 × 2 grid with *+ Add tile* isn't built. *Show tile on Home* in Settings adds the tile at the end, or in the last place when Home is full.
+
+**Closed notch (22)**: only words, no icon: red *Stripe* with the amount for a failed payment (urgent, until you look), green *Stripe* with *+$20* for money that came in (calm, off by default).
+
+## Resend (boards 16, 18 (Resend), 22, 23)
+
+The board's header row (*Resend · Last 24 hours*, *All · Bounced*) is the tab bar's row, so the tabs stay and *Last 24 hours* with the switch sits on the right. A 140 pt card counts *Sent*, *Delivered* (green) and *Bounced* (orange); the other card lists the two newest emails: the subject in bold, *to address · time*, and a thin *Bounced* or *Delivered* capsule. The Home tile is *Resend · 24 h*, how many went out, and *1 bounced* in orange. The closed notch shows orange *Bounce* and the count. Settings → Resend is board 23's page with an API key and two checkboxes.
 
 ## Cal.com (boards 16, 19, 22, 23)
 

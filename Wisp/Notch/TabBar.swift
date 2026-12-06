@@ -50,6 +50,10 @@ struct TabBar: View {
                 } else if model.tab == .vercel {
                     VercelToolbar(store: .shared)
                         .padding(.trailing, 10)
+                } else if model.tab == .stripe {
+                    StripeToolbar(store: .shared)
+                } else if model.tab == .resend {
+                    ResendToolbar(store: .shared)
                 } else if model.tab == .calcom {
                     CalcomToolbar(store: .shared)
                         .padding(.trailing, 4)

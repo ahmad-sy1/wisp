@@ -49,6 +49,18 @@ enum IntegrationConnections {
         result[.vercel] = .make(
             isStored: vercel.hasConnection, isReady: vercel.status == .connected, problem: vercelProblem,
             detail: vercel.username.map { String(localized: "Connected · \($0)") } ?? String(localized: "Connected"))
+        let stripe = StripeStore.shared
+        var stripeProblem: String?
+        if case .rejected = stripe.status { stripeProblem = String(localized: "Key refused · paste a new one") }
+        result[.stripe] = .make(
+            isStored: stripe.hasKey, isReady: stripe.status == .connected, problem: stripeProblem,
+            detail: stripe.isTestMode ? String(localized: "Connected · test mode") : String(localized: "Connected"))
+        let resendStore = ResendStore.shared
+        var resendProblem: String?
+        if case .rejected = resendStore.status { resendProblem = String(localized: "Key refused · paste a new one") }
+        result[.resend] = .make(
+            isStored: resendStore.hasKey, isReady: resendStore.status == .connected, problem: resendProblem,
+            detail: String(localized: "Connected"))
         let calcomStore = CalcomStore.shared
         var calcomProblem: String?
         if case .rejected = calcomStore.status { calcomProblem = String(localized: "Key refused · paste a new one") }

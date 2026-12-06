@@ -12,7 +12,7 @@ final class IntegrationCatalogTests: XCTestCase {
         XCTAssertEqual(IntegrationCatalog.listing(added: [], filter: .added, query: "").ordered, [])
         XCTAssertEqual(
             IntegrationCatalog.listing(added: [], filter: .category(.developer), query: "").ordered.map(\.id),
-            [.github, .docker, .vercel])
+            [.github, .docker, .vercel, .resend])
     }
 
     func testSearchFindsNamesAndWordsPeopleUse() {
@@ -25,7 +25,11 @@ final class IntegrationCatalogTests: XCTestCase {
     func testChipsOnlyOfferCategoriesThatHaveAService() {
         let filters = IntegrationCatalog.filters()
         XCTAssertTrue(filters.contains(.category(.developer)))
-        XCTAssertFalse(filters.contains(.category(.business)))
+        XCTAssertTrue(filters.contains(.category(.business)), "Stripe is a business service")
+        for category in IntegrationCategory.allCases {
+            let hasService = IntegrationCatalog.all.contains { $0.category == category }
+            XCTAssertEqual(filters.contains(.category(category)), hasService, "\(category)")
+        }
         XCTAssertEqual(IntegrationCatalog.count(added: [.ns], filter: .added), 1)
     }
 

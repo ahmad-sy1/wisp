@@ -181,6 +181,16 @@
         }
       }
     },
+    "%lld bounced" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld gebounced"
+          }
+        }
+      }
+    },
     "%lld comments" : {
       "localizations" : {
         "nl" : {
@@ -247,6 +257,26 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld delivered" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld afgeleverd"
+          }
+        }
+      }
+    },
+    "%lld failed" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mislukt"
           }
         }
       }
@@ -501,6 +531,16 @@
         }
       }
     },
+    "%lld succeeded" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld gelukt"
+          }
+        }
+      }
+    },
     "%lld tabs on" : {
       "localizations" : {
         "nl" : {
@@ -707,6 +747,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "25m per dag · %@"
+          }
+        }
+      }
+    },
+    "7 days" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 dagen"
           }
         }
       }
@@ -971,6 +1021,26 @@
         }
       }
     },
+    "Also saves it as a task rule in Setup" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaart het ook als taakregel onder Instellen"
+          }
+        }
+      }
+    },
+    "Always for %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altijd voor %@"
+          }
+        }
+      }
+    },
     "Always on" : {
       "localizations" : {
         "nl" : {
@@ -1217,6 +1287,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechtsonder"
+          }
+        }
+      }
+    },
+    "Bounce" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bounce"
+          }
+        }
+      }
+    },
+    "Bounce · 1" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bounce · 1"
+          }
+        }
+      }
+    },
+    "Bounced" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebounced"
+          }
+        }
+      }
+    },
+    "Bounces in closed notch" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bounces in dichte notch"
           }
         }
       }
@@ -1477,6 +1587,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas een taak aan die de timer raadde en wisp onthoudt hem voor die app of dat project."
+          }
+        }
+      }
+    },
+    "Change task" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taak wijzigen"
+          }
+        }
+      }
+    },
+    "Change task…" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taak wijzigen…"
           }
         }
       }
@@ -1951,6 +2081,16 @@
         }
       }
     },
+    "Connected · test mode" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbonden · testmodus"
+          }
+        }
+      }
+    },
     "Connected · waiting for data" : {
       "localizations" : {
         "nl" : {
@@ -2101,6 +2241,26 @@
         }
       }
     },
+    "Couldn't reach Resend. Check your connection and try again." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kon Resend niet bereiken. Controleer je verbinding en probeer het opnieuw."
+          }
+        }
+      }
+    },
+    "Couldn't reach Stripe. Check your connection and try again." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kon Stripe niet bereiken. Controleer je verbinding en probeer het opnieuw."
+          }
+        }
+      }
+    },
     "Couldn't reach Vercel." : {
       "localizations" : {
         "nl" : {
@@ -2211,6 +2371,26 @@
         }
       }
     },
+    "Create in Resend → API Keys with Full access: a key with sending access only can't read emails. Stored in the Keychain on this Mac only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak aan in Resend → API Keys met Full access: een sleutel die alleen mag versturen kan geen mails lezen. Alleen bewaard in de sleutelhanger van deze Mac."
+          }
+        }
+      }
+    },
+    "Create in Stripe → API keys → custom permissions, with Read on Balance, Charges and PaymentIntents. Stored in the Keychain on this Mac only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak aan in Stripe → API-sleutels → aangepaste rechten, met Lezen op Balance, Charges en PaymentIntents. Alleen bewaard in de sleutelhanger van deze Mac."
+          }
+        }
+      }
+    },
     "Created" : {
       "localizations" : {
         "nl" : {
@@ -2307,6 +2487,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwijderen"
+          }
+        }
+      }
+    },
+    "Delete this session?" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze sessie verwijderen?"
+          }
+        }
+      }
+    },
+    "Delivered" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afgeleverd"
           }
         }
       }
@@ -2587,6 +2787,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mislukt"
+          }
+        }
+      }
+    },
+    "Failed payments in closed notch" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mislukte betalingen in dichte notch"
+          }
+        }
+      }
+    },
+    "Failed · %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mislukt · %@"
           }
         }
       }
@@ -3221,6 +3441,16 @@
         }
       }
     },
+    "Its time comes off the day's total. This can't be undone." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De tijd gaat van het dagtotaal af. Dit kan niet ongedaan worden gemaakt."
+          }
+        }
+      }
+    },
     "Join" : {
       "localizations" : {
         "nl" : {
@@ -3287,6 +3517,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taal & uiterlijk"
+          }
+        }
+      }
+    },
+    "Last 24 hours" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afgelopen 24 uur"
           }
         }
       }
@@ -3591,6 +3831,16 @@
         }
       }
     },
+    "More" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meer"
+          }
+        }
+      }
+    },
     "More tabs" : {
       "localizations" : {
         "nl" : {
@@ -3717,6 +3967,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nieuwe mail · 2 ongelezen"
+          }
+        }
+      }
+    },
+    "New payments in closed notch" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe betalingen in dichte notch"
           }
         }
       }
@@ -3871,6 +4131,16 @@
         }
       }
     },
+    "No emails in the last 24 hours" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen mails in de afgelopen 24 uur"
+          }
+        }
+      }
+    },
     "No engine found yet" : {
       "localizations" : {
         "nl" : {
@@ -3927,6 +4197,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geen open pull requests"
+          }
+        }
+      }
+    },
+    "No payments this week" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen betalingen deze week"
+          }
+        }
+      }
+    },
+    "No payments today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vandaag geen betalingen"
           }
         }
       }
@@ -4067,6 +4357,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notities"
+          }
+        }
+      }
+    },
+    "Nothing bounced" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niets gebounced"
           }
         }
       }
@@ -4551,6 +4851,16 @@
         }
       }
     },
+    "Pending" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In behandeling"
+          }
+        }
+      }
+    },
     "Permission" : {
       "localizations" : {
         "nl" : {
@@ -4811,12 +5121,52 @@
         }
       }
     },
+    "Read-only. wisp never creates, changes or refunds anything." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen lezen. wisp maakt, wijzigt of restitueert nooit iets."
+          }
+        }
+      }
+    },
+    "Read-only. wisp never sends, changes or deletes anything." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen lezen. wisp verstuurt, wijzigt of verwijdert nooit iets."
+          }
+        }
+      }
+    },
     "Ready" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klaar"
+          }
+        }
+      }
+    },
+    "Recent emails" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recente mails"
+          }
+        }
+      }
+    },
+    "Recent payments" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recente betalingen"
           }
         }
       }
@@ -5011,6 +5361,26 @@
         }
       }
     },
+    "Resend refused this key. A key with sending access only can't read emails: use full access." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resend weigert deze sleutel. Een sleutel die alleen mag versturen kan geen mails lezen: gebruik Full access."
+          }
+        }
+      }
+    },
+    "Resend · 24 h" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resend · 24 u"
+          }
+        }
+      }
+    },
     "Reset" : {
       "localizations" : {
         "nl" : {
@@ -5061,12 +5431,52 @@
         }
       }
     },
+    "Restricted key" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beperkte sleutel"
+          }
+        }
+      }
+    },
     "Retry" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opnieuw"
+          }
+        }
+      }
+    },
+    "Revenue today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omzet vandaag"
+          }
+        }
+      }
+    },
+    "Revenue today and failed payments" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omzet vandaag en mislukte betalingen"
+          }
+        }
+      }
+    },
+    "Revenue · 7 days" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omzet · 7 dagen"
           }
         }
       }
@@ -5317,6 +5727,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gekozen"
+          }
+        }
+      }
+    },
+    "Sending" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderweg"
+          }
+        }
+      }
+    },
+    "Sent" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verstuurd"
+          }
+        }
+      }
+    },
+    "Sent emails, delivered or bounced" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verstuurde mails, afgeleverd of gebounced"
           }
         }
       }
@@ -5631,6 +6071,16 @@
         }
       }
     },
+    "Spam" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spam"
+          }
+        }
+      }
+    },
     "Spectrum" : {
       "localizations" : {
         "nl" : {
@@ -5841,12 +6291,62 @@
         }
       }
     },
+    "Stripe refused this key, or it may not read Charges." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stripe weigert deze sleutel, of hij mag Charges niet lezen."
+          }
+        }
+      }
+    },
+    "Stripe · $20.00 failed" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stripe · $ 20,00 mislukt"
+          }
+        }
+      }
+    },
+    "Stripe · today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stripe · vandaag"
+          }
+        }
+      }
+    },
     "Subscribe to the “Ns-App” product and copy the primary key." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abonneer je op het product “Ns-App” en kopieer de primary key."
+          }
+        }
+      }
+    },
+    "Succeeded" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelukt"
+          }
+        }
+      }
+    },
+    "Succeeded · %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelukt · %@"
           }
         }
       }
@@ -5951,12 +6451,42 @@
         }
       }
     },
+    "Test mode" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testmodus"
+          }
+        }
+      }
+    },
+    "That's a secret key, which can change things. Create a restricted key with Read permissions only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dat is een geheime sleutel, die dingen kan wijzigen. Maak een beperkte sleutel met alleen leesrechten."
+          }
+        }
+      }
+    },
     "The clipboard history is off in Settings." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "De klembordgeschiedenis staat uit in Instellingen."
+          }
+        }
+      }
+    },
+    "The emails your app sent in the last 24 hours, whether each was delivered or bounced, and an orange status on the closed notch when one bounces. Read-only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De mails die je app de afgelopen 24 uur verstuurde, of ze aankwamen of bouncten, en een oranje status in de dichte notch als er een bouncet. Alleen lezen."
           }
         }
       }
@@ -5977,6 +6507,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De sleutel werkt · %@"
+          }
+        }
+      }
+    },
+    "The key works · live mode" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sleutel werkt · live"
+          }
+        }
+      }
+    },
+    "The key works · test mode" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sleutel werkt · testmodus"
           }
         }
       }
@@ -6177,6 +6727,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vandaag · %@"
+          }
+        }
+      }
+    },
+    "Today's revenue, the latest payments and a red status on the closed notch when one fails. Read-only, with a restricted key." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De omzet van vandaag, de laatste betalingen en een rode status in de dichte notch als er een mislukt. Alleen lezen, met een beperkte sleutel."
           }
         }
       }
@@ -6961,6 +7521,16 @@
         }
       }
     },
+    "card declined" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kaart geweigerd"
+          }
+        }
+      }
+    },
     "clear" : {
       "localizations" : {
         "nl" : {
@@ -7047,6 +7617,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "exit %lld"
+          }
+        }
+      }
+    },
+    "expired card" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kaart verlopen"
           }
         }
       }
@@ -7181,6 +7761,26 @@
         }
       }
     },
+    "incorrect CVC" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "onjuiste CVC"
+          }
+        }
+      }
+    },
+    "insufficient funds" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "onvoldoende saldo"
+          }
+        }
+      }
+    },
     "just now" : {
       "localizations" : {
         "nl" : {
@@ -7291,6 +7891,16 @@
         }
       }
     },
+    "no reason given" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "geen reden opgegeven"
+          }
+        }
+      }
+    },
     "now" : {
       "localizations" : {
         "nl" : {
@@ -7367,6 +7977,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "vorige deploy"
+          }
+        }
+      }
+    },
+    "processing error" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "verwerkingsfout"
           }
         }
       }
@@ -7478,6 +8098,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "onweer met hagel"
+          }
+        }
+      }
+    },
+    "to %@ · %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aan %@ · %@"
           }
         }
       }

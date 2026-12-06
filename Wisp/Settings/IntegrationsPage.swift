@@ -12,6 +12,8 @@ struct IntegrationsPage: View {
     /// Docker's row says whether the engine runs.
     @ObservedObject private var docker = DockerStore.shared
     @ObservedObject private var vercel = VercelStore.shared
+    @ObservedObject private var stripe = StripeStore.shared
+    @ObservedObject private var resendStore = ResendStore.shared
     @ObservedObject private var calcomStore = CalcomStore.shared
     @ObservedObject private var navigation = SettingsNavigation.shared
     @State private var removing: IntegrationInfo?
@@ -93,6 +95,8 @@ struct IntegrationsPage: View {
         case .whoop: WhoopStore.shared.disconnect()
         case .docker: DockerStore.shared.stop()
         case .vercel: VercelStore.shared.disconnect()
+        case .stripe: StripeStore.shared.disconnect()
+        case .resend: ResendStore.shared.disconnect()
         case .calcom: CalcomStore.shared.disconnect()
         }
     }

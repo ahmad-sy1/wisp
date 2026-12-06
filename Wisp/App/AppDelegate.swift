@@ -38,6 +38,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         startWhoop()
         startDocker(notch: notch)
         startVercel(notch: notch)
+        StripeStore.shared.attach(to: notch)
+        ResendStore.shared.attach(to: notch)
         CalcomStore.shared.attach(to: notch)
         ClipboardStore.shared.start()
         startHotKey(notch: notch)
