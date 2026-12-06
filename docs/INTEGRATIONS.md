@@ -13,6 +13,7 @@ Golden rule: **check the official documentation when you build or change an inte
 | WHOOP | ✓ live | your own WHOOP developer app, then sign in with WHOOP |
 | Docker | ✓ live | nothing: the engine's Unix socket on this Mac |
 | Vercel | ✓ live | a personal token |
+| Stripe | ✓ live | a restricted key with Read on Charges |
 | Agenda | ✓ live | macOS Calendar access (EventKit) |
 | Weather | ✓ live | nothing (Open-Meteo, no key) |
 | System info | ✓ live | nothing; Location access only to show the Wi-Fi name |
@@ -132,6 +133,24 @@ Docs: <https://developer.whoop.com/docs/developing/oauth>, <https://developer.wh
 - **How often**: every 60 s, every 5 s while something is queued or building; nothing while the Mac sleeps or the screen is off, and once 3 s after waking. Opening the tab asks at once.
 - **What's new**: the first answer only sets the scene. After that, a newest deploy that turns `ERROR` peeks once (the failures you've seen are saved in `vercelSeenFailures`, IDs only), and a production deploy that turns `READY` shows *live* for ten seconds.
 - **Writing**, only after a click: *Redeploy* is `POST /v13/deployments?forceNew=1` with `name`, `deploymentId` and, for production, `target: production`.
+
+## Keyed services (Stripe, and the ones that follow)
+
+Services wisp reads with one key share `Wisp/Integrations/Core/KeyedService.swift` and `KeyedPoller`:
+
+- **Requests** go through `KeyedRequester`, which only sends GET (and a read-only search where a service needs POST for it). 2xx is an answer, 401 and 403 mean the key was refused, anything else is *try again later*.
+- **The key** is entered under *Settings → <service>* and checked with *Test*; it is stored in the Keychain only when the service accepts it. A 401 or 403 later stops the checks and shows since when.
+- **How often** (`KeyedPollPlan`): every 60 s while the tab or the Home tile shows, every 5 minutes with the notch closed only while one of its closed-notch statuses is switched on, never while the Mac sleeps or the screen is off or locked (each ends on its own: a screen that wakes on the lock screen waits for unlocking), and once 3 s after waking. Opening the tab again within 20 s doesn't ask again. With the statuses off and the notch closed it costs 0 % CPU.
+- **What's new**: the first answer after connecting only sets the mark, so nothing old shows up as news; opening the tab counts as having looked.
+- **Live testing**: a debug build reads `WISP_<SERVICE>_KEY` from its environment (for example `WISP_STRIPE_KEY`) and keeps it in memory only, never in the Keychain. `-<service>Demo YES` shows made-up data without a key.
+
+## Stripe
+
+Docs: <https://docs.stripe.com/api/charges/list>, <https://docs.stripe.com/keys#limit-access>
+
+- **Key**: a restricted key (`rk_live_…` or `rk_test_…`) from <https://dashboard.stripe.com/apikeys> with Read on Charges (board 23 also names Balance and PaymentIntents, for later). A secret key (`sk_…`) is refused before anything is sent: it could change or refund things. `rk_test_` shows *Test mode*.
+- **Reading**: `GET /v1/charges?limit=100&created[gte]=<six days ago at midnight>`, following `has_more` with `starting_after`, five pages (500 charges) at most; beyond that the revenue shows *≥*. Revenue is what succeeded minus what was refunded, in the currency most of the range's charges use (other currencies aren't converted). A failure shows its `failure_code` in words (*card declined*).
+- **Closed notch**: a payment that failed since you last looked (red *Stripe* and the amount, urgent; on by default), and money that came in (green *Stripe* and *+$20*, calm; off by default). What you've seen is `stripeSeenCharges`: the IDs of settled charges of the last seven days, nothing else. A pending charge (SEPA, ACH) that fails later is news then. Looking is the tab or the Home tile on screen, *Settings → Stripe*, or (with the tab off) a click on the Stripe status; the panel opening for something else is not.
 
 ## Planned: Notion
 

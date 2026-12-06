@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Stripe (boards 16, 17, 22, 23): revenue for today or the last seven days and the latest payments in a tab of its own (off until you switch it on in Settings → Notch), a Home tile, and Settings → Stripe with the restricted key, *Test* and the switches. A failed payment shows on the closed notch until you look; new payments can too (off by default). Read-only: wisp refuses a secret key and only sends GET requests
 - Focus history, step 4: each session in Settings → Focus → History has a ··· menu to change its task (and, with *Always for …*, make it the rule for that app or project) or delete it
 - Focus history, step 3 (boards 18, 18.1): Settings → Focus has *History · Setup*. History shows this week, the 30-day average, the current and longest streak, a year of days as a heatmap, your tasks per week, month or year, and the sessions of a day (*See history ›* in the notch opens it on that day). Setup adds a daily goal (Off by default, a suggestion after seven days), the weekdays a streak counts on, and *Clear history…*
 - Focus history, step 2 (boards 4.1, 4.2): today's summary in the Focus tab bar is a button to a Week page with a bar per day, a goal line, this week against last week, and the chosen day's tasks; *‹ Timer* goes back. The Focus history boards are in `design/boards`
