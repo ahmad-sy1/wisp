@@ -15,6 +15,7 @@ Golden rule: **check the official documentation when you build or change an inte
 | Vercel | ✓ live | a personal token |
 | Stripe | ✓ live | a restricted key with Read on Charges |
 | Resend | ✓ live | an API key with Full access (read-only use) |
+| Cal.com | ✓ live | an API key (read-only use) |
 | Agenda | ✓ live | macOS Calendar access (EventKit) |
 | Weather | ✓ live | nothing (Open-Meteo, no key) |
 | System info | ✓ live | nothing; Location access only to show the Wi-Fi name |
@@ -161,6 +162,14 @@ Docs: <https://resend.com/docs/api-reference/emails/list-emails>
 - **Reading**: `GET /emails?limit=100`, following `has_more` with `after=<last id>` while the page still reaches into the last 24 hours, three pages at most. `created_at` comes as `2026-12-02 00:08:13.577000+00`. `last_event` is the outcome: `delivered`, `opened` and `clicked` are *Delivered*; `bounced` is *Bounced*; `failed`, `suppressed` and `canceled` count as bounced too; `complained` is *Spam*; the rest is *Sending*.
 - **Closed notch**: orange *Bounce* with how many bounced since you last looked (urgent, on by default). What you've seen is `resendSeenBounces`, email IDs only. Looking is the tab or the Home tile on screen, *Settings → Resend*, or (with the tab off) a click on the status.
 - **Testing**: send test mail only to `delivered@resend.dev` and `bounced@resend.dev`.
+
+## Cal.com
+
+Docs: <https://cal.com/docs/api-reference/v2/bookings/get-all-bookings>
+
+- **Key**: an API key from <https://app.cal.com/settings/developer/api-keys>. `GET /v2/me` checks it and gives the name for Settings. Every request sends `cal-api-version: 2024-08-13`.
+- **Reading**: `GET /v2/bookings?status=upcoming&take=10&sortStart=asc`. Cancelled and rejected bookings are left out. The title drops Cal.com's *between host and attendee* (and its Dutch, German and Spanish versions). *Join* is `meetingUrl` (or `location` when it is a web address); the place is named from the link (Cal Video, Zoom, Google Meet, Teams, Whereby) or is the location's text.
+- **Closed notch**: from ten minutes before a booking until five minutes after it began, *10 min* (then *now*) with a blue *Join* when there is a video link. It needs no polling: one wake-up when a booking comes within ten minutes, one a minute while it shows. Polling every 5 minutes with the notch closed only keeps the list fresh while this is on.
 
 ## Planned: Notion
 

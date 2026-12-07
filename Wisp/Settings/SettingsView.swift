@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The pages of the Settings window (boards 10.1–10.6, 10.10).
 enum SettingsPageID: String, CaseIterable, Identifiable {
-    case general, notch, integrations, agenda, departure, github, docker, stripe, resend, music, focus
+    case general, notch, integrations, agenda, departure, github, docker, stripe, resend, calcom, music, focus
 
     var id: String { rawValue }
 
@@ -17,6 +17,7 @@ enum SettingsPageID: String, CaseIterable, Identifiable {
         case .docker: "Docker"
         case .stripe: "Stripe"
         case .resend: "Resend"
+        case .calcom: "Cal.com"
         case .music: String(localized: "Music")
         case .focus: String(localized: "Focus")
         }
@@ -29,6 +30,7 @@ enum SettingsPageID: String, CaseIterable, Identifiable {
         case .docker: .docker
         case .stripe: .stripe
         case .resend: .resend
+        case .calcom: .calcom
         case .gmail, .ns, .whoop, .vercel: nil
         }
     }
@@ -48,6 +50,7 @@ enum SettingsPageID: String, CaseIterable, Identifiable {
         case .docker: WispTab.docker.symbol
         case .stripe: WispTab.stripe.symbol
         case .resend: WispTab.resend.symbol
+        case .calcom: WispTab.calcom.symbol
         case .music: "music.note"
         case .focus: "timer"
         }
@@ -199,6 +202,7 @@ struct SettingsView: View {
         case .docker: DockerPage(store: .shared)
         case .stripe: StripePage(store: .shared)
         case .resend: ResendPage(store: .shared)
+        case .calcom: CalcomPage(store: .shared)
         case .music: MusicPage(spectrum: .shared)
         case .focus: FocusPage(focus: .shared)
         }

@@ -74,6 +74,7 @@ struct HomeTab: View {
         case .music: HomeMusicItem(place: place)
         case .stripe: StripeHomeItem(place: place)
         case .resend: ResendHomeItem(place: place)
+        case .calcom: CalcomHomeItem(place: place)
         }
     }
 }

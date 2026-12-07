@@ -35,7 +35,7 @@ struct ManageSpec: Equatable, Sendable {
             return [ManageSpec.clientIDField, ManageSpec.clientSecretField].allSatisfy {
                 !(values[$0] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             }
-        case .github, .docker, .stripe, .resend:
+        case .github, .docker, .stripe, .resend, .calcom:
             return false
         }
     }
@@ -142,7 +142,7 @@ extension IntegrationCatalog {
                 rejectedMessage: String(localized: "Vercel rejected this token. Check that it hasn't expired and paste it again."),
                 unreachableMessage: String(localized: "Couldn't reach Vercel. Check your connection and try again."),
                 failureField: ManageSpec.keyField)
-        case .github, .docker, .stripe, .resend:
+        case .github, .docker, .stripe, .resend, .calcom:
             return nil
         }
     }

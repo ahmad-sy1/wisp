@@ -54,6 +54,8 @@ struct TabBar: View {
                     StripeToolbar(store: .shared)
                 } else if model.tab == .resend {
                     ResendToolbar(store: .shared)
+                } else if model.tab == .calcom {
+                    CalcomToolbar(store: .shared)
                         .padding(.trailing, 4)
                 } else if model.tab == .music {
                     MusicToolbar()

@@ -711,6 +711,16 @@
         }
       }
     },
+    "10 min · Join" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 min · Deelnemen"
+          }
+        }
+      }
+    },
     "16 characters" : {
       "localizations" : {
         "nl" : {
@@ -1251,6 +1261,16 @@
         }
       }
     },
+    "Bookings within 10 min in closed notch" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boekingen binnen 10 min in dichte notch"
+          }
+        }
+      }
+    },
     "Bottom left" : {
       "localizations" : {
         "nl" : {
@@ -1417,6 +1437,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CONTRIBUTIONS"
+          }
+        }
+      }
+    },
+    "Cal.com refused this key. Check that it hasn't expired." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cal.com weigert deze sleutel. Controleer of hij niet verlopen is."
+          }
+        }
+      }
+    },
+    "Cal.com · next" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cal.com · volgende"
           }
         }
       }
@@ -2171,6 +2211,16 @@
         }
       }
     },
+    "Couldn't reach Cal.com. Check your connection and try again." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kon Cal.com niet bereiken. Controleer je verbinding en probeer het opnieuw."
+          }
+        }
+      }
+    },
     "Couldn't reach Gmail. Check your connection and try again." : {
       "localizations" : {
         "nl" : {
@@ -2307,6 +2357,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Maak een app-wachtwoord"
+          }
+        }
+      }
+    },
+    "Create in Cal.com → Settings → Developer → API keys. Stored in the Keychain on this Mac only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak aan in Cal.com → Settings → Developer → API keys. Alleen bewaard in de sleutelhanger van deze Mac."
           }
         }
       }
@@ -3391,6 +3451,16 @@
         }
       }
     },
+    "Join" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deelnemen"
+          }
+        }
+      }
+    },
     "Keep a clipboard history" : {
       "localizations" : {
         "nl" : {
@@ -3871,6 +3941,16 @@
         }
       }
     },
+    "New bookings show up here." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe boekingen verschijnen hier."
+          }
+        }
+      }
+    },
     "New comments" : {
       "localizations" : {
         "nl" : {
@@ -3931,12 +4011,52 @@
         }
       }
     },
+    "Next · %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgende · %@"
+          }
+        }
+      }
+    },
+    "Next · today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgende · vandaag"
+          }
+        }
+      }
+    },
+    "Next · tomorrow" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgende · morgen"
+          }
+        }
+      }
+    },
     "No battery" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geen batterij"
+          }
+        }
+      }
+    },
+    "No bookings coming up" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen boekingen gepland"
           }
         }
       }
@@ -4251,6 +4371,16 @@
         }
       }
     },
+    "Nothing else planned" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verder niets gepland"
+          }
+        }
+      }
+    },
     "Nothing found for “%@”." : {
       "localizations" : {
         "nl" : {
@@ -4487,6 +4617,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open :%@"
+          }
+        }
+      }
+    },
+    "Open Cal.com" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cal.com openen"
           }
         }
       }
@@ -4967,6 +5107,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Regen tot %@"
+          }
+        }
+      }
+    },
+    "Read-only. wisp never books, moves or cancels anything." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen lezen. wisp boekt, verplaatst of annuleert nooit iets."
           }
         }
       }
@@ -6351,6 +6501,16 @@
         }
       }
     },
+    "The key works · %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sleutel werkt · %@"
+          }
+        }
+      }
+    },
     "The key works · live mode" : {
       "localizations" : {
         "nl" : {
@@ -6781,6 +6941,16 @@
         }
       }
     },
+    "Upcoming" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hierna"
+          }
+        }
+      }
+    },
     "Use GitHub CLI login" : {
       "localizations" : {
         "nl" : {
@@ -7201,6 +7371,26 @@
         }
       }
     },
+    "Your next bookings and who they're with, a Join key when there's a video link, and a countdown on the closed notch ten minutes before one starts. Read-only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je volgende boekingen en met wie, een knop om deel te nemen als er een videolink is, en een aftelling in de dichte notch tien minuten voor er een begint. Alleen lezen."
+          }
+        }
+      }
+    },
+    "Your next bookings, with Join" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je volgende boekingen, met deelnemen"
+          }
+        }
+      }
+    },
     "Your notes show up here." : {
       "localizations" : {
         "nl" : {
@@ -7537,6 +7727,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "over %@"
+          }
+        }
+      }
+    },
+    "in %lld d" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "over %lld d"
+          }
+        }
+      }
+    },
+    "in %lld h %lld min" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "over %lld u %lld min"
+          }
+        }
+      }
+    },
+    "in %lld min" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "over %lld min"
           }
         }
       }
@@ -8058,6 +8278,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "wisp-hook ontbreekt in de app."
+          }
+        }
+      }
+    },
+    "with %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "met %@"
           }
         }
       }

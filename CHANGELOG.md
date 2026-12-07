@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Cal.com (boards 16, 19, 22, 23): your next booking with *Join* when it has a video link, and the ones after it, in a tab of its own (off until you switch it on in Settings → Notch), a Home tile, and Settings → Cal.com with the API key, *Test* and the switches. Ten minutes before a booking the closed notch counts down with a blue *Join*. Read-only: wisp never books, moves or cancels
 - Resend (boards 16, 18, 22, 23): the emails your app sent in the last 24 hours with *Delivered* or *Bounced*, in a tab of its own (off until you switch it on in Settings → Notch), a Home tile, and Settings → Resend with the API key, *Test* and the switches. A bounce shows an orange *Bounce* on the closed notch until you look. Read-only: wisp never sends mail
 - Stripe (boards 16, 17, 22, 23): revenue for today or the last seven days and the latest payments in a tab of its own (off until you switch it on in Settings → Notch), a Home tile, and Settings → Stripe with the restricted key, *Test* and the switches. A failed payment shows on the closed notch until you look; new payments can too (off by default). Read-only: wisp refuses a secret key and only sends GET requests
 - Focus history, step 4: each session in Settings → Focus → History has a ··· menu to change its task (and, with *Always for …*, make it the rule for that app or project) or delete it

@@ -61,6 +61,12 @@ enum IntegrationConnections {
         result[.resend] = .make(
             isStored: resendStore.hasKey, isReady: resendStore.status == .connected, problem: resendProblem,
             detail: String(localized: "Connected"))
+        let calcomStore = CalcomStore.shared
+        var calcomProblem: String?
+        if case .rejected = calcomStore.status { calcomProblem = String(localized: "Key refused · paste a new one") }
+        result[.calcom] = .make(
+            isStored: calcomStore.hasKey, isReady: calcomStore.status == .connected, problem: calcomProblem,
+            detail: String(localized: "Connected"))
         #if DEBUG
             // `-pretendNotConnected '("ns")'` for snapshots of a row that still needs setting up.
             for name in UserDefaults.standard.stringArray(forKey: "pretendNotConnected") ?? [] {
