@@ -19,17 +19,20 @@ struct N8nClient: Sendable {
     static let maxPages = 5
 
     /// The newest runs, newest first, back to `since` (today's midnight), up to `maxPages` of 100.
-    func executions(since start: Date = .distantFuture) async throws -> [N8nExecution] {
+    /// `isCut` says there were more.
+    func executions(since start: Date = .distantFuture) async throws -> (runs: [N8nExecution], isCut: Bool) {
         var all: [N8nExecution] = []
         var cursor: String?
         for _ in 0..<Self.maxPages {
             let path = "/executions?limit=100" + (cursor.map { "&cursor=\($0)" } ?? "")
             let page = try N8nParser.executionPage(try await requester.get(url(path)))
             all += page.executions
-            guard let next = page.nextCursor, let oldest = page.executions.map(\.started).min(), oldest >= start else { break }
+            guard let next = page.nextCursor, let oldest = page.executions.map(\.started).min(), oldest >= start else {
+                return (all.sorted { $0.started > $1.started }, false)
+            }
             cursor = next
         }
-        return all.sorted { $0.started > $1.started }
+        return (all.sorted { $0.started > $1.started }, true)
     }
 
     /// Why a run failed, from its data.

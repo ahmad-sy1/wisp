@@ -71,7 +71,7 @@ final class N8nClientTests: XCTestCase {
         ])
         let client = N8nClient(server: URL(string: "http://localhost:5678")!, key: "n8n_x", transport: transport)
         let flows = try await client.workflows()
-        let runs = try await client.executions()
+        let runs = try await client.executions().runs
         let failure = try await client.failure(of: runs[0])
         XCTAssertEqual(flows.count, 2)
         XCTAssertEqual(failure?.node, "Fout")
@@ -98,8 +98,20 @@ final class N8nPagingTests: XCTestCase {
             "/api/v1/executions?limit=100": (200, first), "/api/v1/executions?limit=100&cursor=c2": (200, second),
         ])
         let client = N8nClient(server: URL(string: "http://localhost:5678")!, key: "k", transport: transport)
-        let runs = try await client.executions(since: Date(timeIntervalSince1970: 1_796_166_000))
+        let (runs, isCut) = try await client.executions(since: Date(timeIntervalSince1970: 1_796_166_000))
+        XCTAssertFalse(isCut)
         XCTAssertEqual(runs.map(\.id), ["9", "8"])
         XCTAssertEqual(transport.requests.count, 2, "stops once a page reaches before midnight")
+    }
+
+    func testSaysWhenThereAreMoreRunsThanItReads() async throws {
+        let page = #"{"data":[{"id":"9","status":"success","startedAt":"2026-12-02T12:00:00Z","workflowId":"w1"}],"nextCursor":"c"}"#
+        let transport = KeyedFakeTransport([
+            "/api/v1/executions?limit=100": (200, page), "/api/v1/executions?limit=100&cursor=c": (200, page),
+        ])
+        let client = N8nClient(server: URL(string: "http://localhost:5678")!, key: "k", transport: transport)
+        let answer = try await client.executions(since: .distantPast)
+        XCTAssertTrue(answer.isCut)
+        XCTAssertEqual(transport.requests.count, N8nClient.maxPages)
     }
 }

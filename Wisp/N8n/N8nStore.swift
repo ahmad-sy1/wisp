@@ -17,6 +17,8 @@ final class N8nStore: ObservableObject {
     @Published private(set) var isReachable: Bool?
     @Published private(set) var workflows: [N8nWorkflow]?
     @Published private(set) var executions: [N8nExecution] = []
+    /// More runs today than wisp reads: the counts show as *500+*.
+    @Published private(set) var isCut = false
     @Published private(set) var failures: [String: N8nFailure] = [:]
     @Published private(set) var lastSync: Date?
     @Published private(set) var newFailures: [N8nExecution] = []
@@ -110,6 +112,7 @@ final class N8nStore: ObservableObject {
         if first || moved {
             workflows = nil
             executions = []
+            isCut = false
             failures = [:]
             askedWhy = []
             watch = N8nWatch()
@@ -132,6 +135,7 @@ final class N8nStore: ObservableObject {
         isReachable = nil
         workflows = nil
         executions = []
+        isCut = false
         failures = [:]
         askedWhy = []
         newFailures = []
@@ -152,26 +156,30 @@ final class N8nStore: ObservableObject {
         do {
             async let flows = client.workflows()
             async let runs = client.executions(since: Calendar.current.startOfDay(for: Date()))
-            let (list, history) = try await (flows, runs)
+            let (list, (history, cut)) = try await (flows, runs)
             guard self.client?.key == client.key, self.client?.server == client.server else { return }
             status = .connected
             isReachable = true
             lastSync = Date()
             workflows = list
             executions = history
+            isCut = cut
             var watch = self.watch
             newFailures = watch.newFailures(in: history)
             self.watch = watch
             saveSeen()
             publishAlerts()
-            // Why each shown failure happened, asked once per run.
+            // Why each shown failure happened, asked once per run; again next time when n8n didn't answer.
             let shown = N8nSummary(workflows: list, executions: history, now: Date()).rows.map(\.last)
             for run in shown where run.status == .failed && !askedWhy.contains(run.id) {
-                askedWhy.insert(run.id)
-                let failure = try? await client.failure(of: run)
+                let answer: Result<N8nFailure?, any Error>
+                do { answer = .success(try await client.failure(of: run)) } catch { answer = .failure(error) }
                 // Another server meanwhile: run IDs restart at 1 there, so this answer isn't theirs.
                 guard self.client?.server == client.server, self.client?.key == client.key else { return }
-                if let failure { failures[run.id] = failure }
+                if case .success(let failure) = answer {
+                    askedWhy.insert(run.id)
+                    if let failure { failures[run.id] = failure }
+                }
             }
         } catch KeyedServiceError.rejected {
             guard self.client?.key == client.key else { return }

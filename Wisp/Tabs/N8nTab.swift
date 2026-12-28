@@ -41,7 +41,7 @@ struct N8nTab: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Failed runs today").font(.system(size: 13)).foregroundStyle(Theme.textSecondary)
                     Spacer(minLength: 4)
-                    Text(verbatim: "\(summary.failed)")
+                    Text(verbatim: count(summary.failed))
                         .font(.system(size: 40, weight: .bold))
                         .monospacedDigit()
                         .foregroundStyle(summary.failed > 0 ? Theme.redText : Theme.textPrimary)
@@ -65,8 +65,10 @@ struct N8nTab: View {
         guard let last = summary.lastRun else { return String(localized: "No runs today") }
         return summary.runs == 1
             ? String(localized: "of 1 run · last \(last.clockTime)")
-            : String(localized: "of \(summary.runs) runs · last \(last.clockTime)")
+            : String(localized: "of \(count(summary.runs)) runs · last \(last.clockTime)")
     }
+
+    private func count(_ number: Int) -> String { store.isCut ? "\(number)+" : "\(number)" }
 
     private func openN8nSettings() {
         SettingsNavigation.shared.page = store.hasKey ? .n8n : .integrations
@@ -202,7 +204,7 @@ struct N8nHomeItem: View {
                 label: label, value: "–", detail: String(localized: "Not reachable"), detailColor: Theme.redText, place: place)
         }
         return HomeServiceTile(
-            label: label, value: store.workflows == nil ? "–" : "\(summary.failed)",
+            label: label, value: store.workflows == nil ? "–" : store.isCut ? "\(summary.failed)+" : "\(summary.failed)",
             valueColor: summary.failed > 0 ? Theme.redText : Theme.textPrimary,
             detail: summary.failed == 1 ? String(localized: "failed run") : String(localized: "failed runs"), place: place,
             lines: summary.rows.prefix(3).map { "\($0.workflow.name) · \(N8nWords.detail($0.last, failure: nil))" })
