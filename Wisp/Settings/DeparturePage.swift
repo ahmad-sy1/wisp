@@ -63,6 +63,8 @@ struct DeparturePage: View {
                 SettingsToggle(
                     String(localized: "Rain check"), subtitle: String(localized: "Bike: warn about showers"),
                     isOn: $store.settings.rainCheck)
+                // The rain check asks Open-Meteo where Buienradar has no radar.
+                OpenMeteoCredit()
             }
         }
         .onAppear { agenda.loadCalendars() }

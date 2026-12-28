@@ -42,10 +42,8 @@ struct CalendarPage: View {
                     Button("Change") { changingPlace = true }
                         .buttonStyle(.settings)
                 }
-                // Open-Meteo's licence (CC BY 4.0) asks for this credit, with a link.
-                SettingsLinkRow(title: String(localized: "Weather data by Open-Meteo.com")) {
-                    if let url = URL(string: "https://open-meteo.com/") { NSWorkspace.shared.open(url) }
-                }
+                // Open-Meteo's licence asks for this credit, with a link.
+                OpenMeteoCredit()
             }
         }
         .onAppear { agenda.loadCalendars() }
@@ -113,6 +111,28 @@ private struct CalendarRow: View {
         }
         .padding(.horizontal, 15)
         .frame(height: 41)
+    }
+}
+
+/// *Weather data by Open-Meteo.com · CC BY 4.0*: the source and its licence, each a link.
+struct OpenMeteoCredit: View {
+    @ObservedObject private var prefs = Preferences.shared
+
+    var body: some View {
+        HStack(spacing: 4) {
+            if let source = URL(string: "https://open-meteo.com/") {
+                Link(String(localized: "Weather data by Open-Meteo.com"), destination: source)
+            }
+            Text(verbatim: "·").foregroundStyle(Theme.textSecondary)
+            if let licence = URL(string: "https://creativecommons.org/licenses/by/4.0/") {
+                Link(destination: licence) { Text(verbatim: "CC BY 4.0") }
+            }
+        }
+        .font(.system(size: 13))
+        .tint(prefs.accent.color)
+        .foregroundStyle(prefs.accent.color)
+        .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
+        .padding(.horizontal, 15)
     }
 }
 
