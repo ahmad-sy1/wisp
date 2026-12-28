@@ -27,6 +27,7 @@ wisp.app
 | `Wisp/Stripe` | `StripeStore`; `Core`: the client, the parser, the summary per range and the watch that tells what's new (no UI, unit tested) |
 | `Wisp/Resend` | `ResendStore`; `Core`: the client, the parser, the 24-hour summary and the watch for new bounces (no UI, unit tested) |
 | `Wisp/Calcom` | `CalcomStore`; `Core`: the client, the parser and the schedule that says when the countdown shows (no UI, unit tested) |
+| `Wisp/N8n` | `N8nStore`; `Core`: the client, the parsers, the summary of today and the watch for new failures (no UI, unit tested) |
 | `Wisp/Docker` | `DockerStore`; `Core`: HTTP over the engine's Unix socket, the parsers, and the tracker that turns events into crashes (no UI, unit tested) |
 | `Wisp/Integrations` | `Core`: the catalog behind *Add integration*, what the Manage window and the Integrations list show (no UI, unit tested) |
 | `Wisp/Agenda` | `AgendaStore` (EventKit, today's events, shifts) and `WeatherStore` (Open-Meteo) |
@@ -224,6 +225,18 @@ Cal.com API v2 ◄─ CalcomClient (KeyedRequester, GET only) ◄─ CalcomStore
 - `Wisp/Calcom/Core` and `Wisp/Integrations/Core/KeyedService.swift` are free of UI and compiled by the tests.
 - **The countdown** is one `DispatchWorkItem` at `CalcomSchedule.nextChange`: the moment a booking comes within ten minutes, then once a minute while it shows. Nothing is pending when no booking is coming.
 - **The closed notch**: `bookingSoon` right after the departure countdown, urgent: a meeting about to start is the kind of thing the notch is for.
+
+## Keyed services: n8n
+
+```
+n8n /api/v1 ◄─ N8nClient (KeyedRequester, GET only) ◄─ N8nStore ◄─ KeyedPoller (KeyedPollPlan)
+                                                        ├── N8nTab, N8nToolbar, N8nHomeItem
+                                                        ├── N8nPage (KeyedSettingsPage, board 23, plus a Server row)
+                                                        └── N8nWatch → failed runs → closed notch
+```
+
+- `Wisp/N8n/Core` and `Wisp/Integrations/Core/KeyedService.swift` are free of UI and compiled by the tests. Workflows and executions are asked in parallel.
+- **The closed notch**: `workflowFailed` with the urgent alerts, after Docker. `StatusWings.Icon.none` draws only words, as board 22 does.
 
 ## Departure assistant
 

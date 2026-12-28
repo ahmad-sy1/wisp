@@ -861,6 +861,16 @@
         }
       }
     },
+    "API key and URL" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-sleutel en URL"
+          }
+        }
+      }
+    },
     "Accent colour" : {
       "localizations" : {
         "nl" : {
@@ -2391,6 +2401,16 @@
         }
       }
     },
+    "Create in n8n → Settings → n8n API. Test checks the key against the server below. Stored in the Keychain on this Mac only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak aan in n8n → Settings → n8n API. Test controleert de sleutel bij de server hieronder. Alleen bewaard in de sleutelhanger van deze Mac."
+          }
+        }
+      }
+    },
     "Created" : {
       "localizations" : {
         "nl" : {
@@ -2731,6 +2751,16 @@
         }
       }
     },
+    "Error in %@: %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fout in %@: %@"
+          }
+        }
+      }
+    },
     "Esc cancels · ⌫ turns it off" : {
       "localizations" : {
         "nl" : {
@@ -2797,6 +2827,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mislukte betalingen in dichte notch"
+          }
+        }
+      }
+    },
+    "Failed runs in closed notch" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mislukte runs in dichte notch"
+          }
+        }
+      }
+    },
+    "Failed runs today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mislukte runs vandaag"
           }
         }
       }
@@ -2927,6 +2977,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gevonden"
+          }
+        }
+      }
+    },
+    "From Settings → n8n API" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uit Settings → n8n API"
           }
         }
       }
@@ -4191,6 +4251,16 @@
         }
       }
     },
+    "No n8n at %@. Is it running?" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen n8n op %@. Draait het?"
+          }
+        }
+      }
+    },
     "No open pull requests" : {
       "localizations" : {
         "nl" : {
@@ -4237,6 +4307,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nog geen koppelingen"
+          }
+        }
+      }
+    },
+    "No runs today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vandaag geen runs"
+          }
+        }
+      }
+    },
+    "No runs yet" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen runs"
           }
         }
       }
@@ -4321,6 +4411,16 @@
         }
       }
     },
+    "Not reachable" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet bereikbaar"
+          }
+        }
+      }
+    },
     "Not scored yet" : {
       "localizations" : {
         "nl" : {
@@ -4357,6 +4457,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notities"
+          }
+        }
+      }
+    },
+    "Nothing answers at %@." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er antwoordt niets op %@."
           }
         }
       }
@@ -5131,6 +5241,16 @@
         }
       }
     },
+    "Read-only. wisp never runs, changes or deletes a workflow." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen lezen. wisp start, wijzigt of verwijdert nooit een workflow."
+          }
+        }
+      }
+    },
     "Read-only. wisp never sends, changes or deletes anything." : {
       "localizations" : {
         "nl" : {
@@ -5757,6 +5877,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verstuurde mails, afgeleverd of gebounced"
+          }
+        }
+      }
+    },
+    "Server" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
           }
         }
       }
@@ -6461,6 +6591,16 @@
         }
       }
     },
+    "That isn't a web address. Try http://localhost:5678." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dat is geen webadres. Probeer http://localhost:5678."
+          }
+        }
+      }
+    },
     "That's a secret key, which can change things. Create a restricted key with Read permissions only." : {
       "localizations" : {
         "nl" : {
@@ -6507,6 +6647,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De sleutel werkt · %@"
+          }
+        }
+      }
+    },
+    "The key works · %lld workflows" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sleutel werkt · %lld workflows"
+          }
+        }
+      }
+    },
+    "The key works · 1 workflow" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sleutel werkt · 1 workflow"
           }
         }
       }
@@ -7071,6 +7231,16 @@
         }
       }
     },
+    "Waiting" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wacht"
+          }
+        }
+      }
+    },
     "Waiting for a build machine" : {
       "localizations" : {
         "nl" : {
@@ -7237,6 +7407,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Werk"
+          }
+        }
+      }
+    },
+    "Workflows" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workflows"
+          }
+        }
+      }
+    },
+    "Workflows and failed runs" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workflows en mislukte runs"
           }
         }
       }
@@ -7451,6 +7641,16 @@
         }
       }
     },
+    "Your workflows with their last run, how many runs failed today and why, and a red status on the closed notch when one fails. Works with n8n on this Mac or your own server. Read-only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je workflows met hun laatste run, hoeveel runs vandaag mislukten en waarom, en een rode status in de dichte notch als er een mislukt. Werkt met n8n op deze Mac of je eigen server. Alleen lezen."
+          }
+        }
+      }
+    },
     "add" : {
       "localizations" : {
         "nl" : {
@@ -7647,6 +7847,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "gefaald"
+          }
+        }
+      }
+    },
+    "failed run" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mislukte run"
+          }
+        }
+      }
+    },
+    "failed runs" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mislukte runs"
           }
         }
       }
@@ -7881,6 +8101,46 @@
         }
       }
     },
+    "n8n isn't running" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "n8n draait niet"
+          }
+        }
+      }
+    },
+    "n8n refused this key. Create a new one under Settings → n8n API." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "n8n weigert deze sleutel. Maak een nieuwe aan onder Settings → n8n API."
+          }
+        }
+      }
+    },
+    "n8n · Failed" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "n8n · Mislukt"
+          }
+        }
+      }
+    },
+    "n8n · today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "n8n · vandaag"
+          }
+        }
+      }
+    },
     "navigate" : {
       "localizations" : {
         "nl" : {
@@ -7927,6 +8187,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "van %@"
+          }
+        }
+      }
+    },
+    "of %@ runs · last %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "van %@ runs · laatste %@"
+          }
+        }
+      }
+    },
+    "of 1 run · last %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "van 1 run · laatste %@"
           }
         }
       }

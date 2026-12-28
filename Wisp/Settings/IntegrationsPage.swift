@@ -15,6 +15,7 @@ struct IntegrationsPage: View {
     @ObservedObject private var stripe = StripeStore.shared
     @ObservedObject private var resendStore = ResendStore.shared
     @ObservedObject private var calcomStore = CalcomStore.shared
+    @ObservedObject private var n8nStore = N8nStore.shared
     @ObservedObject private var navigation = SettingsNavigation.shared
     @State private var removing: IntegrationInfo?
 
@@ -98,6 +99,7 @@ struct IntegrationsPage: View {
         case .stripe: StripeStore.shared.disconnect()
         case .resend: ResendStore.shared.disconnect()
         case .calcom: CalcomStore.shared.disconnect()
+        case .n8n: N8nStore.shared.disconnect()
         }
     }
 

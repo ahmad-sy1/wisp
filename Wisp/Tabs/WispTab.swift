@@ -2,7 +2,8 @@ import SwiftUI
 
 /// The tabs in the expanded panel, in tab-bar order.
 enum WispTab: String, CaseIterable, Identifiable {
-    case home, mail, agenda, departure, github, whoop, docker, vercel, stripe, resend, calcom, focus, music, clipboard, notes, system, files
+    case home, mail, agenda, departure, github, whoop, docker, vercel, stripe, resend, calcom, n8n, focus, music, clipboard, notes, system,
+        files
 
     var id: String { rawValue }
 
@@ -19,6 +20,7 @@ enum WispTab: String, CaseIterable, Identifiable {
         case .stripe: "creditcard"
         case .resend: "paperplane"
         case .calcom: "calendar.badge.clock"
+        case .n8n: "point.3.connected.trianglepath.dotted"
         case .focus: "timer"
         case .music: "music.note"
         case .clipboard: "clipboard"
@@ -53,6 +55,7 @@ enum WispTab: String, CaseIterable, Identifiable {
         case .stripe: "Stripe"
         case .resend: "Resend"
         case .calcom: "Cal.com"
+        case .n8n: "n8n"
         case .focus: String(localized: "Focus")
         case .music: String(localized: "Music")
         case .clipboard: String(localized: "Clipboard")

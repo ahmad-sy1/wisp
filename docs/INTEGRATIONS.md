@@ -16,6 +16,7 @@ Golden rule: **check the official documentation when you build or change an inte
 | Stripe | ✓ live | a restricted key with Read on Charges |
 | Resend | ✓ live | an API key with Full access (read-only use) |
 | Cal.com | ✓ live | an API key (read-only use) |
+| n8n | ✓ live | an API key and the server's address (read-only use) |
 | Agenda | ✓ live | macOS Calendar access (EventKit) |
 | Weather | ✓ live | nothing (Open-Meteo, no key) |
 | System info | ✓ live | nothing; Location access only to show the Wi-Fi name |
@@ -170,6 +171,16 @@ Docs: <https://cal.com/docs/api-reference/v2/bookings/get-all-bookings>
 - **Key**: an API key from <https://app.cal.com/settings/developer/api-keys>. `GET /v2/me` checks it and gives the name for Settings. Every request sends `cal-api-version: 2024-08-13`.
 - **Reading**: `GET /v2/bookings?status=upcoming&take=10&sortStart=asc`. Cancelled and rejected bookings are left out. The title drops Cal.com's *between host and attendee* (and its Dutch, German and Spanish versions). *Join* is `meetingUrl` (or `location` when it is a web address); the place is named from the link (Cal Video, Zoom, Google Meet, Teams, Whereby) or is the location's text.
 - **Closed notch**: from ten minutes before a booking until five minutes after it began, *10 min* (then *now*) with a blue *Join* when there is a video link. It needs no polling: one wake-up when a booking comes within ten minutes, one a minute while it shows. Polling every 5 minutes with the notch closed only keeps the list fresh while this is on.
+
+## n8n
+
+Docs: <https://docs.n8n.io/api/api-reference/>
+
+- **Key and server**: an API key from n8n's *Settings → n8n API*, sent as `X-N8N-API-KEY`, and the server (`http://localhost:5678` by default; `localhost:5678` and a trailing `/api/v1` are understood). The server isn't a secret and lives in UserDefaults (`n8nServer`). *Test* reads the workflows to check both. Plain `http` to `localhost` needs no App Transport Security exception; a remote server should use `https`.
+- **Reading**: `GET /api/v1/workflows?limit=100` (archived ones left out) and `GET /api/v1/executions?limit=100`, newest first, following `nextCursor` back to midnight, five pages (500 runs) at most; beyond that the counts show a *+*. `error` and `crashed` count as failed. Why a run failed is `GET /api/v1/executions/{id}?includeData=true`: `data.resultData.error.message` (without the Code node's *[line 1]*) and `lastNodeExecuted`, asked once per shown failure.
+- **Running**: the tab bar says *Running* when the server answered last time and *Not reachable* when it didn't; with nothing loaded yet, the tab says *n8n isn't running*.
+- **Closed notch**: red *n8n* and *Failed* for a failed run since you last looked (urgent, on by default). What you've seen is `n8nSeenFailures`, execution IDs only. Looking is the tab or the Home tile on screen, *Settings → n8n*, or (with the tab off) a click on the status.
+- **Never**: running, activating, changing or deleting a workflow.
 
 ## Planned: Notion
 

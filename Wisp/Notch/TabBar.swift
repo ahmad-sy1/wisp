@@ -57,6 +57,9 @@ struct TabBar: View {
                 } else if model.tab == .calcom {
                     CalcomToolbar(store: .shared)
                         .padding(.trailing, 4)
+                } else if model.tab == .n8n {
+                    N8nToolbar(store: .shared)
+                        .padding(.trailing, 10)
                 } else if model.tab == .music {
                     MusicToolbar()
                         .padding(.trailing, 10)

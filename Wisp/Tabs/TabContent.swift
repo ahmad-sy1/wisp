@@ -18,6 +18,7 @@ struct TabContent: View {
         case .stripe: StripeTab(store: .shared, openSettings: openSettings)
         case .resend: ResendTab(store: .shared, openSettings: openSettings)
         case .calcom: CalcomTab(store: .shared, openSettings: openSettings)
+        case .n8n: N8nTab(store: .shared, openSettings: openSettings)
         case .focus: FocusTab(focus: .shared, openSettings: openSettings)
         case .clipboard: ClipboardTab(clipboard: .shared)
         case .notes: NotesTab(notes: .shared)

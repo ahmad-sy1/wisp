@@ -65,8 +65,9 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [17 (Stripe)](../design/boards/17-stripe.png) | Stripe: revenue today and the latest payments |
 | [18 (Resend)](../design/boards/18-resend.png) | Resend: the last 24 hours, delivered and bounced |
 | [19](../design/boards/19-calcom.png) | Cal.com: the next booking with Join, and the ones after it |
+| [21](../design/boards/21-n8n.png) | n8n: failed runs today and the workflows' last runs |
 | [22](../design/boards/22-closed-notch-integrations.png) | closed notch: Stripe, Resend, Cal.com and n8n statuses |
-| [23](../design/boards/23-settings-integrations.png) | Settings: a keyed integration (Stripe) with its key, *Test* and switches |
+| [23](../design/boards/23-settings-integrations.png) | Settings: a keyed integration (Stripe) with its key, *Test* and switches; the others follow it |
 | [18](../design/boards/18-settings-focus-history.png) | Settings: Focus → History |
 | [18.1](../design/boards/18.1-settings-focus-setup.png) | Settings: Focus → Setup: goal, streak days, *Clear history…* |
 
@@ -461,6 +462,10 @@ The board's header row (*Resend · Last 24 hours*, *All · Bounced*) is the tab 
 ## Cal.com (boards 16, 19, 22, 23)
 
 The board's header row (*Bookings · Cal.com*, *Open Cal.com*) is the tab bar's row, so the tabs stay and *Open Cal.com* sits on the right. A 230 pt card for the next booking: *Next · today* with *in 9 h 46 min* in blue, the times at 21 pt bold, the title, *with Name · Cal Video*, and *Join* in the accent colour when there's a video link. The other card lists the next two after it with the weekday and day on the left. The Home tile is *Cal.com · next*, the start time (the day when it isn't today), and the length. The closed notch shows *10 min* and a blue *Join*. Settings → Cal.com is board 23's page with an API key and two checkboxes.
+
+## n8n (boards 16, 21, 22, 23)
+
+The board's header row (*n8n · localhost:5678*, *● Running*) is the tab bar's row, so the tabs stay and the server with *● Running* (red *Not reachable*) sits on the right. A 170 pt card with *Failed runs today*, the count at 40 pt bold (red when above zero) and *of 2 runs · last 00:30*; the other card lists the two workflows that ran last: a dot, the name in bold, *Error in Fout: test fout* or *Succeeded · manual*, and the time. The Home tile is *n8n · today*, the count in red and *failed run*. The closed notch shows red *n8n* and *Failed*. Settings → n8n is board 23's page with an API key; not on the board and added: a *Server* row above the checkboxes, because n8n runs wherever you host it.
 
 ## Language
 

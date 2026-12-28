@@ -12,6 +12,7 @@ enum ClosedNotchSlot: Int, CaseIterable, Comparable, Sendable {
     case dockerUnhealthy
     case paymentFailed
     case emailBounced
+    case workflowFailed
     case review
     case comments
     case deployLive
@@ -30,8 +31,7 @@ enum ClosedNotchSlot: Int, CaseIterable, Comparable, Sendable {
     var isUrgent: Bool {
         switch self {
         case .focus, .departure, .bookingSoon, .ciFailed, .deployFailed, .dockerCrashed, .dockerUnhealthy, .paymentFailed, .emailBounced,
-            .review,
-            .comments:
+            .workflowFailed, .review, .comments:
             true
         case .deployLive, .music, .ciRunning, .deployBuilding, .dockerStarting, .paymentReceived, .mail: false
         }
