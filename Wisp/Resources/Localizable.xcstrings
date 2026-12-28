@@ -7121,6 +7121,16 @@
         }
       }
     },
+    "Weather data by Open-Meteo.com" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weergegevens van Open-Meteo.com"
+          }
+        }
+      }
+    },
     "Weather from Open-Meteo" : {
       "localizations" : {
         "nl" : {

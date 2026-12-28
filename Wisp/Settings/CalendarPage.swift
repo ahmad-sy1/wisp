@@ -42,6 +42,10 @@ struct CalendarPage: View {
                     Button("Change") { changingPlace = true }
                         .buttonStyle(.settings)
                 }
+                // Open-Meteo's licence (CC BY 4.0) asks for this credit, with a link.
+                SettingsLinkRow(title: String(localized: "Weather data by Open-Meteo.com")) {
+                    if let url = URL(string: "https://open-meteo.com/") { NSWorkspace.shared.open(url) }
+                }
             }
         }
         .onAppear { agenda.loadCalendars() }
