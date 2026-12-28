@@ -27,51 +27,52 @@ struct WhoopPage: View {
             action: {
                 Button(store.hasConnection ? "Manage" : "Connect") { SettingsNavigation.shared.openSetup(of: .whoop) }
                     .buttonStyle(.settings)
-            }
-        ) {
-            SettingsGroup(header: String(localized: "In your notch")) {
-                SettingsToggle(
-                    String(localized: "Recovery on Home"), subtitle: String(localized: "A tile with today's recovery"), isOn: homeTile)
-                SettingsToggle(
-                    String(localized: "Recovery in the closed notch"),
-                    subtitle: String(localized: "Only in the morning, until you open wisp"), isOn: $store.showsInClosedNotch)
-            }
-            SettingsGroup(header: String(localized: "Notifications")) {
-                SettingsToggle(
-                    String(localized: "Recovery is ready"),
-                    subtitle: String(localized: "A short flash, once in the morning when your score is in"), isOn: $store.notifyReady)
-            }
-            SettingsGroup(header: String(localized: "Options")) {
-                SettingsRow(
-                    String(localized: "Morning starts at"), subtitle: String(localized: "Recovery shows up from this time, until noon")
-                ) {
-                    Picker("Morning starts at", selection: $store.morning.start) {
-                        ForEach(WhoopMorning.starts, id: \.self) { minutes in
-                            Text(verbatim: String(format: "%02d:%02d", minutes / 60, minutes % 60)).tag(minutes)
-                        }
+            }, content: content)
+    }
+
+    @ViewBuilder
+    private func content() -> some View {
+        SettingsGroup(header: String(localized: "In your notch")) {
+            SettingsToggle(
+                String(localized: "Recovery on Home"), subtitle: String(localized: "A tile with today's recovery"), isOn: homeTile)
+            SettingsToggle(
+                String(localized: "Recovery in the closed notch"),
+                subtitle: String(localized: "Only in the morning, until you open wisp"), isOn: $store.showsInClosedNotch)
+        }
+        SettingsGroup(header: String(localized: "Notifications")) {
+            SettingsToggle(
+                String(localized: "Recovery is ready"),
+                subtitle: String(localized: "A short flash, once in the morning when your score is in"), isOn: $store.notifyReady)
+        }
+        SettingsGroup(header: String(localized: "Options")) {
+            SettingsRow(
+                String(localized: "Morning starts at"), subtitle: String(localized: "Recovery shows up from this time, until noon")
+            ) {
+                Picker("Morning starts at", selection: $store.morning.start) {
+                    ForEach(WhoopMorning.starts, id: \.self) { minutes in
+                        Text(verbatim: String(format: "%02d:%02d", minutes / 60, minutes % 60)).tag(minutes)
                     }
-                    .labelsHidden()
-                    .fixedSize()
                 }
-                SettingsRow(String(localized: "Show strain as"), subtitle: String(localized: "Score is 0 to 21, percent is easier to read"))
-                {
-                    SegmentedControl(
-                        selection: $store.strainAsPercent, values: [false, true],
-                        label: { .text($0 ? "%" : String(localized: "Score")) }, height: 28, fontSize: 12.5)
-                }
+                .labelsHidden()
+                .fixedSize()
             }
-            HStack(alignment: .top, spacing: 16) {
-                Text("wisp checks WHOOP every 30 minutes. Your data stays on this Mac.")
-                    .font(.system(size: 11.5))
-                    .foregroundStyle(Theme.textSecondary.opacity(0.8))
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-                if store.hasConnection {
-                    Button("Disconnect WHOOP") { disconnecting = true }
-                        .buttonStyle(.plain)
-                        .font(.system(size: 12.5))
-                        .foregroundStyle(Theme.redText)
-                }
+            SettingsRow(String(localized: "Show strain as"), subtitle: String(localized: "Score is 0 to 21, percent is easier to read")) {
+                SegmentedControl(
+                    selection: $store.strainAsPercent, values: [false, true],
+                    label: { .text($0 ? "%" : String(localized: "Score")) }, height: 28, fontSize: 12.5)
+            }
+        }
+        HStack(alignment: .top, spacing: 16) {
+            Text("wisp checks WHOOP every 30 minutes. Your data stays on this Mac.")
+                .font(.system(size: 11.5))
+                .foregroundStyle(Theme.textSecondary.opacity(0.8))
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            if store.hasConnection {
+                Button("Disconnect WHOOP") { disconnecting = true }
+                    .buttonStyle(.plain)
+                    .font(.system(size: 12.5))
+                    .foregroundStyle(Theme.redText)
             }
         }
     }
