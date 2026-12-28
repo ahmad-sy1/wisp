@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The pages of the Settings window (boards 10.1–10.6, 10.10).
 enum SettingsPageID: String, CaseIterable, Identifiable {
-    case general, notch, integrations, agenda, departure, github, docker, n8n, music, focus
+    case general, notch, integrations, agenda, departure, github, docker, stripe, resend, calcom, n8n, music, focus
 
     var id: String { rawValue }
 
@@ -15,6 +15,9 @@ enum SettingsPageID: String, CaseIterable, Identifiable {
         case .departure: String(localized: "Departure")
         case .github: "GitHub"
         case .docker: "Docker"
+        case .stripe: "Stripe"
+        case .resend: "Resend"
+        case .calcom: "Cal.com"
         case .n8n: "n8n"
         case .music: String(localized: "Music")
         case .focus: String(localized: "Focus")
@@ -26,6 +29,9 @@ enum SettingsPageID: String, CaseIterable, Identifiable {
         switch id {
         case .github: .github
         case .docker: .docker
+        case .stripe: .stripe
+        case .resend: .resend
+        case .calcom: .calcom
         case .n8n: .n8n
         case .gmail, .ns, .whoop, .vercel: nil
         }
@@ -44,6 +50,9 @@ enum SettingsPageID: String, CaseIterable, Identifiable {
         case .departure: "tram"
         case .github: WispGlyph.pullRequest
         case .docker: WispTab.docker.symbol
+        case .stripe: WispTab.stripe.symbol
+        case .resend: WispTab.resend.symbol
+        case .calcom: WispTab.calcom.symbol
         case .n8n: WispTab.n8n.symbol
         case .music: "music.note"
         case .focus: "timer"
@@ -194,6 +203,9 @@ struct SettingsView: View {
         case .departure: DeparturePage(store: .shared, agenda: .shared)
         case .github: GitHubPage(store: .shared)
         case .docker: DockerPage(store: .shared)
+        case .stripe: StripePage(store: .shared)
+        case .resend: ResendPage(store: .shared)
+        case .calcom: CalcomPage(store: .shared)
         case .n8n: N8nPage(store: .shared)
         case .music: MusicPage(spectrum: .shared)
         case .focus: FocusPage(focus: .shared)

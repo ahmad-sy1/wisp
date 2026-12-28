@@ -21,8 +21,9 @@ final class ClosedNotchListTests: XCTestCase {
         XCTAssertEqual(
             all,
             [
-                .focus, .departure, .ciFailed, .deployFailed, .dockerCrashed, .dockerUnhealthy, .review, .comments,
-                .deployLive, .music, .ciRunning, .deployBuilding, .dockerStarting, .mail,
+                .focus, .departure, .bookingSoon, .ciFailed, .deployFailed, .dockerCrashed, .dockerUnhealthy, .paymentFailed, .emailBounced,
+                .workflowFailed, .review, .comments, .deployLive, .music, .ciRunning, .deployBuilding, .dockerStarting, .paymentReceived,
+                .mail,
             ])
         XCTAssertEqual(list(all.reversed()).entries.map(\.slot), all)
         XCTAssertEqual(list([.mail, .music, .ciFailed, .departure]).entries.map(\.slot), [.departure, .ciFailed, .music, .mail])
