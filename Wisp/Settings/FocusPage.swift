@@ -73,7 +73,7 @@ private struct FocusSetupSection: View {
                 } else {
                     ForEach(focus.rules) { rule in
                         RuleRow(
-                            source: Self.describe(rule.key), task: rule.task,
+                            source: FocusRule.describe(rule.key), task: rule.task,
                             origin: rule.isOwn ? String(localized: "Set by you") : String(localized: "Learned")
                         ) {
                             focus.forget(rule.key)
@@ -109,16 +109,6 @@ private struct FocusSetupSection: View {
         }
     }
 
-    /// "com.jetbrains.intellij|wisp" → "IntelliJ IDEA · wisp".
-    private static func describe(_ key: String) -> String {
-        let parts = key.split(separator: "|", maxSplits: 1).map(String.init)
-        let bundle = parts.first ?? key
-        let app =
-            NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundle)
-            .map { FileManager.default.displayName(atPath: $0.path).replacingOccurrences(of: ".app", with: "") }
-            ?? bundle
-        return parts.count > 1 ? "\(app) · \(parts[1])" : app
-    }
 }
 
 /// *25 min · 50 min · 90 min*, the active one on a grey pill.

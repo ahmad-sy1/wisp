@@ -26,6 +26,17 @@ struct FocusRule: Identifiable {
     let isOwn: Bool
 
     var id: String { key }
+
+    /// "com.jetbrains.intellij|wisp" → "IntelliJ IDEA · wisp".
+    static func describe(_ key: String) -> String {
+        let parts = key.split(separator: "|", maxSplits: 1).map(String.init)
+        let bundle = parts.first ?? key
+        let app =
+            NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundle)
+            .map { FileManager.default.displayName(atPath: $0.path).replacingOccurrences(of: ".app", with: "") }
+            ?? bundle
+        return parts.count > 1 ? "\(app) · \(parts[1])" : app
+    }
 }
 
 /// The focus timer (board 4): 25 / 50 / 90 minutes, the history of sessions, and a guess
@@ -284,6 +295,23 @@ final class FocusStore: ObservableObject {
         writer.async { FocusHistoryFile.remove(at: file) }
     }
 
+    /// *Change task* on a session in Settings → Focus → History. With `always`, the task
+    /// also becomes your own rule for the app and project the session came from, the same
+    /// rule *+ Add rule* makes.
+    func changeTask(of id: FocusSession.ID, to name: String, always: Bool) {
+        let task = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !task.isEmpty, let session = history.sessions.first(where: { $0.id == id }) else { return }
+        history.setTask(task, source: session.source, for: id)
+        save()
+        if always, let key = session.ruleKey { makeOwnRule(key, task) }
+    }
+
+    /// *Delete* on a session: it goes, and so does its time from the day's total.
+    func deleteSession(_ id: FocusSession.ID) {
+        history.delete(id)
+        save()
+    }
+
     /// "You average 1h 15m. Set a goal?": after seven active days, while no goal is set and
     /// the question hasn't been answered.
     func goalSuggestion(_ now: Date = .now) -> TimeInterval? {
@@ -358,7 +386,11 @@ final class FocusStore: ObservableObject {
         let project = project.trimmingCharacters(in: .whitespacesAndNewlines)
         let task = task.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !task.isEmpty else { return }
-        let key = project.isEmpty ? bundle : "\(bundle)|\(project)"
+        makeOwnRule(project.isEmpty ? bundle : "\(bundle)|\(project)", task)
+    }
+
+    /// Your own rule for an app (and project), in place of a learned one.
+    private func makeOwnRule(_ key: String, _ task: String) {
         learned[key] = nil
         defaults.set(learned, forKey: Key.learned)
         setOwnRule(key, task)
