@@ -5346,7 +5346,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwijder…"
+            "value" : "Verwijderen…"
           }
         }
       }
@@ -8328,6 +8328,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "gisteren"
+          }
+        }
+      }
+    },
+    "~/.claude/settings.json changed in the meantime; nothing was written. Try again." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~/.claude/settings.json is intussen gewijzigd; er is niets geschreven. Probeer het opnieuw."
           }
         }
       }

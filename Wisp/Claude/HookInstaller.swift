@@ -26,6 +26,8 @@ enum HookInstaller {
     struct Plan {
         let settingsURL: URL
         let backupURL: URL
+        /// The file the changes were worked out from; `nil` when there was none.
+        let original: Data?
         let updated: Data
         let changes: [Change]
     }
@@ -59,6 +61,7 @@ enum HookInstaller {
 
     static func plan(at url: URL = settingsURL, command: String? = command) throws -> Plan {
         guard let command else { throw InstallError.noHelper }
+        let original = try? Data(contentsOf: url)
         var settings = try readSettings(url)
         let before = existingCommands(in: settings)
 
@@ -70,22 +73,23 @@ enum HookInstaller {
             hooks[event] = groups
         }
         settings["hooks"] = hooks
-        return try makePlan(at: url, settings: settings, before: before)
+        return try makePlan(at: url, original: original, settings: settings, before: before)
     }
 
     /// Takes every wisp hook out, also those of another copy of wisp, and leaves the rest.
     /// Needs no helper, so it still works when `wisp-hook` is missing.
     static func removalPlan(at url: URL = settingsURL) throws -> Plan {
+        let original = try? Data(contentsOf: url)
         var settings = try readSettings(url)
         let before = existingCommands(in: settings)
         if var hooks = settings["hooks"] as? [String: Any], before.contains(where: { isWisp($0.command) }) {
             dropWisp(from: &hooks)
             settings["hooks"] = hooks.isEmpty ? nil : hooks
         }
-        return try makePlan(at: url, settings: settings, before: before)
+        return try makePlan(at: url, original: original, settings: settings, before: before)
     }
 
-    private static func makePlan(at url: URL, settings: [String: Any], before: [Entry]) throws -> Plan {
+    private static func makePlan(at url: URL, original: Data?, settings: [String: Any], before: [Entry]) throws -> Plan {
         let changes = diff(before: before, after: existingCommands(in: settings))
         let data = try JSONSerialization.data(
             withJSONObject: settings,
@@ -102,27 +106,32 @@ enum HookInstaller {
             backup = folder.appendingPathComponent("settings.json.wisp-backup-\(stamp)-\(copy)")
             copy += 1
         }
-        return Plan(settingsURL: url, backupURL: backup, updated: data, changes: changes)
+        return Plan(settingsURL: url, backupURL: backup, original: original, updated: data, changes: changes)
     }
 
     static func apply(_ plan: Plan) throws {
         let fm = FileManager.default
         try fm.createDirectory(at: plan.settingsURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-        if fm.fileExists(atPath: plan.settingsURL.path) {
-            try fm.copyItem(at: plan.settingsURL, to: plan.backupURL)
+        // Changed while the sheet was open: writing the plan would undo that change.
+        guard (try? Data(contentsOf: plan.settingsURL)) == plan.original else { throw InstallError.changed }
+        // A link (into a dotfiles folder) stays a link: read and write the file it points to.
+        let file = plan.settingsURL.resolvingSymlinksInPath()
+        if fm.fileExists(atPath: file.path) {
+            try fm.copyItem(at: file, to: plan.backupURL)
         }
         var data = plan.updated
         data.append(0x0A)
-        try data.write(to: plan.settingsURL, options: .atomic)
+        try data.write(to: file, options: .atomic)
     }
 
     enum InstallError: LocalizedError {
-        case noHelper, unreadable
+        case noHelper, unreadable, changed
 
         var errorDescription: String? {
             switch self {
             case .noHelper: String(localized: "wisp-hook is missing from the app.")
             case .unreadable: String(localized: "~/.claude/settings.json is not valid JSON; nothing was changed.")
+            case .changed: String(localized: "~/.claude/settings.json changed in the meantime; nothing was written. Try again.")
             }
         }
     }

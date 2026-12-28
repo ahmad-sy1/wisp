@@ -64,6 +64,26 @@ final class HookInstallerTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: plan.backupURL), before)
     }
 
+    func testRefusesWhenTheFileChangedSinceThePlan() throws {
+        try write(#"{"hooks":{"Stop":[{"hooks":[{"command":"wisp-hook"}]}]}}"#)
+        let plan = try HookInstaller.removalPlan(at: file)
+        try write(#"{"model":"opus"}"#)
+        XCTAssertThrowsError(try HookInstaller.apply(plan))
+        XCTAssertEqual(try read(), ["model": "opus"])
+        XCTAssertFalse(FileManager.default.fileExists(atPath: plan.backupURL.path))
+    }
+
+    func testKeepsALinkedFileLinked() throws {
+        let target = folder.appendingPathComponent("dotfiles.json")
+        try Data(#"{"model":"opus","hooks":{"Stop":[{"hooks":[{"command":"wisp-hook"}]}]}}"#.utf8).write(to: target)
+        try FileManager.default.createSymbolicLink(at: file, withDestinationURL: target)
+        let plan = try HookInstaller.removalPlan(at: file)
+        try HookInstaller.apply(plan)
+        XCTAssertNoThrow(try FileManager.default.destinationOfSymbolicLink(atPath: file.path))
+        XCTAssertFalse(HookInstaller.hasHooks(at: target))
+        XCTAssertThrowsError(try FileManager.default.destinationOfSymbolicLink(atPath: plan.backupURL.path))
+    }
+
     func testRefusesAFileThatIsNotJSON() throws {
         try write("{ not json")
         XCTAssertThrowsError(try HookInstaller.removalPlan(at: file))
