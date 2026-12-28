@@ -1,9 +1,12 @@
 import SwiftUI
 
-/// Settings → General → Claude Code: hook status and the confirm-before-write installer.
+/// Settings → General → Claude Code: hook status and the confirm-before-write installer
+/// and remover.
 struct ClaudeHooksGroup: View {
     @State private var status = HookInstaller.status()
+    @State private var hasHooks = HookInstaller.hasHooks()
     @State private var plan: HookInstaller.Plan?
+    @State private var isRemoving = false
     @State private var message: String?
 
     var body: some View {
@@ -16,9 +19,18 @@ struct ClaudeHooksGroup: View {
                     }
                 }
             } trailing: {
-                Button(status == .installed ? String(localized: "Reinstall…") : String(localized: "Install…")) { prepare() }
+                HStack(spacing: 8) {
+                    if hasHooks {
+                        Button(String(localized: "Remove…")) { prepare(removing: true) }
+                            .buttonStyle(.settings)
+                            .help("Do this before you delete wisp")
+                    }
+                    Button(status == .installed ? String(localized: "Reinstall…") : String(localized: "Install…")) {
+                        prepare(removing: false)
+                    }
                     .buttonStyle(.settings)
                     .disabled(status == .noHelper)
+                }
             }
             .padding(.vertical, 6)
         }
@@ -36,9 +48,11 @@ struct ClaudeHooksGroup: View {
         }
     }
 
-    private func prepare() {
+    private func prepare(removing: Bool) {
+        message = nil
+        isRemoving = removing
         do {
-            plan = try HookInstaller.plan()
+            plan = try removing ? HookInstaller.removalPlan() : HookInstaller.plan()
         } catch {
             message = error.localizedDescription
         }
@@ -82,7 +96,7 @@ struct ClaudeHooksGroup: View {
                 Spacer()
                 Button("Cancel", role: .cancel) { self.plan = nil }
                     .keyboardShortcut(.cancelAction)
-                Button("Install") { install(plan) }
+                Button(isRemoving ? String(localized: "Remove") : String(localized: "Install")) { apply(plan) }
                     .keyboardShortcut(.defaultAction)
                     .disabled(plan.changes.isEmpty)
             }
@@ -91,14 +105,18 @@ struct ClaudeHooksGroup: View {
         .frame(width: 560)
     }
 
-    private func install(_ plan: HookInstaller.Plan) {
+    private func apply(_ plan: HookInstaller.Plan) {
         do {
             try HookInstaller.apply(plan)
-            message = String(localized: "Installed. Backup: \(plan.backupURL.path)")
+            message =
+                isRemoving
+                ? String(localized: "Removed. Backup: \(plan.backupURL.path)")
+                : String(localized: "Installed. Backup: \(plan.backupURL.path)")
         } catch {
             message = String(localized: "Failed: \(error.localizedDescription)")
         }
         self.plan = nil
         status = HookInstaller.status()
+        hasHooks = HookInstaller.hasHooks()
     }
 }
