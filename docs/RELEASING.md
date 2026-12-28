@@ -32,7 +32,7 @@ xcrun notarytool history --keychain-profile wisp-notary
 The script stops with a clear message unless you are on a clean `main` that matches `origin/main`, the tag doesn't exist yet, and the certificate and notary profile are both found. Then it:
 
 1. builds Release, signed with the Developer ID (hardened runtime, secure timestamp);
-2. verifies the signature, zips the app and submits it to Apple's notary service, waiting for the result;
+2. verifies the signature, checks that nothing carries the debugging right `get-task-allow` (Apple refuses it), zips the app and submits it to Apple's notary service, waiting for the result;
 3. staples the ticket to the app and checks it with `spctl`;
 4. zips the stapled app, tags `v<version>`, pushes the tag and creates the GitHub Release with the zip.
 

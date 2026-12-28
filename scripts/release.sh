@@ -50,6 +50,10 @@ xcodebuild -scheme wisp -configuration Release -destination "generic/platform=ma
   CONFIGURATION_BUILD_DIR="$OUT"
 
 codesign --verify --strict --deep "$APP"
+for BINARY in "$APP" "$APP/Contents/MacOS/wisp-hook" "$APP/Contents/Resources/libNowPlayingBridge.dylib"; do
+  ENTITLEMENTS=$(codesign -d --entitlements - "$BINARY" 2>/dev/null) || fail "can't read the signature of $BINARY"
+  case "$ENTITLEMENTS" in *get-task-allow*) fail "$BINARY has get-task-allow; Apple won't notarize it" ;; esac
+done
 
 # ── 3. Notarize + staple ──────────────────────────────────────────────────────
 ditto -c -k --keepParent "$APP" "$ZIP"
