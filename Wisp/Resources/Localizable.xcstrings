@@ -6631,6 +6631,16 @@
         }
       }
     },
+    "This week %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze week %@"
+          }
+        }
+      }
+    },
     "Tick animation" : {
       "localizations" : {
         "nl" : {
@@ -7137,6 +7147,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Week"
+          }
+        }
+      }
+    },
+    "Week %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Week %@"
           }
         }
       }

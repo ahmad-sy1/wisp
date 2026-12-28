@@ -46,7 +46,7 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [11.1](../design/boards/11.1-open-notch-home-layouts.png) | Home with 4, 3, 2 and 1 places |
 | [11.2](../design/boards/11.2-home-items-three-sizes.png) | Home items in three sizes (the large *In progress* with focus time and last commit comes later) |
 | [11.3](../design/boards/11.3-integration-tab-template.png) | template for an integration's tab: metrics (WHOOP), list, *No data yet*, *Connection lost* |
-| [11.4](../design/boards/11.4-home-focus-tile.png) | Home: the *Focus* tile with a goal, without, during a session, and wide (planned) |
+| [11.4](../design/boards/11.4-home-focus-tile.png) | Home: the *Focus* tile with a goal, without, during a session, and wide |
 | [12](../design/boards/12-departure.png) | Departure |
 | [13](../design/boards/13-github.png) | GitHub |
 | [14](../design/boards/14-settings-departure.png) | Settings: Departure |
@@ -417,6 +417,8 @@ Settings → Notch shows Home apart as the fixed first tab, and marks the rows t
 Places in the 572 × 150 pt area: small 281 × 70, medium 281 × 150, large 572 × 150. Four is 2 × 2, three is medium left with two small, two is two medium, one is large. *In progress* is one of the things to place, so leaving it out hides it. Until you choose, Home shows *In progress*, GitHub and Music.
 
 Less room means less information, never smaller text. Settings → Notch has the plan and *Edit*; the chooser is a popover. Each thing appears once: picking one that is elsewhere swaps the two.
+
+*Focus* (board 11.4): the board's wide tile is the medium place, with wider bars in the large one. The board's small tiles are portrait, which Home doesn't have, so in a small place their content sits in one line. A session shows in every size.
 
 Not on Home yet: WHOOP (board 11.2) comes with its Settings page (board 10.9), Notion with its integration. *In progress* large is the medium card at full width for now. The next event uses today's calendar and says *Nothing planned* otherwise.
 
