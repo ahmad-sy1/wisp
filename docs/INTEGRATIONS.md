@@ -207,5 +207,6 @@ Docs: <https://open-meteo.com/en/docs>, <https://open-meteo.com/en/docs/geocodin
 
 - Forecast: `GET https://api.open-meteo.com/v1/forecast` with `latitude`, `longitude`, `current=temperature_2m,weather_code,is_day`, `hourly=precipitation_probability,precipitation`, `daily=temperature_2m_max,temperature_2m_min`, `timezone=auto`, `timeformat=unixtime`, `forecast_days=2`.
 - Places: `GET https://geocoding-api.open-meteo.com/v1/search?name=…&count=5&language=nl`, only when you search in Settings.
+- Credit: the data is CC BY 4.0, so *Settings → Calendar & weather* and *Settings → Departure* show *Weather data by Open-Meteo.com · CC BY 4.0*, with a link to each.
 - Free for non-commercial use, no key, no account. Only the coordinates of the chosen place are sent; no location permission is needed. Default: Nijmegen.
 - `weather_code` is a WMO code; wisp maps it to a Dutch description and an SF Symbol (`WeatherCode` in `Wisp/Agenda/Weather.swift`).
