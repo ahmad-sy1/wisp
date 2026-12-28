@@ -328,7 +328,7 @@ Two cards in the fixed 150 pt area (boards 9.1–9.6):
 | Video in a browser | 9.2 | same, the video thumbnail as artwork, or a dark red tile with a play icon |
 | Paused | 9.3 | flat grey dashes and *Gepauzeerd*; closed notch: grey dots, gone after a minute |
 | Nothing playing | 9.4 | empty artwork, *Er speelt niets*, a white *Open Spotify* button; right card waits (*Wacht op geluid*) |
-| Before permission | 9.5 | the right card asks *Laat wisp meeluisteren?* with *Toestaan* and *Niet nu* |
+| Before permission | 9.5 | the right card asks for the permission, with *Allow* and *Not now* |
 
 Deliberate differences from the boards:
 

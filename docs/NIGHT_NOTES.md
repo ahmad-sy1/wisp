@@ -1,5 +1,7 @@
 # Night notes
 
+> Kept as history: how things stood on 5 November 2026. For today, see [ROADMAP.md](ROADMAP.md) and [INTEGRATIONS.md](INTEGRATIONS.md).
+
 Log of the overnight work on **CI & PR Radar** and the **departure assistant** (5 Nov 2026). Newest state of this file is on the last branch of the stack.
 
 ## What I found

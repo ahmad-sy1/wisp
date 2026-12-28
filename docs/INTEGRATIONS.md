@@ -8,8 +8,10 @@ Golden rule: **check the official documentation when you build or change an inte
 | Gmail | ✓ live | address + Google app password |
 | Now Playing | ✓ live | nothing |
 | Live spectrum | ✓ live | one-time *System Audio Recording* permission |
-| GitHub | planned | sign in with GitHub |
-| Notion | planned | sign in with Notion |
+| GitHub | ✓ live | your `gh` login, or a token |
+| Departure | ✓ live | a home address; a free NS key for train details |
+| Notion | in review ([#77](https://github.com/ahmad-sy1/wisp/pull/77)) | the token of your own Notion integration |
+| n8n | in review ([#78](https://github.com/ahmad-sy1/wisp/pull/78)) | an API key and the server's address |
 | WHOOP | ✓ live | your own WHOOP developer app, then sign in with WHOOP |
 | Docker | ✓ live | nothing: the engine's Unix socket on this Mac |
 | Vercel | ✓ live | a personal token |
@@ -32,13 +34,13 @@ wisp registers `wisp-hook` for these events (timeout 10 s, 120 s for permission 
 | Hook | Effect in wisp |
 |---|---|
 | `SessionStart` | creates the session: host app, project folder, branch |
-| `UserPromptSubmit` | state *Bezig* |
-| `PreToolUse` | state *Bezig · ‹tool›* |
-| `PostToolUse`, `PostToolUseFailure` | stays *Bezig* |
-| `Notification` | "…permission…" → *Wacht op toestemming*; a message ending in `?` → *Heeft een vraag* |
+| `UserPromptSubmit` | state *Working* |
+| `PreToolUse` | state *Working · ‹tool›* |
+| `PostToolUse`, `PostToolUseFailure` | stays *Working* |
+| `Notification` | "…permission…" → *Waiting for permission*; a message ending in `?` → *Has a question for you* |
 | `PermissionRequest` | opens the notch with the approval card (see below) |
-| `Stop` | *Klaar · ‹time› gefocust* |
-| `StopFailure` | *Gestopt met een fout* |
+| `Stop` | *Done · ‹time› focused* |
+| `StopFailure` | *Stopped with an error* |
 | `SessionEnd` | removes the session |
 
 ### What reaches the app
@@ -78,20 +80,20 @@ If wisp is shared with more people later, "Sign in with Google" (OAuth) is frien
 - Source: MediaRemote (private framework), through the perl-loaded bridge described in [ARCHITECTURE.md](ARCHITECTURE.md#music).
 - Works with anything that shows up in Control Center: Spotify, Music, Podcasts, YouTube and other video in Safari, Brave, Chrome…
 - Commands: play/pause, next, previous. Volume and output device come from Core Audio, not from the playing app.
-- Source label: the app's name (Spotify, Muziek, Brave Browser…). macOS reports which *app* plays, not which website, so a browser shows the browser's name rather than "YouTube".
+- Source label: the app's name (Spotify, Music, Brave Browser…). macOS reports which *app* plays, not which website, so a browser shows the browser's name rather than "YouTube".
 - Not available: an "up next" queue, the stream's bitrate, the codec, AirPods battery. macOS does not expose these reliably, so wisp only shows what it can measure.
 
 ## Live spectrum (system audio)
 
 - Core Audio process taps (macOS 14.2+): wisp listens to the playing app's audio while the spectrum is visible. See [ARCHITECTURE.md](ARCHITECTURE.md#live-spectrum).
-- Permission: macOS's *System Audio Recording* (Privacy & Security). wisp asks inside the Music tab first (board 9.5); *Niet nu*, or Settings → Music → *Live spectrum*, turns it off.
+- Permission: macOS's *System Audio Recording* (Privacy & Security). wisp asks inside the Music tab first (board 9.5); *Not now*, or Settings → Music → *Live spectrum*, turns it off.
 - Nothing is recorded, written to disk or sent anywhere: each block of samples goes through the FFT and is dropped.
 
 ## GitHub (CI & PR radar)
 
 Docs: <https://docs.github.com/en/rest>
 
-- **Sign-in:** after a click wisp copies the login of the GitHub CLI (`gh auth token`) to its own Keychain item, or you paste a personal access token (classic with `repo` and `read:user`, or fine-grained with read access to pull requests, checks and commit statuses). Nothing is saved anywhere else. OAuth with PKCE (below) can replace this once wisp is registered as an OAuth app.
+- **Sign-in:** after a click wisp copies the login of the GitHub CLI (`gh auth token`) to its own Keychain item, or you paste a personal access token (classic with `repo` and `read:user`, or fine-grained with read access to pull requests, checks and commit statuses). Nothing is saved anywhere else. OAuth can replace this once wisp is registered as an OAuth app.
 - **Each round:** `GET /search/issues` twice (`is:pr is:open author:@me`, `is:pr is:open review-requested:@me`) and, per pull request of yours, `GET /repos/{repo}/commits/{sha}/check-runs` and `/status`. The head commit (`/pulls/{n}`) and comments (`/issues/{n}/comments`, `/pulls/{n}/comments`, `/pulls/{n}/reviews`) are only fetched when the search says `updated_at` moved.
 - **Rate limits:** every GET sends `If-None-Match`; a 304 doesn't count against the limit. wisp reads `x-ratelimit-remaining` and `-reset`, waits for the reset below 100 requests left, and obeys `Retry-After`.
 - **Polling:** 25 s while a run is going, 60 s for five minutes after a change, otherwise 3 min. Failures back off from 1 to 15 min. Nothing runs while disconnected, asleep or with the screen locked.
@@ -171,20 +173,12 @@ Docs: <https://cal.com/docs/api-reference/v2/bookings/get-all-bookings>
 - **Reading**: `GET /v2/bookings?status=upcoming&take=10&sortStart=asc`. Cancelled and rejected bookings are left out. The title drops Cal.com's *between host and attendee* (and its Dutch, German and Spanish versions). *Join* is `meetingUrl` (or `location` when it is a web address); the place is named from the link (Cal Video, Zoom, Google Meet, Teams, Whereby) or is the location's text.
 - **Closed notch**: from ten minutes before a booking until five minutes after it began, *10 min* (then *now*) with a blue *Join* when there is a video link. It needs no polling: one wake-up when a booking comes within ten minutes, one a minute while it shows. Polling every 5 minutes with the notch closed only keeps the list fresh while this is on.
 
-## Planned: Notion
-
-Plan: like WHOOP, Notion's token exchange needs a client secret, so it follows the same flow: the client ID and secret of your own Notion integration in the Manage window, then Notion's sign-in in the browser, back on `wisp://oauth/notion`. Tokens are stored in the Keychain.
-
-| Service | Home tile | Data |
-|---|---|---|
-| Notion | *2 bijgewerkt* | pages edited today |
-
 ## Agenda (EventKit)
 
 Docs: <https://developer.apple.com/documentation/eventkit>
 
 - Source: the macOS Calendar app, so every account in it counts (iCloud, Google, Exchange…). No key or sign-in of its own.
-- Permission: *Agenda's* under Privacy & Security, asked from the Agenda tab or Settings → Calendar & weather (`NSCalendarsFullAccessUsageDescription`). Reading needs full access; wisp never writes.
+- Permission: *Calendars* under Privacy & Security, asked from the Agenda tab or Settings → Calendar & weather (`NSCalendarsFullAccessUsageDescription`). Reading needs full access; wisp never writes.
 - Read: today's events (title, start, end, all-day, calendar and its colour) from the calendars that are switched on in Settings. Nothing is stored or sent.
 - The focus timer asks for the timed event that is on right now, to name the task.
 
@@ -208,4 +202,4 @@ Docs: <https://open-meteo.com/en/docs>, <https://open-meteo.com/en/docs/geocodin
 - Forecast: `GET https://api.open-meteo.com/v1/forecast` with `latitude`, `longitude`, `current=temperature_2m,weather_code,is_day`, `hourly=precipitation_probability,precipitation`, `daily=temperature_2m_max,temperature_2m_min`, `timezone=auto`, `timeformat=unixtime`, `forecast_days=2`.
 - Places: `GET https://geocoding-api.open-meteo.com/v1/search?name=…&count=5&language=nl`, only when you search in Settings.
 - Free for non-commercial use, no key, no account. Only the coordinates of the chosen place are sent; no location permission is needed. Default: Nijmegen.
-- `weather_code` is a WMO code; wisp maps it to a Dutch description and an SF Symbol (`WeatherCode` in `Wisp/Agenda/Weather.swift`).
+- `weather_code` is a WMO code; wisp maps it to a description and an SF Symbol (`WeatherCode` in `Wisp/Agenda/Weather.swift`).
