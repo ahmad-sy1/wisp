@@ -171,7 +171,7 @@ Open **Settings**: click the notch, then the sliders icon on the right. On a ful
 
 | What | Why | How |
 |---|---|---|
-| **Claude Code hooks** | live sessions and approvals | *General → Claude Code → Install…* shows exactly which lines it adds to `~/.claude/settings.json`. Nothing is written until you click *Install*, and a dated backup is made first. Restart running Claude Code sessions afterwards. |
+| **Claude Code hooks** | live sessions and approvals | *General → Claude Code → Install…* shows exactly which lines it adds to `~/.claude/settings.json`. Nothing is written until you click *Install*, and a dated backup is made first. Restart running Claude Code sessions afterwards. *Remove…* takes them out again. |
 | **Gmail** | the Mail tab and unread badge | *Integrations → Add integration → Gmail*: your address and a Google [app password](https://myaccount.google.com/apppasswords). Both are stored in the Keychain only. |
 | **Calendar & weather** | the Agenda tab | Calendar access (macOS asks once), which calendars count, how a shift is recognised (the word *dienst* or a calendar), and the place for the weather (Nijmegen by default). |
 | **Departure** | the Departure tab and countdown | *Settings → Departure*: your home address (nothing runs without one) and how you travel. For lines, tracks and delays, add a free [NS key](https://apiportal.ns.nl) under *Integrations*. Your home address and event locations go to Apple for routes. |
@@ -186,6 +186,15 @@ Open **Settings**: click the notch, then the sliders icon on the right. On a ful
 | **Open at login** | wisp is always there | One toggle. |
 
 Music needs no setup. The live spectrum asks once for macOS's *System Audio Recording* permission; *Settings → Music* turns it on or off.
+
+## Uninstall
+
+1. **First remove the hooks**: *Settings → General → Claude Code → Remove…*, check the list and click *Remove*. Skip this and Claude Code reports an error for every hook, because `wisp-hook` is gone. Restart running Claude Code sessions afterwards.
+2. Disconnect your integrations under *Settings → Integrations*, so their keys leave the Keychain, and switch off *Open at login*.
+3. Quit wisp and delete `/Applications/wisp.app`.
+4. For the rest of its data (notes, clipboard and focus history, settings): delete `~/Library/Application Support/wisp` and run `defaults delete com.ahmadalasmi.wisp`.
+
+Already deleted wisp? Open `~/.claude/settings.json` and take out the entries under `hooks` whose command contains `wisp-hook`, or install wisp again and start at step 1.
 
 ## Things to try
 

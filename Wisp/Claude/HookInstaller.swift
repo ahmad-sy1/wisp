@@ -1,8 +1,8 @@
 import Foundation
 
-/// Adds wisp's hooks to `~/.claude/settings.json`.
+/// Adds wisp's hooks to `~/.claude/settings.json`, and takes them out again.
 ///
-/// Never overwrites blindly: `plan()` builds the merged file and a readable list of
+/// Never overwrites blindly: `plan()` and `removalPlan()` build the new file and a readable list of
 /// changes; nothing is written until the user confirms and `apply()` runs, which
 /// first saves a dated backup next to the original.
 enum HookInstaller {
@@ -52,36 +52,41 @@ enum HookInstaller {
         return all == [command] && complete ? .installed : .otherPath
     }
 
+    /// Whether any wisp hook is in the file, from this copy of wisp or another.
+    static func hasHooks(at url: URL = settingsURL) -> Bool {
+        existingCommands(in: (try? readSettings(url)) ?? [:]).contains { isWisp($0.command) }
+    }
+
     static func plan(at url: URL = settingsURL, command: String? = command) throws -> Plan {
         guard let command else { throw InstallError.noHelper }
         var settings = try readSettings(url)
         let before = existingCommands(in: settings)
 
         var hooks = settings["hooks"] as? [String: Any] ?? [:]
-        // Drop old wisp entries, keeping everything else.
-        for (event, value) in hooks {
-            guard let groups = value as? [[String: Any]] else { continue }
-            let kept: [[String: Any]] = groups.compactMap { group in
-                var group = group
-                let entries = (group["hooks"] as? [[String: Any]] ?? []).filter { entry in
-                    let cmd = entry["command"] as? String ?? ""
-                    return !isWisp(cmd)
-                }
-                guard !entries.isEmpty else { return nil }
-                group["hooks"] = entries
-                return group
-            }
-            hooks[event] = kept.isEmpty ? nil : kept
-        }
+        dropWisp(from: &hooks)
         for (event, timeout) in events {
             var groups = hooks[event] as? [[String: Any]] ?? []
             groups.append(["hooks": [["type": "command", "command": command, "timeout": timeout]]])
             hooks[event] = groups
         }
         settings["hooks"] = hooks
+        return try makePlan(at: url, settings: settings, before: before)
+    }
 
-        let after = existingCommands(in: settings)
-        let changes = diff(before: before, after: after)
+    /// Takes every wisp hook out, also those of another copy of wisp, and leaves the rest.
+    /// Needs no helper, so it still works when `wisp-hook` is missing.
+    static func removalPlan(at url: URL = settingsURL) throws -> Plan {
+        var settings = try readSettings(url)
+        let before = existingCommands(in: settings)
+        if var hooks = settings["hooks"] as? [String: Any], before.contains(where: { isWisp($0.command) }) {
+            dropWisp(from: &hooks)
+            settings["hooks"] = hooks.isEmpty ? nil : hooks
+        }
+        return try makePlan(at: url, settings: settings, before: before)
+    }
+
+    private static func makePlan(at url: URL, settings: [String: Any], before: [Entry]) throws -> Plan {
+        let changes = diff(before: before, after: existingCommands(in: settings))
         let data = try JSONSerialization.data(
             withJSONObject: settings,
             options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
@@ -89,7 +94,14 @@ enum HookInstaller {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyyMMdd-HHmmss"
         let stamp = formatter.string(from: Date())
-        let backup = url.deletingLastPathComponent().appendingPathComponent("settings.json.wisp-backup-\(stamp)")
+        let folder = url.deletingLastPathComponent()
+        var backup = folder.appendingPathComponent("settings.json.wisp-backup-\(stamp)")
+        // Two changes within a second each keep their own backup.
+        var copy = 2
+        while FileManager.default.fileExists(atPath: backup.path) {
+            backup = folder.appendingPathComponent("settings.json.wisp-backup-\(stamp)-\(copy)")
+            copy += 1
+        }
         return Plan(settingsURL: url, backupURL: backup, updated: data, changes: changes)
     }
 
@@ -116,6 +128,27 @@ enum HookInstaller {
     }
 
     // MARK: - Helpers
+
+    /// Removes wisp's own entries, and the groups and events that only held those.
+    private static func dropWisp(from hooks: inout [String: Any]) {
+        for (event, value) in hooks {
+            guard let groups = value as? [[String: Any]] else { continue }
+            let kept: [[String: Any]] = groups.compactMap { group in
+                let entries = group["hooks"] as? [[String: Any]] ?? []
+                let others = entries.filter { !isWisp($0["command"] as? String ?? "") }
+                if others.count == entries.count { return group }
+                guard !others.isEmpty else { return nil }
+                var group = group
+                group["hooks"] = others
+                return group
+            }
+            if kept.isEmpty, !groups.isEmpty {
+                hooks[event] = nil
+            } else {
+                hooks[event] = kept
+            }
+        }
+    }
 
     private static func readSettings(_ url: URL) throws -> [String: Any] {
         guard FileManager.default.fileExists(atPath: url.path) else { return [:] }
