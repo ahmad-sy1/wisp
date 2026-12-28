@@ -8,6 +8,9 @@ struct SettingsPage<Content: View, Action: View>: View {
     let title: String
     var subtitle: String?
     var note: String?
+    /// An integration's page: its tile before the title and its connection below (board 10.9).
+    var icon: ServiceIcon?
+    var status: SettingsStatus?
     @ViewBuilder var action: Action
     @ViewBuilder var content: Content
 
@@ -32,8 +35,9 @@ struct SettingsPage<Content: View, Action: View>: View {
 
     private var page: some View {
         VStack(alignment: .leading, spacing: 22) {
-            HStack(alignment: .top, spacing: 16) {
-                VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: icon == nil ? .top : .center, spacing: 16) {
+                icon
+                VStack(alignment: .leading, spacing: icon == nil ? 4 : 1) {
                     Text(title)
                         .font(.system(size: 26, weight: .bold))
                     if let subtitle {
@@ -41,6 +45,9 @@ struct SettingsPage<Content: View, Action: View>: View {
                             .font(.system(size: 13))
                             .foregroundStyle(Theme.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let status {
+                        status.font(.system(size: 12.5)).foregroundStyle(Theme.textSecondary).lineLimit(1)
                     }
                 }
                 Spacer(minLength: 0)

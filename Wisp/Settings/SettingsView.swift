@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The pages of the Settings window (boards 10.1–10.6, 10.10).
 enum SettingsPageID: String, CaseIterable, Identifiable {
-    case general, notch, integrations, agenda, departure, github, docker, stripe, resend, calcom, music, focus
+    case general, notch, integrations, agenda, departure, github, whoop, docker, stripe, resend, calcom, music, focus
 
     var id: String { rawValue }
 
@@ -14,6 +14,7 @@ enum SettingsPageID: String, CaseIterable, Identifiable {
         case .agenda: String(localized: "Calendar & weather")
         case .departure: String(localized: "Departure")
         case .github: "GitHub"
+        case .whoop: "WHOOP"
         case .docker: "Docker"
         case .stripe: "Stripe"
         case .resend: "Resend"
@@ -27,11 +28,12 @@ enum SettingsPageID: String, CaseIterable, Identifiable {
     static func page(of id: IntegrationID) -> SettingsPageID? {
         switch id {
         case .github: .github
+        case .whoop: .whoop
         case .docker: .docker
         case .stripe: .stripe
         case .resend: .resend
         case .calcom: .calcom
-        case .gmail, .ns, .whoop, .vercel: nil
+        case .gmail, .ns, .vercel: nil
         }
     }
 
@@ -47,6 +49,7 @@ enum SettingsPageID: String, CaseIterable, Identifiable {
         case .agenda: "calendar"
         case .departure: "tram"
         case .github: WispGlyph.pullRequest
+        case .whoop: WispTab.whoop.symbol
         case .docker: WispTab.docker.symbol
         case .stripe: WispTab.stripe.symbol
         case .resend: WispTab.resend.symbol
@@ -199,6 +202,7 @@ struct SettingsView: View {
         case .agenda: CalendarPage(agenda: .shared, weather: .shared)
         case .departure: DeparturePage(store: .shared, agenda: .shared)
         case .github: GitHubPage(store: .shared)
+        case .whoop: WhoopPage(store: .shared)
         case .docker: DockerPage(store: .shared)
         case .stripe: StripePage(store: .shared)
         case .resend: ResendPage(store: .shared)

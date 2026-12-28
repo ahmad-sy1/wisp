@@ -220,3 +220,12 @@ extension VercelCompact {
         }
     }
 }
+
+extension StatusWings {
+    /// This morning's recovery, in the colour of its zone.
+    init(recovery: WhoopToday.Recovery) {
+        self.init(
+            icon: .none, left: String(localized: "Recovery"), right: "\(recovery.score)%",
+            rightColor: WhoopColors.zone(recovery.score), tab: .whoop)
+    }
+}

@@ -161,6 +161,7 @@ WHOOP v2 API ◄─ WhoopClient (actor: token refresh, one at a time) ◄─ Who
 - `Wisp/WHOOP/Core` is free of UI and compiled by the tests: `WhoopOAuth` (authorize URL, callback parsing, token requests), `WhoopClient` (requests, a 401 means one refresh, a refused refresh means `signedOut`), `WhoopParser` (the v2 collections → `WhoopToday`).
 - **`WhoopStore`** keeps the client ID, secret and tokens in the Keychain and the scores in memory. While connected one task sleeps 30 minutes between rounds; waking from sleep and opening the tab ask again if the last answer is older. `signIn` waits for the browser with a checked continuation that the callback, a five-minute timeout or closing the Manage window resolves.
 - **The tab** is `WhoopTab` on the shared `IntegrationTab` template (board 11.3). It only exists while WHOOP is connected: the store sets `Preferences.unavailableTabs`, which `availableTabs` (Settings → Notch) and `visibleTabs` (the tab bar) leave out. A first connection puts the tab right after GitHub, so it doesn't land in *More*. `-whoopDemo data|empty|signedOut` draws the tab without an account.
+- **The morning**: `WhoopMorning` decides whether today's score shows on the closed notch: from the chosen time until noon, only a score WHOOP made today, until the panel opens. One pending wake-up waits for the next start or end of a morning. `-whoopDemo morning` shows it.
 
 ## Docker
 

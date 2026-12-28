@@ -581,6 +581,16 @@
         }
       }
     },
+    "%lld%% performance" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%% prestatie"
+          }
+        }
+      }
+    },
     "%lldh" : {
       "localizations" : {
         "nl" : {
@@ -811,6 +821,16 @@
         }
       }
     },
+    "A short flash, once in the morning when your score is in" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een korte flits, één keer per ochtend als je score er is"
+          }
+        }
+      }
+    },
     "A soft sound with notifications" : {
       "localizations" : {
         "nl" : {
@@ -827,6 +847,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Een streakdag is een gekozen dag waarop je je doel haalt (25 minuten zonder doel). Andere dagen breken je streak nooit, en vandaag kan hem pas breken als de dag voorbij is."
+          }
+        }
+      }
+    },
+    "A tile with today's recovery" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een tegel met je herstel van vandaag"
           }
         }
       }
@@ -2581,6 +2611,26 @@
         }
       }
     },
+    "Disconnect WHOOP" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHOOP ontkoppelen"
+          }
+        }
+      }
+    },
+    "Disconnect WHOOP?" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHOOP ontkoppelen?"
+          }
+        }
+      }
+    },
     "Do not disturb during focus" : {
       "localizations" : {
         "nl" : {
@@ -3141,6 +3191,16 @@
         }
       }
     },
+    "Good to push" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je kunt voluit"
+          }
+        }
+      }
+    },
     "Google rejected this app password. Check that 2-step verification is on and paste it again." : {
       "localizations" : {
         "nl" : {
@@ -3157,6 +3217,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NAAR HUIS"
+          }
+        }
+      }
+    },
+    "HRV" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HRV"
           }
         }
       }
@@ -3851,6 +3921,16 @@
         }
       }
     },
+    "Morning starts at" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ochtend begint om"
+          }
+        }
+      }
+    },
     "Moves it to the Gmail trash" : {
       "localizations" : {
         "nl" : {
@@ -4461,6 +4541,16 @@
         }
       }
     },
+    "Notifications" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldingen"
+          }
+        }
+      }
+    },
     "Notifications in the notch" : {
       "localizations" : {
         "nl" : {
@@ -4567,6 +4657,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alleen een korte groene flits"
+          }
+        }
+      }
+    },
+    "Only in the morning, until you open wisp" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen 's ochtends, tot je wisp opent"
           }
         }
       }
@@ -5061,6 +5161,16 @@
         }
       }
     },
+    "RECOVERY" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HERSTEL"
+          }
+        }
+      }
+    },
     "Rain check" : {
       "localizations" : {
         "nl" : {
@@ -5221,12 +5331,72 @@
         }
       }
     },
+    "Recovery %lld%%" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstel %lld%%"
+          }
+        }
+      }
+    },
     "Recovery 68% · sleep 7h 12m" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Herstel 68% · slaap 7h 12m"
+          }
+        }
+      }
+    },
+    "Recovery in the closed notch" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstel in de dichte notch"
+          }
+        }
+      }
+    },
+    "Recovery is ready" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstel is binnen"
+          }
+        }
+      }
+    },
+    "Recovery not scored yet" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstel nog niet binnen"
+          }
+        }
+      }
+    },
+    "Recovery on Home" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstel op Home"
+          }
+        }
+      }
+    },
+    "Recovery shows up from this time, until noon" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstel verschijnt vanaf dit tijdstip, tot 12 uur"
           }
         }
       }
@@ -5431,6 +5601,16 @@
         }
       }
     },
+    "Resting HR" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rusthartslag"
+          }
+        }
+      }
+    },
     "Restricted key" : {
       "localizations" : {
         "nl" : {
@@ -5591,12 +5771,32 @@
         }
       }
     },
+    "SLEEP" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SLAAP"
+          }
+        }
+      }
+    },
     "SPECTRUM" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "SPECTRUM"
+          }
+        }
+      }
+    },
+    "STRAIN" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BELASTING"
           }
         }
       }
@@ -5637,6 +5837,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schaal 0–21"
+          }
+        }
+      }
+    },
+    "Score" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Score"
+          }
+        }
+      }
+    },
+    "Score is 0 to 21, percent is easier to read" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Score is 0 tot 21, procenten lezen makkelijker"
           }
         }
       }
@@ -5941,6 +6161,16 @@
         }
       }
     },
+    "Show strain as" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon belasting als"
+          }
+        }
+      }
+    },
     "Show tile on Home" : {
       "localizations" : {
         "nl" : {
@@ -6027,6 +6257,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Slaap"
+          }
+        }
+      }
+    },
+    "Sleep %@ · Strain %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slaap %@ · Belasting %@"
           }
         }
       }
@@ -6417,6 +6657,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tabs · verbonden integraties verschijnen hier vanzelf"
+          }
+        }
+      }
+    },
+    "Take it easy" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doe het rustig aan"
+          }
+        }
+      }
+    },
+    "Take it steady" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rustig opbouwen"
           }
         }
       }
@@ -8032,6 +8292,16 @@
         }
       }
     },
+    "signed in as %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ingelogd als %@"
+          }
+        }
+      }
+    },
     "snow" : {
       "localizations" : {
         "nl" : {
@@ -8048,6 +8318,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sneeuwbuien"
+          }
+        }
+      }
+    },
+    "synced %lld min ago" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min geleden bijgewerkt"
+          }
+        }
+      }
+    },
+    "synced just now" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "net bijgewerkt"
           }
         }
       }
@@ -8138,6 +8428,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "website mislukt · Productie"
+          }
+        }
+      }
+    },
+    "wisp checks WHOOP every 30 minutes. Your data stays on this Mac." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wisp vraagt WHOOP elke 30 minuten. Je gegevens blijven op deze Mac."
           }
         }
       }

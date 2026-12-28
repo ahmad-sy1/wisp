@@ -35,7 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         startMusic(notch: notch)
         startFocus(notch: notch)
         startGitHub(notch: notch)
-        startWhoop()
+        startWhoop(notch: notch)
         startDocker(notch: notch)
         startVercel(notch: notch)
         StripeStore.shared.attach(to: notch)
@@ -275,7 +275,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - WHOOP
 
-    private func startWhoop() {
+    private func startWhoop(notch: NotchController) {
         let whoop = WhoopStore.shared
         // The tab exists only while WHOOP is connected.
         whoop.$status
@@ -289,6 +289,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 }
             }
             .store(in: &subscriptions)
+        whoop.$morningRecovery
+            .removeDuplicates()
+            .combineLatest(Preferences.shared.$hiddenTabs.map { !$0.contains(.whoop) }.removeDuplicates())
+            // @Published fires before the new value is stored.
+            .receive(on: RunLoop.main)
+            .sink { recovery, tabOn in
+                notch.report(.recovery, recovery.map { .status(StatusWings(recovery: $0)) }, tabOn: tabOn)
+            }
+            .store(in: &subscriptions)
+        notch.model.$phase
+            .removeDuplicates()
+            .filter { $0 == .expanded }
+            .receive(on: RunLoop.main)
+            .sink { _ in whoop.notchOpened() }
+            .store(in: &subscriptions)
+        whoop.onRecoveryReady = { recovery in
+            let focus = FocusStore.shared
+            // Quiet while focusing with "Do not disturb", and never over a permission request.
+            guard !(focus.isActive && focus.doNotDisturb), ClaudeSessions.shared.approval == nil,
+                !Preferences.shared.hiddenTabs.contains(.whoop)
+            else { return }
+            notch.flash(WhoopColors.zone(recovery.score))
+        }
         whoop.start()
     }
 

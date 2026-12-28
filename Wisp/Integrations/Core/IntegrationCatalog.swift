@@ -93,7 +93,7 @@ enum IntegrationCatalog {
             vendor: "WHOOP",
             notchPreview: String(localized: "Recovery 68% · sleep 7h 12m"),
             connectWith: String(localized: "Your developer app"), setupMinutes: 5,
-            keywords: ["health", "gezondheid", "sleep", "slaap", "recovery", "herstel", "strain", "fitness"]),
+            keywords: ["health", "gezondheid", "sleep", "slaap", "recovery", "herstel", "strain", "fitness"], hasOptions: true),
         IntegrationInfo(
             id: .docker, name: "Docker", letters: "D", tint: 0x2496ED, category: .developer,
             summary: String(localized: "Containers and Compose projects"),

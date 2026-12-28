@@ -3,7 +3,7 @@ import XCTest
 /// Hand-written after the documented v2 shapes, trimmed to the fields wisp reads.
 private let recoveryPage = """
     {"records":[
-     {"cycle_id":3,"score_state":"SCORED","score":{"recovery_score":67.6,"resting_heart_rate":54,"hrv_rmssd_milli":61.8}},
+     {"cycle_id":3,"created_at":"2026-12-02T06:25:44.774Z","score_state":"SCORED","score":{"recovery_score":67.6,"resting_heart_rate":54,"hrv_rmssd_milli":61.8}},
      {"cycle_id":2,"score_state":"PENDING_SCORE"},
      {"cycle_id":1,"score_state":"SCORED","score":{"recovery_score":31,"resting_heart_rate":60,"hrv_rmssd_milli":40}}
     ],"next_token":null}
@@ -30,6 +30,7 @@ final class WhoopParserTests: XCTestCase {
         XCTAssertEqual(recovery.hrv, 62)
         XCTAssertEqual(recovery.restingHeartRate, 54)
         XCTAssertEqual(recovery.recent, [31, 68])
+        XCTAssertEqual(try XCTUnwrap(recovery.scoredAt).timeIntervalSince1970, 1_796_192_744.774, accuracy: 0.01)
     }
 
     func testSleepIgnoresNaps() throws {
@@ -153,5 +154,48 @@ final class WhoopClientTests: XCTestCase {
         } catch {
             XCTAssertEqual(error as? WhoopError, .signedOut)
         }
+    }
+}
+
+final class WhoopMorningTests: XCTestCase {
+    private let calendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Amsterdam")!
+        return calendar
+    }()
+
+    private func at(_ hour: Int, _ minute: Int = 0, day: Int = 2) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour, minute: minute))!
+    }
+
+    private func today(scoredAt: Date?) -> WhoopToday {
+        WhoopToday(recovery: .init(score: 68, hrv: 62, restingHeartRate: 54, recent: [68], scoredAt: scoredAt))
+    }
+
+    func testShowsFromTheChosenTimeUntilNoon() {
+        let morning = WhoopMorning(start: 7 * 60 + 30)
+        let scored = today(scoredAt: at(6, 40))
+        XCTAssertNil(morning.recovery(scored, now: at(7, 29), calendar: calendar))
+        XCTAssertEqual(morning.recovery(scored, now: at(7, 30), calendar: calendar)?.score, 68)
+        XCTAssertNotNil(morning.recovery(scored, now: at(11, 59), calendar: calendar))
+        XCTAssertNil(morning.recovery(scored, now: at(12), calendar: calendar))
+    }
+
+    func testYesterdaysScoreIsNotThisMornings() {
+        XCTAssertNil(WhoopMorning().recovery(today(scoredAt: at(7, day: 1)), now: at(8), calendar: calendar))
+        XCTAssertNil(WhoopMorning().recovery(today(scoredAt: nil), now: at(8), calendar: calendar))
+        XCTAssertNil(WhoopMorning().recovery(nil, now: at(8), calendar: calendar))
+    }
+
+    func testWakesAtTheNextStartOrEnd() {
+        let morning = WhoopMorning()
+        XCTAssertEqual(morning.nextChange(after: at(3), calendar: calendar), at(7))
+        XCTAssertEqual(morning.nextChange(after: at(7), calendar: calendar), at(12))
+        XCTAssertEqual(morning.nextChange(after: at(12), calendar: calendar), at(7, day: 3))
+    }
+
+    func testStrainAsScoreOrPercent() {
+        XCTAssertEqual(WhoopFormat.strain(9.45, asPercent: true), "45%")
+        XCTAssertEqual(WhoopFormat.strain(21, asPercent: true), "100%")
     }
 }

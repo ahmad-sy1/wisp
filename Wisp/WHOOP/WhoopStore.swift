@@ -24,6 +24,29 @@ final class WhoopStore: ObservableObject {
     @Published private(set) var lastSync: Date?
     @Published private(set) var firstName: String?
     @Published private(set) var isSyncing = false
+    /// This morning's recovery for the closed notch, until you open wisp or it is noon.
+    @Published private(set) var morningRecovery: WhoopToday.Recovery?
+    /// Once a morning, when the score is in.
+    var onRecoveryReady: (WhoopToday.Recovery) -> Void = { _ in }
+
+    @Published var showsInClosedNotch: Bool {
+        didSet {
+            defaults.set(showsInClosedNotch, forKey: Key.closedNotch)
+            updateMorning()
+        }
+    }
+    @Published var notifyReady: Bool {
+        didSet { defaults.set(notifyReady, forKey: Key.notifyReady) }
+    }
+    @Published var morning: WhoopMorning {
+        didSet {
+            defaults.set(morning.start, forKey: Key.morningStart)
+            updateMorning()
+        }
+    }
+    @Published var strainAsPercent: Bool {
+        didSet { defaults.set(strainAsPercent, forKey: Key.strainAsPercent) }
+    }
 
     /// Something is stored, so it counts as connected (also while signed out).
     var hasConnection: Bool { status != .notConnected }
@@ -39,17 +62,33 @@ final class WhoopStore: ObservableObject {
     private var pendingSignIn: (state: String, resume: (WhoopOAuth.Callback?) -> Void)?
     private var observers: [NSObjectProtocol] = []
     private var isDemo = false
+    private let defaults = UserDefaults.standard
+    private var morningWork: DispatchWorkItem?
 
     private enum Key {
         static let clientID = "whoop-client-id"
         static let clientSecret = "whoop-client-secret"
         static let tokens = "whoop-tokens"
         static let signedOutSince = "whoopSignedOutSince"
+        static let closedNotch = "whoopClosedNotch"
+        static let notifyReady = "whoopNotifyReady"
+        static let morningStart = "whoopMorningStart"
+        static let strainAsPercent = "whoopStrainAsPercent"
+        static let seenAt = "whoopRecoverySeenAt"
+        static let announcedAt = "whoopRecoveryAnnouncedAt"
+    }
+
+    private init() {
+        showsInClosedNotch = defaults.object(forKey: Key.closedNotch) as? Bool ?? true
+        notifyReady = defaults.object(forKey: Key.notifyReady) as? Bool ?? true
+        strainAsPercent = defaults.bool(forKey: Key.strainAsPercent)
+        let start = defaults.integer(forKey: Key.morningStart)
+        morning = WhoopMorning(start: WhoopMorning.starts.contains(start) ? start : WhoopMorning.defaultStart)
     }
 
     func start() {
         #if DEBUG
-            // `-whoopDemo data|empty|signedOut` for snapshots without an account.
+            // `-whoopDemo data|morning|empty|signedOut` for snapshots without an account.
             if let demo = UserDefaults.standard.string(forKey: "whoopDemo") {
                 startDemo(demo)
                 return
@@ -58,7 +97,10 @@ final class WhoopStore: ObservableObject {
         let wake = NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
         ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.syncIfStale() }
+            MainActor.assumeIsolated {
+                self?.updateMorning()
+                self?.syncIfStale()
+            }
         }
         observers.append(wake)
         resume()
@@ -163,6 +205,7 @@ final class WhoopStore: ObservableObject {
         today = nil
         lastSync = nil
         firstName = nil
+        updateMorning()
     }
 
     // MARK: - Syncing
@@ -201,15 +244,51 @@ final class WhoopStore: ObservableObject {
             self.today = today
             lastSync = Date()
             status = .connected
+            updateMorning()
         } catch WhoopError.signedOut {
             guard self.client === client else { return }
             let since = Date()
             UserDefaults.standard.set(since, forKey: Key.signedOutSince)
             polling?.cancel()
             status = .signedOut(since: since)
+            updateMorning()
         } catch {
             // Offline or WHOOP is down: keep what is shown and try again next time.
         }
+    }
+
+    // MARK: - The morning
+
+    /// You opened wisp, so this morning's score has been seen.
+    func notchOpened() {
+        guard morningRecovery != nil else { return }
+        defaults.set(Date(), forKey: Key.seenAt)
+        updateMorning()
+    }
+
+    /// Works out what the closed notch shows, and sets one wake-up for the next start or end of
+    /// a morning.
+    private func updateMorning() {
+        guard !isDemo else { return }
+        morningWork?.cancel()
+        morningWork = nil
+        let now = Date()
+        let calendar = Calendar.current
+        func wasToday(_ key: String) -> Bool {
+            (defaults.object(forKey: key) as? Date).map { calendar.isDate($0, inSameDayAs: now) } ?? false
+        }
+        let recovery = status == .connected ? morning.recovery(today, now: now, calendar: calendar) : nil
+        let shown = showsInClosedNotch && !wasToday(Key.seenAt) ? recovery : nil
+        if morningRecovery != shown { morningRecovery = shown }
+        if let recovery, !wasToday(Key.announcedAt) {
+            defaults.set(now, forKey: Key.announcedAt)
+            if notifyReady { onRecoveryReady(recovery) }
+        }
+        guard hasConnection, let next = morning.nextChange(after: now, calendar: calendar) else { return }
+        let work = DispatchWorkItem { [weak self] in self?.updateMorning() }
+        morningWork = work
+        // Wall time: `deadline` stands still while the Mac sleeps.
+        DispatchQueue.main.asyncAfter(wallDeadline: .now() + next.timeIntervalSince(now), execute: work)
     }
 
     // MARK: - Keychain
@@ -258,6 +337,7 @@ final class WhoopStore: ObservableObject {
                     recovery: .init(score: 68, hrv: 62, restingHeartRate: 54, recent: [52, 71, 40, 58, 74, 49, 68]),
                     sleep: .init(deep: 6480, light: 13320, rem: 6120, awake: 1800, performance: 91),
                     strain: .init(score: 9.4, kilocalories: 1840))
+                if demo == "morning" { morningRecovery = today?.recovery }
             }
         }
     #endif
