@@ -1,6 +1,6 @@
 # wisp: guide for AI coding agents
 
-wisp is a native macOS app that lives in the MacBook notch: Claude Code sessions and approvals, Gmail, Now Playing, and (planned) agenda, focus timer, clipboard, notes and system stats. Read [`README.md`](README.md) first, then [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and the *How we work* section at the end of this file.
+wisp is a native macOS app that lives in the MacBook notch: Claude Code sessions and approvals, Gmail, Now Playing, calendar and departure times, a focus timer, clipboard, notes, system stats and the services you connect. Read [`README.md`](README.md) first, then [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and the *How we work* section at the end of this file.
 
 ## Where things are
 
