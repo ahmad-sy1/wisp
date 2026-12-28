@@ -23,6 +23,7 @@ final class Spectrum: ObservableObject {
 
     private static let consentKey = "spectrumConsent"
     private let tap = AudioTap()
+    private let tapSwitch = SettledSwitch()
     private var source: String?
     private var playing = false
     /// Who currently shows the spectrum ("tab", "wings"); it runs only while someone does.
@@ -56,16 +57,17 @@ final class Spectrum: ObservableObject {
         let sourceChanged = newSource != source
         source = newSource
         playing = isPlaying
-        if sourceChanged && isRunning { stop() }
-        reevaluate()
+        reevaluate(restart: sourceChanged)
     }
 
-    private func reevaluate() {
-        let want = consent == .allowed && playing && !viewers.isEmpty
-        if want && !isRunning { start() } else if !want && isRunning { stop() }
+    private var isWanted: Bool { consent == .allowed && playing && !viewers.isEmpty }
+
+    private func reevaluate(restart: Bool = false) {
+        tapSwitch.settle(restart: restart, wanted: { isWanted }, start: start, stop: stop)
     }
 
-    private func start() {
+    /// Whether the tap runs now.
+    private func start() -> Bool {
         watchPower()
         let deliver: @Sendable (SpectrumFrame) -> Void = { frame in
             Task { @MainActor in Spectrum.shared.publish(frame) }
@@ -85,10 +87,10 @@ final class Spectrum: ObservableObject {
             NSLog("wisp: spectrum tap failed: \(error)")
             isRunning = false
         }
+        return isRunning
     }
 
     private func stop() {
-        guard isRunning else { return }
         tap.stop()
         isRunning = false
         levels.reset()
