@@ -841,6 +841,16 @@
         }
       }
     },
+    "A total time from Apple Maps. NS has no train close enough to this trip." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een totale reistijd van Apple Kaarten. NS heeft geen trein dicht genoeg bij deze reis."
+          }
+        }
+      }
+    },
     "ALTERNATIVES" : {
       "localizations" : {
         "nl" : {

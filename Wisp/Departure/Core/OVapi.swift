@@ -113,9 +113,17 @@ enum OVapiParser {
 struct TransitProvider: TravelProvider {
     let route: any TravelProvider
     let live: OVapiLiveTimes
+    /// For a trip NS has no train for: a total time is better than nothing.
+    var fallback: (any TravelProvider)?
 
     func options(from: TravelPlace, to: TravelPlace, departAt: Date?, arriveBy: Date?) async throws -> [TravelOption] {
-        let options = try await route.options(from: from, to: to, departAt: departAt, arriveBy: arriveBy)
+        let options: [TravelOption]
+        do {
+            options = try await route.options(from: from, to: to, departAt: departAt, arriveBy: arriveBy)
+        } catch TravelError.noRoute {
+            guard let fallback else { throw TravelError.noRoute }
+            return try await fallback.options(from: from, to: to, departAt: departAt, arriveBy: arriveBy)
+        }
         var result: [TravelOption] = []
         for option in options { result.append(await live.enrich(option, now: .now)) }
         return result

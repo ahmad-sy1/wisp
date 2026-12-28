@@ -25,6 +25,39 @@ private let nsTrip = """
     ]}]}
     """
 
+/// Taken over from a real answer (December 2026), cut down to what wisp reads.
+private let nsTrain = """
+    {"trips":[{"status":"NORMAL","legs":[{"travelType":"PUBLIC_TRANSIT","cancelled":false,
+      "product":{"number":"3618","shortCategoryName":"IC","operatorName":"NS","type":"TRAIN","displayName":"NS Intercity"},
+      "origin":{"name":"Nijmegen","plannedDateTime":"2026-11-05T08:54:00+0100","actualDateTime":"2026-11-05T08:54:00+0100","plannedTrack":"1a","actualTrack":"1a"},
+      "destination":{"name":"Arnhem Centraal","plannedDateTime":"2026-11-05T09:07:00+0100"}}]}]}
+    """
+
+private let nsStations = """
+    {"payload":[
+     {"UICCode":"8400470","lat":51.8436,"lng":5.8522,"heeftVertrektijden":true,"namen":{"lang":"Nijmegen"}},
+     {"UICCode":"8400468","lat":51.8269,"lng":5.8675,"heeftVertrektijden":true,"namen":{"lang":"Nijmegen Heyendaal"}},
+     {"UICCode":"1","lat":51.8360,"lng":5.8650,"heeftVertrektijden":false,"namen":{"lang":"Closed"}},
+     {"UICCode":"8400071","lat":51.9850,"lng":5.8990,"heeftVertrektijden":true,"namen":{"lang":"Arnhem Centraal"}}]}
+    """
+
+private let park = TravelPlace(name: "park", latitude: 51.8360, longitude: 5.8650)
+private let arnhem = TravelPlace(name: "office", latitude: 51.9870, longitude: 5.9000)
+
+private actor RequestLog {
+    var urls: [String] = []
+    func add(_ url: String) { urls.append(url) }
+}
+
+private struct NSStub: HTTPTransport {
+    let log: RequestLog
+    func send(_ request: HTTPRequest) async throws -> HTTPResponse {
+        await log.add(request.url.absoluteString)
+        let body = request.url.path.hasSuffix("/stations") ? nsStations : nsTrain
+        return HTTPResponse(status: 200, headers: [:], body: Data(body.utf8))
+    }
+}
+
 final class NSTripsTests: XCTestCase {
     func testParsesLegsWithLinesAndPlatforms() throws {
         let option = try XCTUnwrap(NSTripsParser.parse(Data(nsTrip.utf8)).first)
@@ -46,44 +79,66 @@ final class NSTripsTests: XCTestCase {
         XCTAssertEqual(try NSTripsParser.parse(Data(text.utf8)).first?.isCancelled, true)
     }
 
-    func testAddsTheWalkWhenTheAdviceStartsAtAStation() throws {
-        let text = """
-            {"trips":[{"legs":[{"travelType":"PUBLIC_TRANSIT","product":{"type":"TRAIN"},
-             "origin":{"lat":51.843,"lng":5.853,"plannedDateTime":"2026-11-05T15:42:00+0100"},
-             "destination":{"plannedDateTime":"2026-11-05T15:58:00+0100"}}]}]}
-            """
-        let home = TravelPlace(name: "Thuis", latitude: 51.835, longitude: 5.853)
-        let option = try XCTUnwrap(NSTripsParser.parse(Data(text.utf8), origin: home).first)
-        XCTAssertEqual(option.legs.first?.kind, .walk)
-        let walk = try XCTUnwrap(option.legs.first?.minutes)
-        XCTAssertEqual(walk, 14, "890 m in a line, about 1160 m on foot")
-        XCTAssertEqual(option.departure, at(15, 42).addingTimeInterval(-Double(walk) * 60))
+    func testAddsTheWalksAroundTheTrain() throws {
+        let option = try XCTUnwrap(NSTripsParser.parse(Data(nsTrain.utf8), walkTo: 14, walkFrom: 5).first)
+        XCTAssertEqual(option.legs.map(\.kind), [.walk, .rail, .walk])
+        XCTAssertEqual(option.departure, at(8, 40))
+        XCTAssertEqual(option.arrival, at(9, 12))
+        XCTAssertEqual(option.legs[1].platform, "1a")
     }
 
     func testBadAnswerIsAnErrorNotACrash() {
         XCTAssertThrowsError(try NSTripsParser.parse(Data("nope".utf8)))
     }
 
-    func testURLEncodesTheOffset() throws {
-        let from = TravelPlace(name: "a", latitude: 51, longitude: 5)
-        let url = try XCTUnwrap(NSTravelProvider.url(from: from, to: from, departAt: nil, arriveBy: at(10)))
+    func testAsksFromStationToStation() throws {
+        let url = try XCTUnwrap(NSTravelProvider.url(from: "8400470", to: "8400071", departAt: nil, arriveBy: at(10))).absoluteString
+        XCTAssertTrue(url.contains("originUicCode=8400470&destinationUicCode=8400071"), url)
         XCTAssertTrue(
-            url.absoluteString.contains("dateTime=2026-11-05T10:00:00%2B01:00")
-                || url.absoluteString.contains("2026-11-05T10%3A00%3A00%2B01%3A00"), url.absoluteString)
-        XCTAssertTrue(url.absoluteString.contains("searchForArrival=true"))
+            url.contains("dateTime=2026-11-05T10:00:00%2B01:00") || url.contains("2026-11-05T10%3A00%3A00%2B01%3A00"), url)
+        XCTAssertTrue(url.contains("searchForArrival=true"))
     }
 
-    func testNoCoordinateNoRequest() {
-        XCTAssertNil(NSTravelProvider.url(from: TravelPlace(name: "a"), to: TravelPlace(name: "b"), departAt: nil, arriveBy: nil))
+    func testNearestStationWithinAWalk() throws {
+        let stations = try NSStationParser.parse(Data(nsStations.utf8))
+        XCTAssertEqual(stations.map(\.name), ["Nijmegen", "Nijmegen Heyendaal", "Arnhem Centraal"], "one without departures left out")
+        let near = try XCTUnwrap(NSStationParser.nearest(in: stations, to: park, maxWalk: 30))
+        XCTAssertEqual(near.station.name, "Nijmegen Heyendaal")
+        XCTAssertEqual(near.walk, 17)
+        XCTAssertNil(NSStationParser.nearest(in: stations, to: park, maxWalk: 10))
+    }
+
+    /// NS refuses door-to-door advice for an ordinary key, and the Settings page promises that
+    /// your address only goes to Apple.
+    func testNSHearsStationsAndNeverCoordinates() async throws {
+        let log = RequestLog()
+        let provider = NSTravelProvider(key: "k", transport: NSStub(log: log))
+        let options = try await provider.options(from: park, to: arnhem, departAt: at(8, 30), arriveBy: nil)
+        _ = try await provider.options(from: park, to: arnhem, departAt: at(8, 30), arriveBy: nil)
+        XCTAssertEqual(options.first?.legs.map(\.kind), [.walk, .rail, .walk])
+        let urls = await log.urls
+        XCTAssertEqual(urls.filter { $0.contains("/stations") }.count, 1, "the station list is kept")
+        XCTAssertFalse(urls.contains { $0.contains("51.8") || $0.lowercased().contains("lat") }, "\(urls)")
+        let trip = try XCTUnwrap(urls.last)
+        XCTAssertTrue(trip.contains("08:47:00") || trip.contains("08%3A47%3A00"), "17 minutes of walking first: \(trip)")
+    }
+
+    func testTooFarFromAStationFallsBack() async throws {
+        let apple = MockTravelProvider { _, _ in [TravelOption(departure: at(9), arrival: at(10))] }
+        let far = TravelPlace(name: "far", latitude: 51.70, longitude: 5.60)
+        let ns = NSTravelProvider(key: "k", transport: NSStub(log: RequestLog()))
+        let provider = TransitProvider(route: ns, live: OVapiLiveTimes(), fallback: apple)
+        let options = try await provider.options(from: far, to: arnhem, departAt: at(9), arriveBy: nil)
+        XCTAssertEqual(options.map(\.minutes), [60])
+        XCTAssertEqual(options.first?.legs, [])
     }
 
     func testRejectedKeyIsMissingKey() async {
         struct Refuse: HTTPTransport {
             func send(_ request: HTTPRequest) async throws -> HTTPResponse { HTTPResponse(status: 401, headers: [:], body: Data()) }
         }
-        let place = TravelPlace(name: "a", latitude: 51, longitude: 5)
         do {
-            _ = try await NSTravelProvider(key: "k", transport: Refuse()).options(from: place, to: place, departAt: nil, arriveBy: nil)
+            _ = try await NSTravelProvider(key: "k", transport: Refuse()).options(from: park, to: arnhem, departAt: nil, arriveBy: nil)
             XCTFail("expected an error")
         } catch {
             XCTAssertEqual(error as? TravelError, .missingKey)
