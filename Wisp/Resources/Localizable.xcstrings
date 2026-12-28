@@ -681,6 +681,16 @@
         }
       }
     },
+    "1 page edited today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 pagina vandaag bewerkt"
+          }
+        }
+      }
+    },
     "1 tab on" : {
       "localizations" : {
         "nl" : {
@@ -1681,6 +1691,16 @@
         }
       }
     },
+    "Checks only while the tab or the Home tile shows: nothing runs while the notch is closed." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kijkt alleen zolang de tab of de Home-tegel in beeld is: er draait niets als de notch dicht is."
+          }
+        }
+      }
+    },
     "Checks passing" : {
       "localizations" : {
         "nl" : {
@@ -2241,6 +2261,16 @@
         }
       }
     },
+    "Couldn't reach Notion. Check your connection and try again." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kon Notion niet bereiken. Controleer je verbinding en probeer het opnieuw."
+          }
+        }
+      }
+    },
     "Couldn't reach Resend. Check your connection and try again." : {
       "localizations" : {
         "nl" : {
@@ -2357,6 +2387,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Maak een app-wachtwoord"
+          }
+        }
+      }
+    },
+    "Create an internal integration at notion.so/profile/integrations with Read content, then share pages with it (••• → Connections). Stored in the Keychain on this Mac only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak een interne integratie aan op notion.so/profile/integrations met Read content, en deel er pagina's mee (••• → Connecties). Alleen bewaard in de sleutelhanger van deze Mac."
           }
         }
       }
@@ -2707,6 +2747,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deze notitie bewerken"
+          }
+        }
+      }
+    },
+    "Edited %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewerkt %@"
+          }
+        }
+      }
+    },
+    "Edited %@ by %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewerkt %@ door %@"
+          }
+        }
+      }
+    },
+    "Edited today · %@ pages" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vandaag bewerkt · %@ pagina's"
+          }
+        }
+      }
+    },
+    "Edited today · 1 page" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vandaag bewerkt · 1 pagina"
           }
         }
       }
@@ -3321,6 +3401,36 @@
         }
       }
     },
+    "In Notion: ••• → Connections → wisp" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Notion: ••• → Connecties → wisp"
+          }
+        }
+      }
+    },
+    "In a database" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In een database"
+          }
+        }
+      }
+    },
+    "In a page" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In een pagina"
+          }
+        }
+      }
+    },
     "In progress" : {
       "localizations" : {
         "nl" : {
@@ -3427,6 +3537,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Integraties"
+          }
+        }
+      }
+    },
+    "Internal integration secret" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geheim van interne integratie"
           }
         }
       }
@@ -4371,6 +4491,16 @@
         }
       }
     },
+    "Nothing edited today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vandaag niets bewerkt"
+          }
+        }
+      }
+    },
     "Nothing else planned" : {
       "localizations" : {
         "nl" : {
@@ -4467,6 +4597,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meldingen in de notch"
+          }
+        }
+      }
+    },
+    "Notion refused this secret. Copy the internal integration secret again." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notion weigert dit geheim. Kopieer het geheim van de interne integratie opnieuw."
+          }
+        }
+      }
+    },
+    "Notion · edited today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notion · vandaag bewerkt"
           }
         }
       }
@@ -4577,6 +4727,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alleen op deze Mac"
+          }
+        }
+      }
+    },
+    "Only pages shared with the wisp integration show here." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen pagina's die met de wisp-integratie gedeeld zijn, staan hier."
           }
         }
       }
@@ -4807,6 +4967,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "PR #%1$lld · %2$@"
+          }
+        }
+      }
+    },
+    "Pages edited today" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagina's die vandaag bewerkt zijn"
           }
         }
       }
@@ -5117,6 +5287,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alleen lezen. wisp boekt, verplaatst of annuleert nooit iets."
+          }
+        }
+      }
+    },
+    "Read-only. wisp never creates, changes or deletes a page." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen lezen. wisp maakt, wijzigt of verwijdert nooit een pagina."
           }
         }
       }
@@ -6571,6 +6751,16 @@
         }
       }
     },
+    "The pages you edited today, one click from opening them. Only pages you share with your wisp integration show up. Read-only." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De pagina's die je vandaag bewerkte, met één klik open. Alleen pagina's die je met je wisp-integratie deelt, verschijnen. Alleen lezen."
+          }
+        }
+      }
+    },
     "The project is the one Claude Code works in." : {
       "localizations" : {
         "nl" : {
@@ -7281,6 +7471,16 @@
         }
       }
     },
+    "Workspace" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werkruimte"
+          }
+        }
+      }
+    },
     "Year" : {
       "localizations" : {
         "nl" : {
@@ -7937,6 +8137,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "op tijd"
+          }
+        }
+      }
+    },
+    "page" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pagina"
+          }
+        }
+      }
+    },
+    "pages" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pagina's"
           }
         }
       }

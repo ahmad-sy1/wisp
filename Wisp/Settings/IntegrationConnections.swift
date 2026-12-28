@@ -67,6 +67,12 @@ enum IntegrationConnections {
         result[.calcom] = .make(
             isStored: calcomStore.hasKey, isReady: calcomStore.status == .connected, problem: calcomProblem,
             detail: String(localized: "Connected"))
+        let notionStore = NotionStore.shared
+        var notionProblem: String?
+        if case .rejected = notionStore.status { notionProblem = String(localized: "Key refused · paste a new one") }
+        result[.notion] = .make(
+            isStored: notionStore.hasKey, isReady: notionStore.status == .connected, problem: notionProblem,
+            detail: String(localized: "Connected"))
         #if DEBUG
             // `-pretendNotConnected '("ns")'` for snapshots of a row that still needs setting up.
             for name in UserDefaults.standard.stringArray(forKey: "pretendNotConnected") ?? [] {

@@ -2,7 +2,7 @@ import Foundation
 
 /// What Home can show.
 enum HomeItem: String, CaseIterable, Codable, Sendable {
-    case inProgress, nextEvent, github, music, stripe, resend, calcom
+    case inProgress, nextEvent, github, music, stripe, resend, calcom, notion
 
     var title: String {
         switch self {
@@ -13,6 +13,7 @@ enum HomeItem: String, CaseIterable, Codable, Sendable {
         case .stripe: "Stripe"
         case .resend: "Resend"
         case .calcom: "Cal.com"
+        case .notion: "Notion"
         }
     }
 
@@ -26,6 +27,7 @@ enum HomeItem: String, CaseIterable, Codable, Sendable {
         case .stripe: "Stripe"
         case .resend: "Resend"
         case .calcom: "Cal.com"
+        case .notion: "Notion"
         }
     }
 }

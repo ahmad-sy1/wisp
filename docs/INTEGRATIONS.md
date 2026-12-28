@@ -9,13 +9,13 @@ Golden rule: **check the official documentation when you build or change an inte
 | Now Playing | ✓ live | nothing |
 | Live spectrum | ✓ live | one-time *System Audio Recording* permission |
 | GitHub | planned | sign in with GitHub |
-| Notion | planned | sign in with Notion |
 | WHOOP | ✓ live | your own WHOOP developer app, then sign in with WHOOP |
 | Docker | ✓ live | nothing: the engine's Unix socket on this Mac |
 | Vercel | ✓ live | a personal token |
 | Stripe | ✓ live | a restricted key with Read on Charges |
 | Resend | ✓ live | an API key with Full access (read-only use) |
 | Cal.com | ✓ live | an API key (read-only use) |
+| Notion (internal integration) | ✓ live | an internal integration secret; OAuth later |
 | Agenda | ✓ live | macOS Calendar access (EventKit) |
 | Weather | ✓ live | nothing (Open-Meteo, no key) |
 | System info | ✓ live | nothing; Location access only to show the Wi-Fi name |
@@ -171,9 +171,19 @@ Docs: <https://cal.com/docs/api-reference/v2/bookings/get-all-bookings>
 - **Reading**: `GET /v2/bookings?status=upcoming&take=10&sortStart=asc`. Cancelled and rejected bookings are left out. The title drops Cal.com's *between host and attendee* (and its Dutch, German and Spanish versions). *Join* is `meetingUrl` (or `location` when it is a web address); the place is named from the link (Cal Video, Zoom, Google Meet, Teams, Whereby) or is the location's text.
 - **Closed notch**: from ten minutes before a booking until five minutes after it began, *10 min* (then *now*) with a blue *Join* when there is a video link. It needs no polling: one wake-up when a booking comes within ten minutes, one a minute while it shows. Polling every 5 minutes with the notch closed only keeps the list fresh while this is on.
 
-## Planned: Notion
+## Notion
 
-Plan: like WHOOP, Notion's token exchange needs a client secret, so it follows the same flow: the client ID and secret of your own Notion integration in the Manage window, then Notion's sign-in in the browser, back on `wisp://oauth/notion`. Tokens are stored in the Keychain.
+Docs: <https://developers.notion.com/reference/post-search>, <https://developers.notion.com/docs/authorization#internal-integration-auth-flow-set-up>
+
+- **Secret**: an internal integration from <https://www.notion.so/profile/integrations> with *Read content*. It only sees pages shared with it (••• → *Connections* in Notion), which the tab says. `GET /v1/users/me` checks it and gives the workspace's name. Every request sends `Notion-Version: 2022-06-28`.
+- **Reading**: `POST /v1/search` with `filter: {property: object, value: page}` and `sort: {timestamp: last_edited_time, direction: descending}`, 25 at a time, following `next_cursor` while the page still reaches into today, three pages at most. The search is a POST but only reads; it is the one POST `KeyedRequester` sends. Pages in the trash are left out. The title is the property of type `title`; an untitled page says *Untitled*. Who edited comes from `GET /v1/users/{id}` when the integration may read user information; without it, the name is left out.
+- **Limit**: three pages (75 results) at most; beyond that the count shows a *+*.
+- **How often**: only while the tab or the Home tile shows, every minute. There is no closed-notch status (board 22: an edited page is never urgent), so nothing runs while the notch is closed.
+- **Later**: a public release needs OAuth (*Sign in with Notion*) instead of a secret per user; the planned flow is below.
+
+## Later: Notion with OAuth
+
+For a public release, instead of a secret per user: like WHOOP, Notion's token exchange needs a client secret, so it follows the same flow: the client ID and secret of your own Notion integration in the Manage window, then Notion's sign-in in the browser, back on `wisp://oauth/notion`. Tokens are stored in the Keychain.
 
 | Service | Home tile | Data |
 |---|---|---|
