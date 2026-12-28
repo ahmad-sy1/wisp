@@ -12,6 +12,8 @@ final class NotionStore: ObservableObject {
     @Published private(set) var workspace: String?
     /// `nil` until Notion answered once.
     @Published private(set) var pages: [NotionDocument]?
+    /// More pages were edited today than wisp reads: the count shows as *75+*.
+    @Published private(set) var isCut = false
     @Published private(set) var lastSync: Date?
     /// People's names by user ID, when the integration may read them.
     @Published private(set) var names: [String: String] = [:]
@@ -92,6 +94,7 @@ final class NotionStore: ObservableObject {
         status = .notConnected
         workspace = nil
         pages = nil
+        isCut = false
         names = [:]
         asked = []
         lastSync = nil
@@ -107,11 +110,12 @@ final class NotionStore: ObservableObject {
     private func sync() async {
         guard let client else { return }
         do {
-            let list = try await client.pages(editedSince: Calendar.current.startOfDay(for: Date()))
+            let (list, cut) = try await client.pages(editedSince: Calendar.current.startOfDay(for: Date()))
             guard self.client?.key == client.key else { return }
             status = .connected
             lastSync = Date()
             pages = list
+            isCut = cut
             // Who edited: only for today's pages, each person once.
             // A name Notion won't give (no user-information capability) is asked once, not every minute.
             for id in Set(NotionToday.edited(list, now: Date()).compactMap(\.editedBy)) where !asked.contains(id) {

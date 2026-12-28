@@ -177,6 +177,7 @@ Docs: <https://developers.notion.com/reference/post-search>, <https://developers
 
 - **Secret**: an internal integration from <https://www.notion.so/profile/integrations> with *Read content*. It only sees pages shared with it (••• → *Connections* in Notion), which the tab says. `GET /v1/users/me` checks it and gives the workspace's name. Every request sends `Notion-Version: 2022-06-28`.
 - **Reading**: `POST /v1/search` with `filter: {property: object, value: page}` and `sort: {timestamp: last_edited_time, direction: descending}`, 25 at a time, following `next_cursor` while the page still reaches into today, three pages at most. The search is a POST but only reads; it is the one POST `KeyedRequester` sends. Pages in the trash are left out. The title is the property of type `title`; an untitled page says *Untitled*. Who edited comes from `GET /v1/users/{id}` when the integration may read user information; without it, the name is left out.
+- **Limit**: three pages (75 results) at most; beyond that the count shows a *+*.
 - **How often**: only while the tab or the Home tile shows, every minute. There is no closed-notch status (board 22: an edited page is never urgent), so nothing runs while the notch is closed.
 - **Later**: a public release needs OAuth (*Sign in with Notion*) instead of a secret per user; the planned flow is below.
 

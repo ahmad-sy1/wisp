@@ -70,10 +70,14 @@ struct NotionToolbar: View {
     var body: some View {
         if store.status == .connected, store.pages != nil {
             let count = store.editedToday().count
-            Text(count == 1 ? String(localized: "Edited today · 1 page") : String(localized: "Edited today · \(count) pages"))
-                .font(.system(size: 13))
-                .foregroundStyle(Theme.textSecondary)
-                .lineLimit(1)
+            Text(
+                count == 1
+                    ? String(localized: "Edited today · 1 page")
+                    : String(localized: "Edited today · \(store.isCut ? "\(count)+" : "\(count)") pages")
+            )
+            .font(.system(size: 13))
+            .foregroundStyle(Theme.textSecondary)
+            .lineLimit(1)
         }
     }
 }
@@ -147,7 +151,7 @@ struct NotionHomeItem: View {
                 label: label, value: "–", detail: String(localized: "Key refused"), detailColor: Theme.redText, place: place)
         }
         return HomeServiceTile(
-            label: label, value: store.pages == nil ? "–" : "\(pages.count)",
+            label: label, value: store.pages == nil ? "–" : store.isCut ? "\(pages.count)+" : "\(pages.count)",
             detail: pages.count == 1 ? String(localized: "page") : String(localized: "pages"), place: place,
             lines: pages.prefix(3).map { $0.title.isEmpty ? String(localized: "Untitled") : $0.title })
     }

@@ -2771,12 +2771,12 @@
         }
       }
     },
-    "Edited today · %lld pages" : {
+    "Edited today · %@ pages" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vandaag bewerkt · %lld pagina's"
+            "value" : "Vandaag bewerkt · %@ pagina's"
           }
         }
       }

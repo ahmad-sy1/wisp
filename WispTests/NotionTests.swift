@@ -37,7 +37,8 @@ final class NotionParserTests: XCTestCase {
 final class NotionClientTests: XCTestCase {
     func testSearchOnlyReadsAndUsesTheVersionHeader() async throws {
         let transport = KeyedFakeTransport(["/v1/search": (200, searchAnswer)])
-        let pages = try await NotionClient(key: "ntn_x", transport: transport).pages(editedSince: .distantPast)
+        let (pages, isCut) = try await NotionClient(key: "ntn_x", transport: transport).pages(editedSince: .distantPast)
+        XCTAssertFalse(isCut)
         XCTAssertEqual(pages.count, 2)
         let request = try XCTUnwrap(transport.requests.first)
         XCTAssertEqual(request.method, "POST", "Notion's search is a POST that only reads")
@@ -45,6 +46,23 @@ final class NotionClientTests: XCTestCase {
         let body = try XCTUnwrap(JSONSerialization.jsonObject(with: request.body ?? Data()) as? [String: Any])
         XCTAssertEqual((body["filter"] as? [String: String])?["value"], "page")
         XCTAssertEqual((body["sort"] as? [String: String])?["timestamp"], "last_edited_time")
+    }
+
+    /// The fake gives every search the same answer: one page edited on 2 December, and more to come.
+    func testStopsAtThePageLimitOrAtTheStart() async throws {
+        let more = searchAnswer.replacingOccurrences(
+            of: #""has_more":false,"next_cursor":null"#, with: #""has_more":true,"next_cursor":"c2""#)
+        let endless = KeyedFakeTransport(["/v1/search": (200, more)])
+        let all = try await NotionClient(key: "k", transport: endless).pages(editedSince: .distantPast)
+        XCTAssertTrue(all.isCut)
+        XCTAssertEqual(endless.requests.count, NotionClient.maxPages)
+        let second = try XCTUnwrap(JSONSerialization.jsonObject(with: endless.requests[1].body ?? Data()) as? [String: Any])
+        XCTAssertEqual(second["start_cursor"] as? String, "c2")
+
+        let today = KeyedFakeTransport(["/v1/search": (200, more)])
+        let recent = try await NotionClient(key: "k", transport: today).pages(editedSince: .distantFuture)
+        XCTAssertFalse(recent.isCut)
+        XCTAssertEqual(today.requests.count, 1, "stops once a page reaches before the start")
     }
 
     func testARefusedSecretIsRejectedButAMissingUserIsNot() async {

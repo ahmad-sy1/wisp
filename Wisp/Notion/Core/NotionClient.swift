@@ -18,8 +18,9 @@ struct NotionClient: Sendable {
         try NotionParser.workspace(try await requester.get(url("/users/me")))
     }
 
-    /// Pages edited since `start`, newest first: Notion sorts the search by last edit.
-    func pages(editedSince start: Date) async throws -> [NotionDocument] {
+    /// Pages edited since `start`, newest first: Notion sorts the search by last edit. `isCut`
+    /// says there were more than `maxPages` answers hold.
+    func pages(editedSince start: Date) async throws -> (pages: [NotionDocument], isCut: Bool) {
         var all: [NotionDocument] = []
         var cursor: String?
         for _ in 0..<Self.maxPages {
@@ -32,10 +33,12 @@ struct NotionClient: Sendable {
             let data = try JSONSerialization.data(withJSONObject: body, options: [.sortedKeys])
             let page = try NotionParser.search(try await requester.search(url("/search"), body: data))
             all += page.pages
-            guard let next = page.nextCursor, let last = page.pages.last, last.edited >= start else { break }
+            guard let next = page.nextCursor, let last = page.pages.last, last.edited >= start else {
+                return (all, false)
+            }
             cursor = next
         }
-        return all
+        return (all, true)
     }
 
     /// A person's name, when the integration may read user information.
