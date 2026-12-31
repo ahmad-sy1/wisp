@@ -122,11 +122,11 @@ private struct WeekBars: View {
                     } else {
                         RoundedRectangle(cornerRadius: 6, style: .continuous)
                             .fill(isSelected ? accent : Theme.trackOff)
-                            .frame(width: barWidth, height: barHeight(seconds, scale: scale, area: barArea))
+                            .frame(width: barWidth, height: FocusBars.height(seconds, scale: scale, area: barArea))
                     }
                 }
                 .frame(height: barArea)
-                Text(verbatim: weekdayLetter(day))
+                Text(verbatim: FocusBars.letter(day, calendar: history.calendar))
                     .font(.system(size: 12, weight: isSelected ? .semibold : .regular))
                     .foregroundStyle(isSelected ? Theme.textPrimary : Theme.textSecondary)
                     .frame(height: labelHeight)
@@ -140,12 +140,6 @@ private struct WeekBars: View {
             Text(
                 verbatim: isFuture
                     ? "" : "\(FocusTime.dayName(day, today: today, calendar: history.calendar)) · \(FocusTime.text(seconds))"))
-    }
-
-    /// A day without focus still shows a sliver, so it reads as a bar and not as to come.
-    private func barHeight(_ seconds: TimeInterval, scale: TimeInterval, area: CGFloat) -> CGFloat {
-        guard seconds > 0, scale > 0 else { return 3 }
-        return max(6, area * seconds / scale)
     }
 
     private func goalLine(_ goal: TimeInterval, y: CGFloat, width: CGFloat) -> some View {
@@ -166,12 +160,6 @@ private struct WeekBars: View {
         .frame(width: width, height: 12, alignment: .leading)
         .offset(y: y - 6)
         .allowsHitTesting(false)
-    }
-
-    private func weekdayLetter(_ day: FocusDay) -> String {
-        let symbols = history.calendar.veryShortStandaloneWeekdaySymbols
-        let index = day.weekday(calendar: history.calendar) - 1
-        return symbols.indices.contains(index) ? symbols[index] : ""
     }
 }
 
