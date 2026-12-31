@@ -841,6 +841,26 @@
         }
       }
     },
+    "A total time from Apple Maps. NS gave no answer." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een totale reistijd van Apple Kaarten. NS gaf geen antwoord."
+          }
+        }
+      }
+    },
+    "A total time from Apple Maps. NS has no train for this trip." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een totale reistijd van Apple Kaarten. NS heeft geen trein voor deze reis."
+          }
+        }
+      }
+    },
     "ALTERNATIVES" : {
       "localizations" : {
         "nl" : {

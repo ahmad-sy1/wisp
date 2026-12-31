@@ -76,7 +76,7 @@ final class DepartureStore: ObservableObject {
 
     private static func transitProvider(key: String?) -> any TravelProvider {
         guard let key else { return MapKitTransitProvider() }
-        return TransitProvider(route: NSTravelProvider(key: key), live: OVapiLiveTimes())
+        return TransitProvider(route: NSTravelProvider(key: key), live: OVapiLiveTimes(), fallback: MapKitTransitProvider())
     }
 
     // MARK: - Starting
@@ -223,6 +223,13 @@ final class DepartureStore: ObservableObject {
         } catch {
             // Offline or no answer: keep what we know, and try again in a while.
             NSLog("wisp: no travel times: \(error)")
+            if !Task.isCancelled, let transit = provider as? TransitProvider, TransitProvider.needsEstimate(insteadOf: options),
+                let estimate = try? await transit.estimate(
+                    .noAnswer, from: origin, to: destination, departAt: departAt, arriveBy: plan.arriveBy),
+                !Task.isCancelled
+            {
+                options = estimate
+            }
             fetched = now
         }
         guard !Task.isCancelled else { return }

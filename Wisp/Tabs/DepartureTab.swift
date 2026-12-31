@@ -261,7 +261,13 @@ private struct AlternativesCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             CardTitle(text: String(localized: "ALTERNATIVES"))
-            if hasKey {
+            if hasKey, output.chosen?.legs.isEmpty != false {
+                if output.chosen?.gap == .noAnswer {
+                    note("A total time from Apple Maps. NS gave no answer.")
+                } else {
+                    note("A total time from Apple Maps. NS has no train for this trip.")
+                }
+            } else if hasKey {
                 ForEach(output.alternatives) { option in
                     row(option)
                     if option != output.alternatives.last {
@@ -269,17 +275,23 @@ private struct AlternativesCard: View {
                     }
                 }
             } else {
-                Spacer(minLength: 0)
-                Text("A total time from Apple Maps. Add an NS key under Integrations for lines, platforms and delays.")
-                    .font(.system(size: 12))
-                    .foregroundStyle(Theme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                note("A total time from Apple Maps. Add an NS key under Integrations for lines, platforms and delays.")
             }
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 11)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func note(_ text: LocalizedStringKey) -> some View {
+        VStack(spacing: 0) {
+            Spacer(minLength: 0)
+            Text(text)
+                .font(.system(size: 12))
+                .foregroundStyle(Theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private func row(_ option: TravelOption) -> some View {

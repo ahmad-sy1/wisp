@@ -83,6 +83,8 @@ struct TravelOption: Equatable, Identifiable, Sendable {
     var normalMinutes: Int?
     /// Car: the main road, "A15".
     var routeName: String?
+    /// Public transport with an NS key: why this is only a total time. Nil for a real NS answer.
+    var gap: TransitGap?
 
     var id: String { "\(departure.timeIntervalSince1970)-\(arrival.timeIntervalSince1970)" }
     var minutes: Int { Int((arrival.timeIntervalSince(departure) / 60).rounded()) }
@@ -91,6 +93,14 @@ struct TravelOption: Equatable, Identifiable, Sendable {
         guard let normalMinutes else { return 0 }
         return max(0, minutes - normalMinutes)
     }
+}
+
+/// Why there are no trains to show, although there is an NS key.
+enum TransitGap: Equatable, Sendable {
+    /// NS answered, but has no train for this trip.
+    case noTrain
+    /// NS refused the key, is down or can't be reached.
+    case noAnswer
 }
 
 /// Rain in the coming two hours.

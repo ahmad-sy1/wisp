@@ -1,31 +1,44 @@
 import Foundation
 import OSLog
 
-/// Door-to-door travel advice from the NS Reisinformatie API (`/api/v3/trips`), which covers
-/// buses and trams too. Needs a key from apiportal.ns.nl, kept in the Keychain.
+/// Train advice from the NS Reisinformatie API (`/api/v3/trips`), from station to station: an
+/// ordinary key may not ask for door-to-door advice (NS answers 400,
+/// `API_KEY_NOT_ALLOWED_TO_PLAN_DOOR_TO_DOOR`). The walk to and from the station is added here.
+/// Needs a key from apiportal.ns.nl, kept in the Keychain.
 struct NSTravelProvider: TravelProvider {
-    private static let log = Logger(subsystem: "com.ahmadalasmi.wisp", category: "ns")
+    static let log = Logger(subsystem: "com.ahmadalasmi.wisp", category: "ns")
+    /// Further than this from a station, the train alone says too little about the trip.
+    static let maxWalk = 30
 
     let key: String
-    var transport: any HTTPTransport = URLSessionTransport()
+    let transport: any HTTPTransport
+    private let stations: NSStationList
 
+    init(key: String, transport: any HTTPTransport = URLSessionTransport()) {
+        self.key = key
+        self.transport = transport
+        stations = NSStationList(key: key, transport: transport)
+    }
+
+    /// `noRoute` when either end is too far from a station, or NS has no train between them.
     func options(from: TravelPlace, to: TravelPlace, departAt: Date?, arriveBy: Date?) async throws -> [TravelOption] {
-        guard let url = Self.url(from: from, to: to, departAt: departAt, arriveBy: arriveBy) else { throw TravelError.noRoute }
-        let request = HTTPRequest(url: url, headers: ["Ocp-Apim-Subscription-Key": key, "Accept": "application/json"])
-        let response = try await transport.send(request)
-        switch response.status {
-        case 200: return try NSTripsParser.parse(response.body, origin: from)
-        case 401, 403: throw TravelError.missingKey
-        default: throw TravelError.unavailable
-        }
+        guard let start = try await stations.nearest(to: from, maxWalk: Self.maxWalk),
+            let end = try await stations.nearest(to: to, maxWalk: Self.maxWalk), start.station != end.station,
+            let url = Self.url(
+                from: start.station.code, to: end.station.code,
+                departAt: departAt?.addingTimeInterval(Double(start.walk) * 60),
+                arriveBy: arriveBy?.addingTimeInterval(-Double(end.walk) * 60))
+        else { throw TravelError.noRoute }
+        let options = try NSTripsParser.parse(try await transport.ns(url, key: key), walkTo: start.walk, walkFrom: end.walk)
+        guard !options.isEmpty else { throw TravelError.noRoute }
+        return options
     }
 
     /// Asks for one fixed route, only to see whether NS accepts this key. The gateway answers
     /// 401 or 403 to a wrong key; a client error other than that means the key passed. A server
     /// error says nothing about the key, so it isn't stored on that.
     func checkKey() async -> CredentialCheck {
-        let utrecht = TravelPlace(name: "Utrecht Centraal", latitude: 52.0894, longitude: 5.1101)
-        let amsterdam = TravelPlace(name: "Amsterdam Centraal", latitude: 52.3791, longitude: 4.9003)
+        let (utrecht, amsterdam) = ("8400621", "8400058")
         guard let url = Self.url(from: utrecht, to: amsterdam, departAt: nil, arriveBy: nil) else { return .unreachable }
         let request = HTTPRequest(url: url, headers: ["Ocp-Apim-Subscription-Key": key, "Accept": "application/json"])
         guard let response = try? await transport.send(request) else { return .unreachable }
@@ -40,19 +53,15 @@ struct NSTravelProvider: TravelProvider {
         }
     }
 
-    static func url(from: TravelPlace, to: TravelPlace, departAt: Date?, arriveBy: Date?) -> URL? {
-        guard let fromLat = from.latitude, let fromLon = from.longitude,
-            let toLat = to.latitude, let toLon = to.longitude,
-            var parts = URLComponents(string: "https://gateway.apiportal.ns.nl/reisinformatie-api/api/v3/trips")
-        else { return nil }
+    /// `from` and `to` are station codes (UIC).
+    static func url(from: String, to: String, departAt: Date?, arriveBy: Date?) -> URL? {
+        guard var parts = URLComponents(string: "https://gateway.apiportal.ns.nl/reisinformatie-api/api/v3/trips") else { return nil }
         let time = arriveBy ?? departAt ?? .now
         let formatter = ISO8601DateFormatter()
         formatter.timeZone = TimeZone(identifier: "Europe/Amsterdam")
         parts.queryItems = [
-            URLQueryItem(name: "originLat", value: String(fromLat)),
-            URLQueryItem(name: "originLng", value: String(fromLon)),
-            URLQueryItem(name: "destinationLat", value: String(toLat)),
-            URLQueryItem(name: "destinationLng", value: String(toLon)),
+            URLQueryItem(name: "originUicCode", value: from),
+            URLQueryItem(name: "destinationUicCode", value: to),
             URLQueryItem(name: "dateTime", value: formatter.string(from: time)),
             URLQueryItem(name: "searchForArrival", value: arriveBy == nil ? "false" : "true"),
         ]
@@ -83,8 +92,6 @@ enum NSTripsParser {
         }
         struct Stop: Decodable {
             let name: String?
-            let lat: Double?
-            let lng: Double?
             let plannedDateTime: String?
             let actualDateTime: String?
             let plannedTrack: String?
@@ -102,25 +109,27 @@ enum NSTripsParser {
 
     private static func date(_ text: String?) -> Date? { text.flatMap { dates.date(from: $0) } }
 
-    /// `origin`: to add the walk to the first stop when the advice starts at a station.
-    static func parse(_ data: Data, origin: TravelPlace? = nil) throws -> [TravelOption] {
+    /// `walkTo` and `walkFrom`: minutes on foot to the first station and from the last one. NS
+    /// doesn't know about them, but they are part of leaving on time.
+    static func parse(_ data: Data, walkTo: Int = 0, walkFrom: Int = 0) throws -> [TravelOption] {
         guard let answer = try? JSONDecoder().decode(Answer.self, from: data) else { throw TravelError.unavailable }
-        return answer.trips.compactMap { trip in option(trip, origin: origin) }
+        return answer.trips.compactMap { option($0, walkTo: walkTo, walkFrom: walkFrom) }
     }
 
-    private static func option(_ trip: Answer.Trip, origin: TravelPlace?) -> TravelOption? {
+    private static func option(_ trip: Answer.Trip, walkTo: Int, walkFrom: Int) -> TravelOption? {
         guard let first = trip.legs.first, let last = trip.legs.last,
             var departure = date(first.origin.actualDateTime) ?? date(first.origin.plannedDateTime),
-            let arrival = date(last.destination.actualDateTime) ?? date(last.destination.plannedDateTime)
+            var arrival = date(last.destination.actualDateTime) ?? date(last.destination.plannedDateTime)
         else { return nil }
 
         var legs = trip.legs.map(leg)
-        // No walk in the advice: the way to the first stop is still part of leaving on time.
-        if legs.first?.kind != .walk, let origin, let lat = first.origin.lat, let lng = first.origin.lng,
-            let walk = walkMinutes(from: origin, toLatitude: lat, longitude: lng), walk > 0
-        {
-            departure = departure.addingTimeInterval(-Double(walk) * 60)
-            legs.insert(TravelLeg(kind: .walk, departure: departure, minutes: walk), at: 0)
+        if walkTo > 0 {
+            departure = departure.addingTimeInterval(-Double(walkTo) * 60)
+            legs.insert(TravelLeg(kind: .walk, departure: departure, minutes: walkTo), at: 0)
+        }
+        if walkFrom > 0 {
+            legs.append(TravelLeg(kind: .walk, departure: arrival, minutes: walkFrom))
+            arrival = arrival.addingTimeInterval(Double(walkFrom) * 60)
         }
 
         let delays = legs.map(\.delayMinutes)
