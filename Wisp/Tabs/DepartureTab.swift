@@ -262,7 +262,11 @@ private struct AlternativesCard: View {
         VStack(alignment: .leading, spacing: 4) {
             CardTitle(text: String(localized: "ALTERNATIVES"))
             if hasKey, output.chosen?.legs.isEmpty != false {
-                note("A total time from Apple Maps. NS has no train close enough to this trip.")
+                if output.chosen?.gap == .noAnswer {
+                    note("A total time from Apple Maps. NS gave no answer.")
+                } else {
+                    note("A total time from Apple Maps. NS has no train for this trip.")
+                }
             } else if hasKey {
                 ForEach(output.alternatives) { option in
                     row(option)

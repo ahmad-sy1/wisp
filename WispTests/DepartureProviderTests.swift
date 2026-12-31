@@ -131,6 +131,29 @@ final class NSTripsTests: XCTestCase {
         let options = try await provider.options(from: far, to: arnhem, departAt: at(9), arriveBy: nil)
         XCTAssertEqual(options.map(\.minutes), [60])
         XCTAssertEqual(options.first?.legs, [])
+        XCTAssertEqual(options.first?.gap, .noTrain)
+    }
+
+    /// A refused key or an outage isn't "no train": the provider says so, and the store then asks
+    /// for the total time, unless there are still trains to show.
+    func testNoAnswerFromNSGivesATotalTime() async throws {
+        let ns = MockTravelProvider { _, _ in throw TravelError.unavailable }
+        let apple = MockTravelProvider { _, _ in [TravelOption(departure: at(9), arrival: at(10))] }
+        let provider = TransitProvider(route: ns, live: OVapiLiveTimes(), fallback: apple)
+        do {
+            _ = try await provider.options(from: park, to: arnhem, departAt: at(9), arriveBy: nil)
+            XCTFail("expected an error")
+        } catch {
+            XCTAssertEqual(error as? TravelError, .unavailable)
+        }
+        let estimate = try await provider.estimate(.noAnswer, from: park, to: arnhem, departAt: at(9), arriveBy: nil)
+        XCTAssertEqual(estimate.map(\.minutes), [60])
+        XCTAssertEqual(estimate.map(\.gap), [.noAnswer])
+
+        let train = TravelOption(departure: at(9), arrival: at(10), legs: [TravelLeg(kind: .rail, minutes: 60)])
+        XCTAssertTrue(TransitProvider.needsEstimate(insteadOf: []))
+        XCTAssertTrue(TransitProvider.needsEstimate(insteadOf: estimate), "an old total time is asked again")
+        XCTAssertFalse(TransitProvider.needsEstimate(insteadOf: [train]), "known trains stay")
     }
 
     func testRejectedKeyIsMissingKey() async {

@@ -113,7 +113,7 @@ enum OVapiParser {
 struct TransitProvider: TravelProvider {
     let route: any TravelProvider
     let live: OVapiLiveTimes
-    /// For a trip NS has no train for: a total time is better than nothing.
+    /// For a trip NS has no train for, or when NS doesn't answer: a total time is better than nothing.
     var fallback: (any TravelProvider)?
 
     func options(from: TravelPlace, to: TravelPlace, departAt: Date?, arriveBy: Date?) async throws -> [TravelOption] {
@@ -121,11 +121,25 @@ struct TransitProvider: TravelProvider {
         do {
             options = try await route.options(from: from, to: to, departAt: departAt, arriveBy: arriveBy)
         } catch TravelError.noRoute {
-            guard let fallback else { throw TravelError.noRoute }
-            return try await fallback.options(from: from, to: to, departAt: departAt, arriveBy: arriveBy)
+            return try await estimate(.noTrain, from: from, to: to, departAt: departAt, arriveBy: arriveBy)
         }
         var result: [TravelOption] = []
         for option in options { result.append(await live.enrich(option, now: .now)) }
         return result
+    }
+
+    /// The total time from the fallback, marked with why there is nothing better.
+    func estimate(_ gap: TransitGap, from: TravelPlace, to: TravelPlace, departAt: Date?, arriveBy: Date?) async throws -> [TravelOption] {
+        guard let fallback else { throw TravelError.noRoute }
+        return try await fallback.options(from: from, to: to, departAt: departAt, arriveBy: arriveBy).map {
+            var option = $0
+            option.gap = gap
+            return option
+        }
+    }
+
+    /// When NS fails, trains from an earlier answer are worth keeping; nothing or an old total time isn't.
+    static func needsEstimate(insteadOf options: [TravelOption]) -> Bool {
+        options.allSatisfy { $0.gap != nil }
     }
 }
