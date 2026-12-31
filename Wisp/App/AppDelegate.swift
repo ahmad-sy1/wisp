@@ -35,7 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         startMusic(notch: notch)
         startFocus(notch: notch)
         startGitHub(notch: notch)
-        startWhoop()
+        startWhoop(notch: notch)
         startDocker(notch: notch)
         startVercel(notch: notch)
         StripeStore.shared.attach(to: notch)
@@ -124,7 +124,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func startClaudeHooks(notch: NotchController) {
         let sessions = ClaudeSessions.shared
-        sessions.onNeedsAttention = { notch.expand(to: .home) }
+        sessions.onNeedsAttention = { notch.expand(to: .home, byItself: true) }
         sessions.onAnswered = { notch.collapseSoon() }
         notch.canCollapse = { sessions.approval == nil }
         // Browsing the closed notch stays still under a permission request and while focusing
@@ -199,7 +199,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Never over a permission request: the panel stays on the question until it is answered.
         focus.onFinished = {
             guard ClaudeSessions.shared.approval == nil else { return }
-            notch.expand(to: .focus)
+            notch.expand(to: .focus, byItself: true)
         }
         #if DEBUG
             // `-focusStart YES`: start a session at launch, for snapshots of the running timer.
@@ -275,7 +275,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - WHOOP
 
-    private func startWhoop() {
+    private func startWhoop(notch: NotchController) {
         let whoop = WhoopStore.shared
         // The tab exists only while WHOOP is connected.
         whoop.$status
@@ -289,6 +289,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 }
             }
             .store(in: &subscriptions)
+        whoop.$morningRecovery
+            .removeDuplicates()
+            .combineLatest(Preferences.shared.$hiddenTabs.map { !$0.contains(.whoop) }.removeDuplicates())
+            // @Published fires before the new value is stored.
+            .receive(on: RunLoop.main)
+            .sink { recovery, tabOn in
+                notch.report(.recovery, recovery.map { .status(StatusWings(recovery: $0)) }, tabOn: tabOn)
+            }
+            .store(in: &subscriptions)
+        notch.model.$phase
+            .combineLatest(notch.model.$openedByItself)
+            .map { phase, byItself in phase == .expanded && !byItself }
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { open in whoop.panelOpened(open) }
+            .store(in: &subscriptions)
+        whoop.onRecoveryReady = { recovery in
+            let focus = FocusStore.shared
+            // Quiet while focusing with "Do not disturb", and never over a permission request.
+            guard !(focus.isActive && focus.doNotDisturb), ClaudeSessions.shared.approval == nil,
+                !Preferences.shared.hiddenTabs.contains(.whoop)
+            else { return }
+            notch.flash(WhoopColors.zone(recovery.score))
+        }
         whoop.start()
     }
 

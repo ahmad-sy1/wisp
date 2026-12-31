@@ -9,6 +9,8 @@ struct WhoopToday: Equatable, Codable, Sendable {
         let restingHeartRate: Int
         /// Oldest first, today's last: up to seven scores for the small bars.
         let recent: [Int]
+        /// When WHOOP made this score.
+        var scoredAt: Date?
     }
 
     struct Sleep: Equatable, Codable, Sendable {
@@ -60,6 +62,7 @@ enum WhoopParser {
             let resting_heart_rate: Double
             let hrv_rmssd_milli: Double
         }
+        let created_at: String?
         let score_state: String
         let score: Score?
     }
@@ -92,13 +95,20 @@ enum WhoopParser {
     /// Records come newest first.
     static func recovery(_ data: Data) throws -> WhoopToday.Recovery? {
         let scored = try JSONDecoder().decode(Page<RecoveryRecord>.self, from: data).records
-            .compactMap { $0.score_state == "SCORED" ? $0.score : nil }
-        guard let latest = scored.first else { return nil }
+            .compactMap { record in record.score_state == "SCORED" ? record.score.map { (score: $0, at: record.created_at) } : nil }
+        guard let latest = scored.first?.score else { return nil }
         return WhoopToday.Recovery(
             score: Int(latest.recovery_score.rounded()),
             hrv: Int(latest.hrv_rmssd_milli.rounded()),
             restingHeartRate: Int(latest.resting_heart_rate.rounded()),
-            recent: scored.prefix(7).reversed().map { Int($0.recovery_score.rounded()) })
+            recent: scored.prefix(7).reversed().map { Int($0.score.recovery_score.rounded()) },
+            scoredAt: scored.first?.at.flatMap(date))
+    }
+
+    /// "2026-12-02T06:25:44.774Z", with or without the milliseconds.
+    private static func date(_ text: String) -> Date? {
+        (try? Date(text, strategy: .iso8601.year().month().day().time(includingFractionalSeconds: true)))
+            ?? (try? Date(text, strategy: .iso8601))
     }
 
     /// The last night; naps don't count.
@@ -136,5 +146,11 @@ enum WhoopFormat {
     static func duration(_ seconds: TimeInterval) -> String {
         let minutes = Int((seconds / 60).rounded())
         return "\(minutes / 60)h \(minutes % 60)m"
+    }
+
+    /// "9.4", or "45%" of the scale to 21.
+    static func strain(_ score: Double, asPercent: Bool) -> String {
+        guard asPercent else { return score.formatted(.number.precision(.fractionLength(1))) }
+        return "\(Int((score / WhoopToday.Strain.maximum * 100).rounded()))%"
     }
 }

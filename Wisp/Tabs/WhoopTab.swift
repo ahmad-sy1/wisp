@@ -16,7 +16,11 @@ struct WhoopTab: View {
                 content
             }
         }
-        .onAppear { store.syncIfStale() }
+        .onAppear {
+            store.viewShown(true)
+            store.syncIfStale()
+        }
+        .onDisappear { store.viewShown(false) }
     }
 
     private func status(now: Date) -> IntegrationTabStatus {
@@ -92,17 +96,12 @@ struct WhoopTab: View {
                     ? String(localized: "Deep · Light · REM · Awake") : String(localized: "Not scored yet")
             ) {
                 if let sleep = today.sleep {
-                    SegmentBar(parts: [
-                        .init(value: sleep.deep, color: WhoopColors.deep),
-                        .init(value: sleep.light, color: WhoopColors.light),
-                        .init(value: sleep.rem, color: WhoopColors.rem),
-                        .init(value: sleep.awake, color: Theme.trackOff),
-                    ])
+                    SegmentBar(parts: WhoopColors.stages(sleep))
                 }
             }
             IntegrationMetric(
                 label: String(localized: "Strain"),
-                value: today.strain.map { $0.score.formatted(.number.precision(.fractionLength(1))) } ?? "–",
+                value: today.strain.map { WhoopFormat.strain($0.score, asPercent: store.strainAsPercent) } ?? "–",
                 footer: strainFooter(today.strain)
             ) {
                 if let strain = today.strain {
@@ -114,7 +113,8 @@ struct WhoopTab: View {
 
     private func strainFooter(_ strain: WhoopToday.Strain?) -> String {
         guard let strain else { return String(localized: "Not scored yet") }
-        guard let calories = strain.kilocalories else { return String(localized: "Scale 0–21") }
+        guard let calories = strain.kilocalories else { return store.strainAsPercent ? "" : String(localized: "Scale 0–21") }
+        if store.strainAsPercent { return "\(calories) kcal" }
         return String(localized: "\(calories) kcal · scale 0–21")
     }
 
@@ -152,6 +152,14 @@ enum WhoopColors {
     static let light = Theme.rain
     static let rem = Theme.sleepREM
     static let strain = Theme.rain
+
+    /// Deep, light, REM, awake.
+    static func stages(_ sleep: WhoopToday.Sleep) -> [SegmentBar.Part] {
+        [
+            .init(value: sleep.deep, color: deep), .init(value: sleep.light, color: light),
+            .init(value: sleep.rem, color: rem), .init(value: sleep.awake, color: Theme.trackOff),
+        ]
+    }
 
     static func zone(_ score: Int) -> Color {
         switch RecoveryZone(score) {

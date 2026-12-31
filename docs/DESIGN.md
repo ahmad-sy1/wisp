@@ -40,7 +40,7 @@ The boards in [`design/boards/`](../design/boards) are the visual source of trut
 | [10.4](../design/boards/10.4-settings-calendar-weather.png) | Settings: Calendar & weather |
 | [10.5](../design/boards/10.5-settings-music.png) | Settings: Music |
 | [10.6](../design/boards/10.6-settings-focus.png) | Settings: Focus |
-| [10.9](../design/boards/10.9-integration-page-template-whoop.png) | Settings: page template for an integration, with WHOOP (planned) |
+| [10.9](../design/boards/10.9-integration-page-template-whoop.png) | Settings: page template for an integration, with WHOOP |
 | [10.10](../design/boards/10.10-sidemenu.png) | Settings: sidebar with few and many integrations (search and folding groups are planned) |
 | [11](../design/boards/11-compact-notch-states.png) | closed notch: departure and GitHub states |
 | [11.1](../design/boards/11.1-open-notch-home-layouts.png) | Home with 4, 3, 2 and 1 places |
@@ -418,7 +418,11 @@ Places in the 572 × 150 pt area: small 281 × 70, medium 281 × 150, large 572 
 
 Less room means less information, never smaller text. Settings → Notch has the plan and *Edit*; the chooser is a popover. Each thing appears once: picking one that is elsewhere swaps the two.
 
-Not on Home yet: WHOOP (board 11.2) comes with its Settings page (board 10.9), Notion with its integration. *In progress* large is the medium card at full width for now. The next event uses today's calendar and says *Nothing planned* otherwise.
+*WHOOP* (board 11.2) says *Scale 0–21* where the board has a strain goal, and *Good to push*, *Take it steady* or *Take it easy* by recovery zone. Notion comes with its integration. *In progress* large is the medium card at full width for now. The next event uses today's calendar and says *Nothing planned* otherwise.
+
+## An integration's Settings page (board 10.9)
+
+The service's 44 pt tile, name and connection in one line, *Manage* on the right; then *In your notch*, *Notifications* and *Options*, and a note with *Disconnect* at the bottom. WHOOP is the first. Left out of the board: *Strain goal reached* (WHOOP's API has no goal) and *Sleep summary* (no board shows what it looks like). On the closed notch the recovery is *Recovery* and the score in its zone colour, like the other services' words.
 
 ## An integration's tab (board 11.3)
 
