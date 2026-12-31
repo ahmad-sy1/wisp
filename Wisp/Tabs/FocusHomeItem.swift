@@ -8,13 +8,14 @@ struct FocusHomeItem: View {
     @ObservedObject private var prefs = Preferences.shared
 
     var body: some View {
+        // Built once per change, not every second: the history only changes when a session ends.
+        let summary = FocusHomeSummary(history: focus.history, rule: focus.streakRule, now: .now)
         Card {
             Group {
-                // Only a running session needs a ticking clock, and only while Home is open.
-                if focus.phase.isRunning {
-                    TimelineView(.periodic(from: .now, by: 1)) { context in content(now: context.date) }
+                if place == .small {
+                    if focus.isActive { ticking { smallSession(now: $0) } } else { smallToday(summary) }
                 } else {
-                    content(now: .now)
+                    wide(summary)
                 }
             }
             .padding(.horizontal, place == .small ? 12 : 14)
@@ -24,21 +25,26 @@ struct FocusHomeItem: View {
         .accessibilityElement(children: .combine)
     }
 
-    @ViewBuilder private func content(now: Date) -> some View {
-        let summary = FocusHomeSummary(history: focus.history, rule: focus.streakRule, now: now)
-        if place == .small {
-            small(summary, now: now)
-        } else {
-            HStack(alignment: .bottom, spacing: 18) {
-                VStack(alignment: .leading, spacing: 2) {
-                    title
-                    Spacer(minLength: 4)
-                    if focus.isActive { session(now: now) } else { today(summary) }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                FocusWeekMini(summary: summary, accent: prefs.accent.color)
-                    .frame(width: place == .large ? 240 : 124)
+    private func wide(_ summary: FocusHomeSummary) -> some View {
+        HStack(alignment: .bottom, spacing: 14) {
+            VStack(alignment: .leading, spacing: 2) {
+                title
+                Spacer(minLength: 4)
+                if focus.isActive { ticking { session(now: $0) } } else { today(summary) }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            FocusWeekMini(summary: summary, accent: prefs.accent.color)
+                .frame(width: place == .large ? 240 : 112)
+        }
+    }
+
+    /// Only the ring and the time of a running session need a ticking clock, and only while
+    /// Home is open.
+    @ViewBuilder private func ticking<Content: View>(@ViewBuilder _ content: @escaping (Date) -> Content) -> some View {
+        if focus.phase.isRunning {
+            TimelineView(.periodic(from: .now, by: 1)) { context in content(context.date) }
+        } else {
+            content(.now)
         }
     }
 
@@ -48,14 +54,16 @@ struct FocusHomeItem: View {
 
     // MARK: Medium and large
 
-    @ViewBuilder private func session(now: Date) -> some View {
-        FocusRing(progress: focus.progress(at: now), color: prefs.accent.color, lineWidth: 4) { EmptyView() }
-            .frame(width: 34, height: 34)
-            .padding(.bottom, 6)
-        Text(verbatim: FocusClock.text(focus.remaining(at: now)))
-            .font(.system(size: 24, weight: .bold))
-            .monospacedDigit()
-        detail(focus.task?.name ?? String(localized: "Focus"))
+    private func session(now: Date) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            FocusRing(progress: focus.progress(at: now), color: prefs.accent.color, lineWidth: 4) { EmptyView() }
+                .frame(width: 34, height: 34)
+                .padding(.bottom, 6)
+            Text(verbatim: FocusClock.text(focus.remaining(at: now)))
+                .font(.system(size: 24, weight: .bold))
+                .monospacedDigit()
+            detail(focus.task?.name ?? String(localized: "Focus"))
+        }
     }
 
     @ViewBuilder private func today(_ summary: FocusHomeSummary) -> some View {
@@ -63,8 +71,15 @@ struct FocusHomeItem: View {
             .font(.system(size: 24, weight: .bold))
             .monospacedDigit()
             .lineLimit(1)
-        if summary.goal != nil {
-            detail(goalText(summary))
+        if let goal = summary.goal {
+            // The streak gets its own line when it doesn't fit next to the goal.
+            ViewThatFits(in: .horizontal) {
+                detail(goalText(summary))
+                VStack(alignment: .leading, spacing: 2) {
+                    detail(String(localized: "of \(FocusTime.goal(goal))"))
+                    detail(String(localized: "\(summary.streak) days"))
+                }
+            }
             detail(String(localized: "Week \(FocusTime.text(summary.weekTotal))"))
         } else {
             detail(String(localized: "This week \(FocusTime.text(summary.weekTotal))"))
@@ -88,40 +103,50 @@ struct FocusHomeItem: View {
 
     // MARK: Small
 
-    private func small(_ summary: FocusHomeSummary, now: Date) -> some View {
+    private func smallSession(now: Date) -> some View {
         HStack(spacing: 11) {
-            if focus.isActive {
-                FocusRing(progress: focus.progress(at: now), color: prefs.accent.color, lineWidth: 4) { EmptyView() }
-                    .frame(width: 34, height: 34)
-            }
+            FocusRing(progress: focus.progress(at: now), color: prefs.accent.color, lineWidth: 4) { EmptyView() }
+                .frame(width: 34, height: 34)
             VStack(alignment: .leading, spacing: 3) {
-                HStack(alignment: .firstTextBaseline) {
-                    title
-                    Spacer(minLength: 6)
-                    if !focus.isActive, summary.goal != nil { detail(goalText(summary)) }
-                }
+                title
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(verbatim: focus.isActive ? FocusClock.text(focus.remaining(at: now)) : FocusTime.text(summary.today))
-                        .font(.system(size: 15, weight: .semibold))
-                        .monospacedDigit()
-                    if focus.isActive {
-                        detail(focus.task?.name ?? String(localized: "Focus"))
-                    } else if summary.goal == nil {
-                        detail(String(localized: "This week \(FocusTime.text(summary.weekTotal))"))
-                    }
-                }
-                if !focus.isActive, let share = summary.goalShare {
-                    GeometryReader { geometry in
-                        ZStack(alignment: .leading) {
-                            Capsule().fill(Theme.activeTab)
-                            Capsule().fill(prefs.accent.color).frame(width: geometry.size.width * share)
-                        }
-                    }
-                    .frame(height: 3)
-                    .padding(.top, 2)
+                    smallTime(FocusClock.text(focus.remaining(at: now)))
+                    detail(focus.task?.name ?? String(localized: "Focus"))
                 }
             }
         }
+    }
+
+    private func smallToday(_ summary: FocusHomeSummary) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(alignment: .firstTextBaseline) {
+                title
+                Spacer(minLength: 6)
+                if summary.goal != nil { detail(goalText(summary)) }
+            }
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                smallTime(FocusTime.text(summary.today))
+                if summary.goal == nil {
+                    detail(String(localized: "This week \(FocusTime.text(summary.weekTotal))"))
+                }
+            }
+            if let share = summary.goalShare {
+                GeometryReader { geometry in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Theme.activeTab)
+                        Capsule().fill(prefs.accent.color).frame(width: geometry.size.width * share)
+                    }
+                }
+                .frame(height: 3)
+                .padding(.top, 2)
+            }
+        }
+    }
+
+    private func smallTime(_ text: String) -> some View {
+        Text(verbatim: text)
+            .font(.system(size: 15, weight: .semibold))
+            .monospacedDigit()
     }
 }
 
@@ -163,7 +188,7 @@ private struct FocusWeekMini: View {
                 } else {
                     RoundedRectangle(cornerRadius: 3, style: .continuous)
                         .fill(bar.isToday ? accent : Theme.trackOff)
-                        .frame(width: 11, height: summary.scale > 0 ? max(3, area * bar.seconds / summary.scale) : 3)
+                        .frame(width: 11, height: FocusBars.height(bar.seconds, scale: summary.scale, area: area))
                 }
             }
             .frame(height: area)

@@ -37,6 +37,13 @@ final class FocusHomeSummaryTests: XCTestCase {
         XCTAssertEqual(bars.map(\.isFuture), [false, false, false, false, true, true, true])
     }
 
+    func testALittleFocusIsTallerThanNone() {
+        XCTAssertEqual(FocusBars.height(0, scale: 4 * 3600, area: 80), 3)
+        XCTAssertEqual(FocusBars.height(5 * 60, scale: 4 * 3600, area: 80), 6)
+        XCTAssertEqual(FocusBars.height(2 * 3600, scale: 4 * 3600, area: 80), 40)
+        XCTAssertEqual(FocusBars.height(0, scale: 0, area: 80), 3)
+    }
+
     func testNoGoalAndNothingYet() {
         let summary = summary(minutes: [:], goal: nil)
         XCTAssertNil(summary.goalShare)

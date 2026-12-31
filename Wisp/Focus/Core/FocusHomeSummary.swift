@@ -21,17 +21,15 @@ struct FocusHomeSummary: Equatable, Sendable {
     init(history: FocusHistory, rule: FocusStreakRule, now: Date) {
         let day = FocusDay(now, calendar: history.calendar)
         let week = history.week(containing: day)
-        let symbols = history.calendar.veryShortStandaloneWeekdaySymbols
         today = history.total(on: day).seconds
         weekTotal = history.weekTotal(day)
         goal = rule.goal
         streak = history.currentStreak(day, rule)
         scale = history.barScale(week: week, goal: rule.goal)
         bars = week.map { other in
-            let index = other.weekday(calendar: history.calendar) - 1
-            return Bar(
+            Bar(
                 day: other, seconds: history.total(on: other).seconds,
-                letter: symbols.indices.contains(index) ? symbols[index] : "", isToday: other == day, isFuture: other > day)
+                letter: FocusBars.letter(other, calendar: history.calendar), isToday: other == day, isFuture: other > day)
         }
     }
 
