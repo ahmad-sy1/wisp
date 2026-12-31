@@ -94,7 +94,9 @@ final class NotchController {
 
     // MARK: - Open / close
 
-    func expand(to tab: WispTab? = nil) {
+    /// `byItself`: an event opens the panel, not the person. One you already opened stays yours.
+    func expand(to tab: WispTab? = nil, byItself: Bool = false) {
+        if !byItself || !model.isExpanded { model.openedByItself = byItself }
         collapseWork?.cancel()
         backToFirst()
         if let tab { model.tab = tab }

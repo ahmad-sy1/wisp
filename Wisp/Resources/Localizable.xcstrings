@@ -5371,16 +5371,6 @@
         }
       }
     },
-    "Recovery not scored yet" : {
-      "localizations" : {
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Herstel nog niet binnen"
-          }
-        }
-      }
-    },
     "Recovery on Home" : {
       "localizations" : {
         "nl" : {

@@ -194,6 +194,34 @@ final class WhoopMorningTests: XCTestCase {
         XCTAssertEqual(morning.nextChange(after: at(12), calendar: calendar), at(7, day: 3))
     }
 
+    func testShowsUntilYouHaveSeenIt() {
+        let scored = today(scoredAt: at(6, 40))
+        func notice(seenAt: Date? = nil, announcedAt: Date? = nil, isReading: Bool = false, now: Date? = nil) -> WhoopMorning.Notice {
+            WhoopMorning().notice(
+                scored, seenAt: seenAt, announcedAt: announcedAt, isReading: isReading, now: now ?? at(8), calendar: calendar)
+        }
+        XCTAssertEqual(notice(), .init(shown: scored.recovery, announced: scored.recovery))
+        XCTAssertEqual(notice(announcedAt: at(7)), .init(shown: scored.recovery), "announced once")
+        XCTAssertEqual(notice(seenAt: at(7, 30), announcedAt: at(7)), .init())
+        XCTAssertEqual(
+            notice(seenAt: at(8, day: 1), announcedAt: at(8, day: 1)).shown, scored.recovery, "seen yesterday doesn't count")
+        XCTAssertEqual(notice(isReading: true, now: at(6, 50)), .init(), "not before the morning starts")
+    }
+
+    /// The panel is open while the score comes in: it must not wait on the closed notch after.
+    func testAScoreThatArrivesWhileOpenIsSeen() {
+        let morning = WhoopMorning()
+        let before = morning.notice(nil, seenAt: nil, announcedAt: nil, isReading: true, now: at(8), calendar: calendar)
+        XCTAssertFalse(before.isSeenNow, "nothing to see yet")
+        let arrived = morning.notice(
+            today(scoredAt: at(6, 40)), seenAt: nil, announcedAt: nil, isReading: true, now: at(8), calendar: calendar)
+        XCTAssertTrue(arrived.isSeenNow)
+        XCTAssertNil(arrived.shown)
+        let again = morning.notice(
+            today(scoredAt: at(6, 40)), seenAt: at(8), announcedAt: at(8), isReading: true, now: at(8, 1), calendar: calendar)
+        XCTAssertEqual(again, .init(), "stored once")
+    }
+
     func testStrainAsScoreOrPercent() {
         XCTAssertEqual(WhoopFormat.strain(9.45, asPercent: true), "45%")
         XCTAssertEqual(WhoopFormat.strain(21, asPercent: true), "100%")

@@ -124,7 +124,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func startClaudeHooks(notch: NotchController) {
         let sessions = ClaudeSessions.shared
-        sessions.onNeedsAttention = { notch.expand(to: .home) }
+        sessions.onNeedsAttention = { notch.expand(to: .home, byItself: true) }
         sessions.onAnswered = { notch.collapseSoon() }
         notch.canCollapse = { sessions.approval == nil }
         // Browsing the closed notch stays still under a permission request and while focusing
@@ -199,7 +199,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Never over a permission request: the panel stays on the question until it is answered.
         focus.onFinished = {
             guard ClaudeSessions.shared.approval == nil else { return }
-            notch.expand(to: .focus)
+            notch.expand(to: .focus, byItself: true)
         }
         #if DEBUG
             // `-focusStart YES`: start a session at launch, for snapshots of the running timer.
@@ -299,10 +299,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             .store(in: &subscriptions)
         notch.model.$phase
+            .combineLatest(notch.model.$openedByItself)
+            .map { phase, byItself in phase == .expanded && !byItself }
             .removeDuplicates()
-            .filter { $0 == .expanded }
             .receive(on: RunLoop.main)
-            .sink { _ in whoop.notchOpened() }
+            .sink { open in whoop.panelOpened(open) }
             .store(in: &subscriptions)
         whoop.onRecoveryReady = { recovery in
             let focus = FocusStore.shared

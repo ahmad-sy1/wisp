@@ -64,6 +64,10 @@ final class WhoopStore: ObservableObject {
     private var isDemo = false
     private let defaults = UserDefaults.standard
     private var morningWork: DispatchWorkItem?
+    /// You opened the panel yourself; one that opens for a permission request doesn't count.
+    private var isPanelOpen = false
+    /// How many WHOOP views (the tab, the Home tile) are on screen.
+    private var viewsOnScreen = 0
 
     private enum Key {
         static let clientID = "whoop-client-id"
@@ -259,10 +263,16 @@ final class WhoopStore: ObservableObject {
 
     // MARK: - The morning
 
-    /// You opened wisp, so this morning's score has been seen.
-    func notchOpened() {
-        guard morningRecovery != nil else { return }
-        defaults.set(Date(), forKey: Key.seenAt)
+    /// You opened wisp, or it closed. While it is open, this morning's score counts as seen.
+    func panelOpened(_ open: Bool) {
+        isPanelOpen = open
+        updateMorning()
+    }
+
+    /// The tab or the Home tile came on screen, or left it: that shows the score too, also in a
+    /// panel that opened by itself.
+    func viewShown(_ shown: Bool) {
+        viewsOnScreen = max(0, viewsOnScreen + (shown ? 1 : -1))
         updateMorning()
     }
 
@@ -274,13 +284,14 @@ final class WhoopStore: ObservableObject {
         morningWork = nil
         let now = Date()
         let calendar = Calendar.current
-        func wasToday(_ key: String) -> Bool {
-            (defaults.object(forKey: key) as? Date).map { calendar.isDate($0, inSameDayAs: now) } ?? false
-        }
-        let recovery = status == .connected ? morning.recovery(today, now: now, calendar: calendar) : nil
-        let shown = showsInClosedNotch && !wasToday(Key.seenAt) ? recovery : nil
+        let notice = morning.notice(
+            status == .connected ? today : nil, seenAt: defaults.object(forKey: Key.seenAt) as? Date,
+            announcedAt: defaults.object(forKey: Key.announcedAt) as? Date, isReading: isPanelOpen || viewsOnScreen > 0,
+            now: now, calendar: calendar)
+        if notice.isSeenNow { defaults.set(now, forKey: Key.seenAt) }
+        let shown = showsInClosedNotch ? notice.shown : nil
         if morningRecovery != shown { morningRecovery = shown }
-        if let recovery, !wasToday(Key.announcedAt) {
+        if let recovery = notice.announced {
             defaults.set(now, forKey: Key.announcedAt)
             if notifyReady { onRecoveryReady(recovery) }
         }

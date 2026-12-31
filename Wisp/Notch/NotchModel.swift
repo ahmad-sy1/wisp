@@ -8,6 +8,8 @@ final class NotchModel: ObservableObject {
     enum Phase { case collapsed, peek, expanded }
 
     @Published var phase: Phase = .collapsed
+    /// The panel opened by itself (a permission request, a finished focus session), not by you.
+    @Published var openedByItself = false
     @Published var hovering = false
     @Published var tab: WispTab = .home
     /// The *More* menu of the tab bar is open.

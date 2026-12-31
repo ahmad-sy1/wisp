@@ -16,7 +16,11 @@ struct WhoopTab: View {
                 content
             }
         }
-        .onAppear { store.syncIfStale() }
+        .onAppear {
+            store.viewShown(true)
+            store.syncIfStale()
+        }
+        .onDisappear { store.viewShown(false) }
     }
 
     private func status(now: Date) -> IntegrationTabStatus {

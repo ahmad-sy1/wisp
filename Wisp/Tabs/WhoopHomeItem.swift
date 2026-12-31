@@ -23,7 +23,11 @@ struct WhoopHomeItem: View {
             .padding(.vertical, 10)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
-        .onAppear { store.syncIfStale() }
+        .onAppear {
+            store.viewShown(true)
+            store.syncIfStale()
+        }
+        .onDisappear { store.viewShown(false) }
     }
 
     private var icon: some View {
@@ -78,17 +82,25 @@ struct WhoopHomeItem: View {
 
     // MARK: Sizes
 
+    /// The icon goes when the values need its room: Dutch words with a strain above 10.
     private func small(_ today: WhoopToday) -> some View {
+        ViewThatFits(in: .horizontal) {
+            smallRow(today, showsIcon: true)
+            smallRow(today, showsIcon: false)
+        }
+    }
+
+    private func smallRow(_ today: WhoopToday, showsIcon: Bool) -> some View {
         HStack(spacing: 11) {
             ring(today.recovery, side: 46, line: 5, font: 13, percent: false)
             VStack(alignment: .leading, spacing: 3) {
-                Text(today.recovery.map { String(localized: "Recovery \($0.score)%") } ?? String(localized: "Recovery not scored yet"))
+                Text(today.recovery.map { String(localized: "Recovery \($0.score)%") } ?? String(localized: "Not scored yet"))
                     .font(.system(size: 13.5, weight: .semibold))
                     .lineLimit(1)
                 detail(String(localized: "Sleep \(sleep(today)) · Strain \(strain(today))"))
             }
-            Spacer(minLength: 4)
-            icon
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if showsIcon { icon }
         }
     }
 

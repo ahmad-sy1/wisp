@@ -24,6 +24,29 @@ struct WhoopMorning: Equatable, Sendable {
         return recovery
     }
 
+    /// What to do with this morning's score.
+    struct Notice: Equatable, Sendable {
+        /// On the closed notch: until you have seen it.
+        var shown: WhoopToday.Recovery?
+        /// You are looking at wisp and the score is in, so it counts as seen from now on.
+        var isSeenNow = false
+        /// The first time this morning's score is in.
+        var announced: WhoopToday.Recovery?
+    }
+
+    /// `isReading`: you have wisp open. A score that comes in then is seen too, not only one
+    /// that was there when you opened it.
+    func notice(
+        _ today: WhoopToday?, seenAt: Date?, announcedAt: Date?, isReading: Bool, now: Date, calendar: Calendar
+    ) -> Notice {
+        guard let recovery = recovery(today, now: now, calendar: calendar) else { return Notice() }
+        func isToday(_ date: Date?) -> Bool { date.map { calendar.isDate($0, inSameDayAs: now) } ?? false }
+        let seen = isToday(seenAt)
+        return Notice(
+            shown: seen || isReading ? nil : recovery, isSeenNow: isReading && !seen,
+            announced: isToday(announcedAt) ? nil : recovery)
+    }
+
     /// The next moment the answer can change by itself: the start or the end of a morning.
     func nextChange(after now: Date, calendar: Calendar) -> Date? {
         let tomorrow = calendar.date(byAdding: .day, value: 1, to: now)
